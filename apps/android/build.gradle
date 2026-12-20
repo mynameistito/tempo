@@ -10,8 +10,8 @@ android {
         applicationId 'nz.tempo'
         minSdk 26
         targetSdk 36
-        versionCode 6
-        versionName "0.5.1"
+        versionCode 7
+        versionName "0.5.2"
         if (System.getenv("TEMPO_FIREBASE_APP_ID")) {
             resValue "string", "google_app_id", System.getenv("TEMPO_FIREBASE_APP_ID")
             resValue "string", "google_api_key", System.getenv("TEMPO_FIREBASE_CLIENT_KEY")

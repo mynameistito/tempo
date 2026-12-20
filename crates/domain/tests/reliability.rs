@@ -228,3 +228,33 @@ fn expired_once_is_never_the_next_alarm() {
     assert_eq!(a.next(Auckland, at), None);
     assert_eq!(a.next(Auckland, at + 60000), None);
 }
+
+#[test]
+fn concurrent_ringing_processes_queue_each_dismissal_once() {
+    let file = tempfile::NamedTempFile::new().unwrap();
+    let db = Db::open(file.path()).unwrap();
+    let start = std::sync::Barrier::new(12);
+    std::thread::scope(|scope| {
+        for i in 0..12 {
+            let worker = Db::open(file.path()).unwrap();
+            let barrier = &start;
+            scope.spawn(move || {
+                barrier.wait();
+                worker
+                    .record_action(&format!("timer-{}", i % 6), i, None)
+                    .unwrap();
+            });
+        }
+    });
+    assert_eq!(db.queue().unwrap().len(), 6);
+    for event in db.all().unwrap() {
+        assert!(matches!(
+            event.value.unwrap().item,
+            Item::Action {
+                count: 0,
+                until: None,
+                ..
+            }
+        ));
+    }
+}

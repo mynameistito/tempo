@@ -97,7 +97,9 @@ class Receiver:BroadcastReceiver() {
         }
         val (key,token)=i.data!!.pathSegments
         if(i.action!="fire"){
-            RingService.active?.finishRing(token,i.action=="snooze",i.action?.endsWith("All")==true,i.action=="snoozeAll")
+            val snooze = i.action == "snooze" || i.action == "snoozeAll"
+            val all = !snooze || i.action == "snoozeAll" || c.store().getBoolean("all",false)
+            RingService.active?.finishRing(token,snooze,all,false)
             return
         }
         val r=JSONObject(c.store().getString("r:$key",null) ?: return)
@@ -147,9 +149,12 @@ class Main:dev.rune.RuneActivity() {
             "full" -> if(Build.VERSION.SDK_INT>=34) startActivity(Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT,Uri.parse("package:$packageName")))
             "import" -> startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).setType("audio/*").addCategory(Intent.CATEGORY_OPENABLE),71)
             "actions" -> return store().getString("actions","[]")!!
-            "clear" -> store().edit().remove("actions").commit()
             "report" -> return report()
             else -> {
+                if(command.startsWith("clear:")){
+                    if(store().getString("actions","[]")==command.substringAfter(':')) store().edit().remove("actions").commit()
+                    return "ok"
+                }
                 if(command.startsWith("saveCredential:")){
                     val credential=JSONObject(command.substringAfter(':'))
                     val id=credential.getString("id")
@@ -207,16 +212,26 @@ fun Context.reconcile(command:String):String{
                 store().edit().putBoolean("all",payload.optBoolean("all")).apply()
                 val items=payload.getJSONArray("rings")
                 val actions=payload.getJSONArray("actions")
+                val dismissed = mutableSetOf<String>()
                 for(index in 0 until actions.length()){
                     val a=actions.getJSONObject(index)
+                    if(a.isNull("until")) dismissed.add(a.getString("occurrence"))
+                }
+                val service = RingService.active
+                service?.rings?.values?.toList()?.filter { it.getString("occurrence") in dismissed }
+                    ?.forEach { service.finishRing(it.token(),false,false,false) }
+                schedules().filter { it.getString("occurrence") in dismissed }.forEach { cancelRing(it) }
+                for(index in 0 until actions.length()){
+                    val a=actions.getJSONObject(index)
+                    if(a.getString("occurrence") in dismissed) continue
                     val token=a.getString("occurrence")+":"+a.getInt("count")
-                    RingService.active?.finishRing(token,!a.isNull("until")&&a.getLong("until")>System.currentTimeMillis(),false,false,a.optLong("until",0))
-                    if(a.isNull("until")) schedules().filter{it.getString("occurrence")==a.getString("occurrence")&&it.getInt("count")>0}.forEach{cancelRing(it)}
+                    RingService.active?.finishRing(token,false,false,false,a.optLong("until",0))
                 }
                 val keys=mutableSetOf<String>()
                 val ack=JSONObject()
                 for(j in 0 until items.length()){
                     val r=items.getJSONObject(j)
+                    if(r.getString("occurrence") in dismissed) continue
                     val key=r.getString("key")
                     if(r.getInt("count")>0 && schedules().any{it.token()==r.token()}) continue
                     keys.add(key)

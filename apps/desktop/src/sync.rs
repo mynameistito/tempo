@@ -359,23 +359,29 @@ impl State {
     }
 }
 
-pub fn socket_session(url: String, token: String, wake: impl Fn()) -> anyhow::Result<()> {
+pub(super) fn open_socket(
+    url: &str,
+    token: &str,
+) -> anyhow::Result<tungstenite::WebSocket<tungstenite::stream::MaybeTlsStream<std::net::TcpStream>>>
+{
+    // Direct Boot can start the ringing process before the first HTTP request.
+    agent()?;
     let live = if url.ends_with("/v2") {
-        url.clone()
+        url.to_owned()
     } else {
         format!("{url}/live")
     };
     let mut req = live.replacen("https:", "wss:", 1).into_client_request()?;
     let identity = if url.ends_with("/v2") {
-        Some(serde_json::from_str::<private::Identity>(&token)?)
+        Some(serde_json::from_str::<private::Identity>(token)?)
     } else {
         None
     };
     if let Some(i) = &identity {
         req.headers_mut().insert("x-tempo-group", i.group.parse()?);
     }
-    let token = identity.as_ref().map(|i| i.auth.as_str()).unwrap_or(&token);
-    let (token, gateway) = credentials(&url, token)?;
+    let token = identity.as_ref().map(|i| i.auth.as_str()).unwrap_or(token);
+    let (token, gateway) = credentials(url, token)?;
     if let Some((id, key)) = gateway {
         req.headers_mut().insert("cf-access-client-id", id.parse()?);
         req.headers_mut()
@@ -383,7 +389,12 @@ pub fn socket_session(url: String, token: String, wake: impl Fn()) -> anyhow::Re
     }
     req.headers_mut()
         .insert("authorization", format!("Bearer {token}").parse()?);
-    let (mut ws, _) = tungstenite::client::connect_with_config(req, None, 0)?;
+    let (ws, _) = tungstenite::client::connect_with_config(req, None, 0)?;
+    Ok(ws)
+}
+
+pub fn socket_session(url: String, token: String, wake: impl Fn()) -> anyhow::Result<()> {
+    let mut ws = open_socket(&url, &token)?;
     wake();
     loop {
         let msg = ws.read()?;

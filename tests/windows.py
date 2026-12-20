@@ -27,7 +27,7 @@ def signal(name):
 with tempfile.TemporaryDirectory() as tmp:
     home = pathlib.Path(tmp)
     env = dict(os.environ,TEMPO_HOME=tmp,TEMPO_SILENT_TEST="1")
-    db = sqlite3.connect(home/"tempo.sqlite")
+    db = sqlite3.connect(home/"tempo.sqlite", timeout=15)
     db.executescript(pathlib.Path("crates/domain/src/schema.sql").read_text())
     now = int(time.time()*1000)
     sound = dict(name="Dawn",vibrate=False,snooze=1,silence=1,ramp=False,limit=2)
@@ -52,12 +52,26 @@ with tempfile.TemporaryDirectory() as tmp:
         assert len(rows)==2 and all(row[1]=="started" for row in rows)
         assert len(list(home.glob("ring-*.json")))==2
         print("Two ring launches, no duplicate after refresh")
+        check = "Get-Process -Name Tempo | Where-Object { $_.Path -eq $env:TEMPO_TEST_BINARY -and $_.MainWindowHandle -ne 0 } | Measure-Object | Select-Object -ExpandProperty Count"
+        assert subprocess.check_output(["pwsh","-NoProfile","-Command",check],
+            env=dict(env,TEMPO_TEST_BINARY=str(binary))).strip()==b"0", "Unexpected popup"
+        db.execute("INSERT OR REPLACE INTO meta VALUES('tray_dismiss','test-click')")
+        db.commit()
+        for _ in range(50):
+            posted = db.execute("SELECT key FROM state WHERE json_type(body,'$.value.item.Action.until')='null'").fetchall()
+            if len(posted) == 2:
+                break
+            time.sleep(0.1)
+        assert sorted(posted) == [("action-timer0-1-0",),("action-timer1-1-0",)]
+        assert db.execute("SELECT count(*) FROM queue").fetchone()[0] == 2
+        print("No popup, both dismissals queued for sync after tray signal")
+        time.sleep(1)
     finally:
         if daemon.poll() is None:
             signal("stop")
-            daemon.wait(timeout=5)
+            daemon.wait(timeout=20)
         db.close()
         # Close only the two test processes started by this fixture.
         subprocess.run(["pwsh","-NoProfile","-Command",
-            "Get-CimInstance Win32_Process -Filter \"Name='tempo.exe'\" | Where-Object { $_.ParentProcessId -eq "+str(daemon.pid)+" -and $_.CommandLine.Contains($env:TEMPO_HOME) } | ForEach-Object { Stop-Process -Id $_.ProcessId }"],env=env,check=True)
+            "Get-CimInstance Win32_Process -Filter \"Name='tempo.exe'\" | Where-Object { $_.ParentProcessId -eq "+str(daemon.pid)+" -and $_.CommandLine.Contains($env:TEMPO_HOME) } | ForEach-Object { Stop-Process -Id $_.ProcessId -PassThru | Wait-Process -Timeout 5 }"],env=env,check=True)
         time.sleep(1)

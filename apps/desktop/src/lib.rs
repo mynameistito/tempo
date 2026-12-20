@@ -512,7 +512,8 @@ fn poll(s: &mut State, _: f64, tx: &mut Tx) -> bool {
                 && (s.now.utc - r.at > r.sound.silence as i64 * 60000
                     || s.items
                         .iter()
-                        .any(|e| e.key == format!("action-{}-{}", r.occurrence, r.count)))
+                        .any(|e| e.key == format!("action-{}-{}", r.occurrence, r.count) ||
+                            matches!(e.value.as_ref().map(|v|&v.item), Some(Item::Action{occurrence,until:None,..}) if occurrence==&r.occurrence)))
             {
                 s.quit = true
             }
@@ -559,10 +560,8 @@ pub fn start() {
             }
             return;
         }
-        if std::env::args().nth(1).as_deref() == Some("--ring")
-            && native::toast::enabled()
-            && native::toast::present()
-        {
+        if std::env::args().nth(1).as_deref() == Some("--ring") {
+            native::toast::present();
             return;
         }
         if matches!(
@@ -587,31 +586,28 @@ impl State {
     fn respond(&mut self, z: bool, all: bool) -> anyhow::Result<()> {
         let r = self.ring.clone().unwrap();
         let until = z.then_some(self.now.utc + i64::from(r.sound.snooze) * 60000);
-        let key = format!("action-{}-{}", r.occurrence, r.count);
-        let v = Entry {
-            label: r.label,
-            targets: if all {
-                vec![]
-            } else {
-                vec![self.now.device.clone()]
-            },
-            sound: r.sound,
-            item: Item::Action {
-                occurrence: r.occurrence,
-                until,
-                count: r.count,
-            },
-        };
-        if all {
-            self.save(key, String::new(), Some(v))?
+        if !z || all {
+            self.db.record_action(&r.occurrence, r.count, until)?;
+            self.refresh()?;
+            #[cfg(windows)]
+            if !headless() {
+                self.db.set("windows_action", &id())?;
+            }
         } else {
+            let key = format!("action-{}-{}", r.occurrence, r.count);
+            let v = Entry {
+                label: r.label,
+                targets: vec![self.now.device.clone()],
+                sound: r.sound,
+                item: Item::Action {
+                    occurrence: r.occurrence,
+                    until,
+                    count: r.count,
+                },
+            };
             self.db.set(&key, &serde_json::to_string(&v)?)?;
-            self.reconcile()?;
         }
-        #[cfg(windows)]
-        if all && !headless() {
-            self.db.set("windows_action", &id())?;
-        }
+        self.reconcile()?;
         self.quit = true;
         Ok(())
     }

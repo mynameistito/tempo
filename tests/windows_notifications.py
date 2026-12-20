@@ -1,4 +1,5 @@
 """Exercise real WinRT notification history on an interactive Windows desktop, muted."""
+import ctypes
 import json
 import os
 from pathlib import Path
@@ -29,12 +30,19 @@ foreach ($toast in $manager::History.GetHistory('nz.tempo.clock.lab')) {
     ).decode(errors="replace")
 
 
+# Stand in for the scheduler's refresh event. Do not spawn an unsupervised
+# scheduler when testing a notification on its own.
+kernel = ctypes.WinDLL("kernel32",use_last_error=True)
+kernel.CreateEventW.restype = ctypes.c_void_p
+kernel.CreateEventW.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.c_int, ctypes.c_wchar_p]
+refresh = kernel.CreateEventW(None,False,False,r"Local\Tempo.test.refresh")
+assert refresh
 with tempfile.TemporaryDirectory() as tmp:
     home = Path(tmp)
     db = sqlite3.connect(home / "tempo.sqlite")
     db.executescript(Path("crates/domain/src/schema.sql").read_text())
     env = dict(os.environ, TEMPO_HOME=tmp, TEMPO_SILENT_TEST="1", TEMPO_TEST_NOTIFICATIONS="1")
-    for kind in ("alarm", "timer"):
+    for kind in ("alarm", "timer","center"):
         now = int(time.time() * 1000)
         sound = dict(name="Dawn", vibrate=False, snooze=5, silence=1, ramp=False, limit=3)
         alarm = dict(minute=0, days=0, date=None, zone="", enabled=True, after=now)
@@ -59,7 +67,33 @@ with tempfile.TemporaryDirectory() as tmp:
             else:
                 assert "+1 minute" in xml
             print(kind, "delivered with expected controls", flush=True)
-            db.execute("INSERT INTO meta VALUES(?,?)", ("action-"+kind+"-0", "handled"))
+            key = "action-"+kind+"-0"
+            if kind=="center":
+                time.sleep(2)
+                script="""
+$ErrorActionPreference = "Stop"
+$manager = [Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType=WindowsRuntime]
+foreach ($toast in $manager::History.GetHistory('nz.tempo.clock.lab')) {
+  if ($toast.Content.GetXml().Contains($env:TEMPO_MARKER)) {
+    $manager::History.Remove($toast.Tag,$toast.Group,'nz.tempo.clock.lab')
+  }
+}
+"""
+                subprocess.run(["powershell.exe","-NoProfile","-NonInteractive","-Command",script],
+                    env=dict(os.environ, TEMPO_MARKER=marker),check=True)
+                assert proc.wait(6) == 0
+                assert not history()
+                row = db.execute("SELECT body FROM queue").fetchone()
+                assert row, "Clearing from Notification Center must queue a dismissal"
+                record = json.loads(row[0])
+                assert record["key"] == key and record["value"]["targets"] == []
+                assert record["value"]["item"]["Action"]["until"] is None
+                print("Notification Center removal queued a shared dismissal",flush=True)
+                continue
+            action = dict(occurrence=kind, count=0, until=None)
+            value = dict(item={"Action":action}, label="", sound=sound, targets=[])
+            event = dict(id="remote-"+kind, key=key, parent="", value=value)
+            db.execute("INSERT INTO state VALUES(?,?)", (key, json.dumps(event)))
             db.commit()
             assert proc.wait(6) == 0
             time.sleep(0.5)
@@ -70,3 +104,4 @@ with tempfile.TemporaryDirectory() as tmp:
                 proc.terminate()
                 proc.wait()
     db.close()
+kernel.CloseHandle(ctypes.c_void_p(refresh))

@@ -291,10 +291,16 @@ fn tray() -> anyhow::Result<rune::Tray> {
         .tooltip("Tempo • alarms running")
         .menu(vec![
             TrayItem::action("open", "Open Tempo"),
+            TrayItem::action("dismiss", "Dismiss ringing alerts everywhere"),
             TrayItem::action("stop", "Stop background alarms"),
         ]);
     let path = std::env::current_exe()?;
     Ok(Tray::new(spec, move |event| match event {
+        TrayEvent::Menu(action) if action == "dismiss" => {
+            if let Err(e) = toast::dismiss_ringing() {
+                eprintln!("Unable to dismiss ringing alerts: {e}");
+            }
+        }
         TrayEvent::Menu(id) if id == "stop" => {
             if let Err(e) = notify("stop") {
                 eprintln!("{e}")
@@ -380,12 +386,13 @@ fn sync_once(listening: &std::sync::Arc<std::sync::atomic::AtomicBool>) -> anyho
     if url.is_empty() {
         return Ok(true);
     }
-    if main_open() {
+    if main_open() && db.queue()?.is_empty() {
         return Ok(false);
     }
     let device = db.get("device")?;
+    let slot = db.get("credential_slot")?;
     let cred = rune::credentials::Credentials::system()
-        .read(&format!("nz.tempo/{url}/{device}"))?
+        .read(&format!("nz.tempo/{url}/{device}{slot}"))?
         .ok_or_else(|| anyhow::anyhow!("Credential missing"))?;
     let token = std::str::from_utf8(cred.secret())?;
     let data = json!({"v":1,"command":"sync","input":"","name":"Windows","device":device,

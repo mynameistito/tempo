@@ -904,7 +904,7 @@ impl Paint {
                     s.preference()
                 })
             }))
-            .child(self.btn("Dismiss everywhere by default", s.prefs.all, |s| {
+            .child(self.btn("Snooze everywhere by default", s.prefs.all, |s| {
                 s.run(|s| {
                     s.prefs.all ^= true;
                     s.preference()
@@ -1033,7 +1033,7 @@ pub fn view(s: &State, cx: &mut Cx<State>) -> El {
             .child(p.note(format!("Scheduled {}", clock(s, r.at, s.zone, true))));
         for (label, z, all) in [
             ("Snooze", true, s.prefs.all),
-            ("Dismiss", false, s.prefs.all),
+            ("Dismiss everywhere", false, true),
             (
                 if s.prefs.all {
                     "Snooze here"
@@ -1041,15 +1041,6 @@ pub fn view(s: &State, cx: &mut Cx<State>) -> El {
                     "Snooze everywhere"
                 },
                 true,
-                !s.prefs.all,
-            ),
-            (
-                if s.prefs.all {
-                    "Dismiss here"
-                } else {
-                    "Dismiss everywhere"
-                },
-                false,
                 !s.prefs.all,
             ),
         ] {

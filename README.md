@@ -29,6 +29,8 @@ The service supports up to ten active devices per group and limits requests, ret
 
 Switch between Alarm, Timer and Stopwatch with the navigation bar or Alt+1 through Alt+3 on Windows. Settings is under the three-dot menu. On Windows, look for the alarm or timer notification in Win+N if Do Not Disturb hides the banner. Check Settings → System → Notifications in Windows. The background process must be running to deliver new alerts.
 
+Dismiss stops the same occurrence on all paired devices as they sync. This includes the Windows notification body, Dismiss button and removal from Notification Center. Windows never opens a separate ringing window. If Windows blocks notifications, right-click the Tempo tray icon and choose **Dismiss ringing alerts everywhere**. This affects every alert currently ringing on the PC. Snooze has a separate setting.
+
 ## Building from source
 
 This repository contains a source snapshot of the Rust and Rune clients, Android host, TypeScript Cloudflare Worker, infrastructure code, build scripts and tests. The original signing keys, personal sync credentials, private deployment workflow and generated test captures are excluded. Forks must use their own signing materials and backend configuration. Camera frames are processed on the phone by ZXing. No camera permission is needed for manual pairing.

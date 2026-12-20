@@ -67,7 +67,20 @@ fn snooze_and_dismiss_only_one_occurrence() {
     assert_eq!(snooze.at, first.at + 300000);
     assert_eq!(snooze.count, 1);
     state.ring = Some(snooze);
-    state.respond(false, true).unwrap();
+    state.respond(false, false).unwrap();
+    let queue = state.db.queue().unwrap();
+    let dismiss = queue.last().unwrap();
+    let value = dismiss.value.as_ref().unwrap();
+    assert!(value.targets.is_empty());
+    assert!(
+        matches!(&value.item, Item::Action{occurrence,count:0,until:None} if occurrence==&first.occurrence)
+    );
+    state.db.record_action(&first.occurrence, 1, None).unwrap();
+    state
+        .db
+        .record_action(&first.occurrence, 0, Some(first.at + 600000))
+        .unwrap();
+    assert_eq!(state.db.queue().unwrap().len(), queue.len());
     assert!(plan(&state.items, &now, state.zone, first.at - 1).is_empty());
     let next = plan(&state.items, &now, state.zone, first.at).remove(0);
     assert_ne!(first.occurrence, next.occurrence);

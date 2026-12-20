@@ -20,7 +20,7 @@ struct Apartment;
 impl Apartment {
     fn enter() -> anyhow::Result<Self> {
         // Windows and Rune cache WinRT factories for the lifetime of the process.
-        // Keep the MTA alive across the handoff from a failed toast to the Rune window.
+        // Keep the MTA alive for callbacks and subsequent notifications.
         static MTA: OnceLock<Result<usize, windows::core::HRESULT>> = OnceLock::new();
         if let Err(hr) = MTA.get_or_init(|| {
             let mut cookie = null_mut();
@@ -124,7 +124,7 @@ fn xml(r: &Ring, time: &str) -> String {
         }
     }
     format!(
-        r#"<toast scenario="alarm" launch="open"><visual><binding template="ToastGeneric"><text>{title} · {time}</text><text>{label}</text></binding></visual><actions>{actions}<action content="Dismiss" arguments="dismiss"/></actions><audio silent="true"/></toast>"#
+        r#"<toast scenario="alarm" launch="dismiss"><visual><binding template="ToastGeneric"><text>{title} · {time}</text><text>{label}</text></binding></visual><actions>{actions}<action content="Dismiss" arguments="dismiss"/></actions><audio silent="true"/></toast>"#
     )
 }
 
@@ -162,17 +162,30 @@ fn current(s: &State, r: &Ring) -> anyhow::Result<bool> {
     }
     Ok(s.db.0.query_row(
         "SELECT EXISTS(SELECT 1 FROM state WHERE key=?1 AND json_extract(body,'$.id')=?2)
-         AND NOT EXISTS(SELECT 1 FROM state WHERE key=?3)",
-        [&r.key, &r.version, &key],
+         AND NOT EXISTS(SELECT 1 FROM state WHERE key=?3 OR
+           (key=?4 AND json_type(body,'$.value.item.Action.until')='null'))",
+        [
+            &r.key,
+            &r.version,
+            &key,
+            &format!("action-{}-0", r.occurrence),
+        ],
         |row| row.get(0),
     )?)
 }
 
-fn run(s: &mut State) -> anyhow::Result<bool> {
+pub fn dismiss_ringing() -> anyhow::Result<()> {
+    open()?.set("tray_dismiss", &id())?;
+    Ok(())
+}
+
+fn live(s: &State, r: &Ring, end: i64) -> anyhow::Result<bool> {
+    Ok(Utc::now().timestamp_millis() < end && current(s, r)?)
+}
+
+fn show(s: &State, tray: &str, end: i64) -> anyhow::Result<Option<Action>> {
     let r = s.ring.as_ref().unwrap();
-    if !current(s, r)? {
-        return Ok(true);
-    }
+
     let _apt = Apartment::enter()?;
     let notifier = notifier()?;
     let doc = XmlDocument::new()?;
@@ -182,7 +195,7 @@ fn run(s: &mut State) -> anyhow::Result<bool> {
     toast.SetGroup(&"rings".into())?;
     toast.SetPriority(ToastNotificationPriority::High)?;
     toast.SetExpiresOnReboot(true)?;
-    let end = r.at + i64::from(r.sound.silence) * 60000;
+
     let expiry = PropertyValue::CreateDateTime(DateTime {
         UniversalTime: (end + 11644473600000) * 10000,
     })?;
@@ -220,21 +233,28 @@ fn run(s: &mut State) -> anyhow::Result<bool> {
     notifier.Show(&toast).context("Show notification")?;
     status(&s.db, "Windows notification posted");
     let wait = || -> anyhow::Result<Option<Action>> {
-        let mut in_center = false;
+        let mut missing = false;
+        let mut seen_in_center = false;
         let tag = toast.Tag()?;
         loop {
             let result = rx.recv_timeout(Duration::from_millis(500));
-            if Utc::now().timestamp_millis() >= end || !current(s, r)? {
+            if !live(s, r, end)? {
                 return Ok(None);
+            }
+            if s.db.get("tray_dismiss")? != tray {
+                return Ok(Some(Action::Dismiss));
             }
             match result {
                 Ok(Action::Center) => {
                     // Do Not Disturb can skip the banner and deliver directly to Win+N.
-                    in_center = true;
+
                     status(&s.db, "Windows posted to Notification Center • Win+N");
                 }
                 Ok(a) => return Ok(Some(a)),
-                Err(RecvTimeoutError::Timeout) if in_center => {
+                Err(RecvTimeoutError::Timeout) => {
+                    // The shell can clear a visible banner from history without a
+                    // Dismissed event. Never infer dismissal before seeing our tag.
+                    // Give activation callbacks priority over a history change.
                     let history = ToastNotificationManager::History()?
                         .GetHistoryWithId(&identity().0.into())?;
                     let mut retained = false;
@@ -244,9 +264,12 @@ fn run(s: &mut State) -> anyhow::Result<bool> {
                             break;
                         }
                     }
-                    anyhow::ensure!(retained, "Notification unavailable in Windows");
+                    if missing && !retained {
+                        return Ok(Some(Action::Close));
+                    }
+                    seen_in_center |= retained;
+                    missing = seen_in_center && !retained;
                 }
-                Err(RecvTimeoutError::Timeout) => (),
                 Err(e) => return Err(e.into()),
             }
         }
@@ -255,12 +278,50 @@ fn run(s: &mut State) -> anyhow::Result<bool> {
     if let Err(e) = notifier.Hide(&toast) {
         eprintln!("Could not clear Windows notification: {e}");
     }
-    let Some(action) = action? else {
-        return Ok(true);
+    action
+}
+
+// Keep audio and tray dismissal available when Windows blocks notifications.
+// A tray click changes one nonce. Only alerts already ringing observe that change.
+fn run(s: &mut State) -> anyhow::Result<()> {
+    let tray = s.db.get("tray_dismiss")?;
+    let r = s.ring.as_ref().unwrap();
+    let end = r.at + i64::from(r.sound.silence) * 60000;
+    if !live(s, r, end)? {
+        return Ok(());
+    }
+    let action = if enabled() {
+        match show(s, &tray, end) {
+            Ok(Some(Action::Failed(message))) => {
+                status(&s.db, &message);
+                None
+            }
+            Ok(action) => action,
+            Err(e) => {
+                status(
+                    &s.db,
+                    &format!("Notifications unavailable • Dismiss in tray • {e:#}"),
+                );
+                None
+            }
+        }
+    } else {
+        None
     };
-    let all = s.prefs.all && action != Action::Close;
+    let action = if let Some(action) = action {
+        action
+    } else {
+        while live(s, r, end)? && s.db.get("tray_dismiss")? == tray {
+            std::thread::sleep(Duration::from_millis(500));
+        }
+        if !live(s, r, end)? {
+            return Ok(());
+        }
+        Action::Dismiss
+    };
+    let all = !matches!(action, Action::Snooze(_)) || s.prefs.all;
     match action {
-        Action::Open | Action::Center => return Ok(false),
+        Action::Open | Action::Center => (),
         Action::Failed(message) => anyhow::bail!("{message}"),
         Action::Snooze(minutes) => {
             anyhow::ensure!(
@@ -276,16 +337,12 @@ fn run(s: &mut State) -> anyhow::Result<bool> {
         s.now.utc += s.offset;
     }
     s.respond(matches!(action, Action::Snooze(_)), all)?;
-    Ok(true)
+    Ok(())
 }
-pub fn present() -> bool {
+pub fn present() {
     let mut state = init();
-    match run(&mut state) {
-        Ok(handled) => handled,
-        Err(e) => {
-            status(&state.db, &format!("Using ringing window • {e:#}"));
-            false
-        }
+    if let Err(e) = run(&mut state) {
+        status(&state.db, &format!("Alert failed • {e:#}"));
     }
 }
 
