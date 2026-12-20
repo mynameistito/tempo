@@ -84,9 +84,15 @@ pub fn report(db: &Db) {
 }
 
 fn choices(default: u32) -> Vec<u32> {
-    let mut options = vec![1, 5, 10, 15, 20, 30, 60, default];
+    // A Windows toast selection box supports at most five items. Reserve
+    // one for the configured duration so defaultInput always has a match.
+    let mut options = vec![1, 5, 10, 15];
+    options.push(if options.contains(&default) {
+        30
+    } else {
+        default
+    });
     options.sort_unstable();
-    options.dedup();
     options
 }
 fn xml(r: &Ring, time: &str) -> String {
@@ -351,6 +357,16 @@ mod tests {
     use super::*;
 
     #[test]
+    fn snooze_picker_fits_windows_and_preserves_the_default() {
+        for minutes in 1..=120 {
+            let options = choices(minutes);
+            assert_eq!(options.len(), 5);
+            assert!(options.contains(&minutes));
+            assert!(options.windows(2).all(|pair| pair[0] < pair[1]));
+        }
+    }
+
+    #[test]
     fn native_actions_match_the_live_occurrence_and_snooze_limit() {
         let _apt = Apartment::enter().unwrap();
         let mut state = init();
@@ -361,6 +377,7 @@ mod tests {
         r.label = "Wake <early> & go\u{0}".into();
         r.sound.snooze = 7;
         let body = xml(&r, "7 AM");
+        assert_eq!(body.matches("<selection ").count(), 5);
         let doc = XmlDocument::new().unwrap();
         doc.LoadXml(&body.as_str().into()).unwrap();
         let toast = ToastNotification::CreateToastNotification(&doc).unwrap();
