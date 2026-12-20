@@ -35,7 +35,7 @@ fn real_rune_navigation_and_validation() {
         tap(&mut rt, "preset30");
         assert_eq!(rt.state.items.len(), 3);
         rt.key(KeyEvent {
-            key: Key::Text("4".into()),
+            key: Key::Text("3".into()),
             mods: Mods {
                 alt: true,
                 ..Default::default()
@@ -67,7 +67,20 @@ fn snooze_and_dismiss_only_one_occurrence() {
     assert_eq!(snooze.at, first.at + 300000);
     assert_eq!(snooze.count, 1);
     state.ring = Some(snooze);
-    state.respond(false, true).unwrap();
+    state.respond(false, false).unwrap();
+    let queue = state.db.queue().unwrap();
+    let dismiss = queue.last().unwrap();
+    let value = dismiss.value.as_ref().unwrap();
+    assert!(value.targets.is_empty());
+    assert!(
+        matches!(&value.item, Item::Action{occurrence,count:0,until:None} if occurrence==&first.occurrence)
+    );
+    state.db.record_action(&first.occurrence, 1, None).unwrap();
+    state
+        .db
+        .record_action(&first.occurrence, 0, Some(first.at + 600000))
+        .unwrap();
+    assert_eq!(state.db.queue().unwrap().len(), queue.len());
     assert!(plan(&state.items, &now, state.zone, first.at - 1).is_empty());
     let next = plan(&state.items, &now, state.zone, first.at).remove(0);
     assert_ne!(first.occurrence, next.occurrence);
@@ -83,7 +96,7 @@ fn render_long_labels_and_many_timers() {
     }
     let mut rt = Runtime::new(s, ui::view, (360., 800.), Env::new(false, 1.5));
     rt.frame(0.);
-    assert!(rt.find("tab5").is_some());
+    assert!(rt.find("tab3").is_some());
     assert_eq!(rt.state.items.len(), 21);
 }
 
@@ -175,8 +188,56 @@ fn reference_touch_paths_save_correct_time_and_duration() {
         tap(&mut rt, k)
     }
     assert!(rt.state.items.iter().any(|e|matches!(&e.value,Some(Entry{item:Item::Session(t),..}) if t.duration==Some(60000)&&t.running())));
-    tap(&mut rt, "tab5");
-    tap(&mut rt, "bed-start");
-    tap(&mut rt, "save");
-    assert!(rt.state.items.iter().any(|e|e.key.starts_with("sleep-wake-")&&matches!(&e.value,Some(Entry{item:Item::Alarm(a),..})if a.days==127&&a.minute==420)));
+    for removed in ["tab0", "tab4", "tab5"] {
+        assert!(rt.find(removed).is_none());
+    }
+    tap(&mut rt, "tab3");
+    assert_eq!(rt.state.page, 3);
+}
+
+#[test]
+fn keypad_after_delete_fits_above_play() {
+    for (w, h) in [
+        (1920., 1009.),
+        (1280., 720.),
+        (800., 600.),
+        (384., 795.),
+        (360., 800.),
+        (800., 480.),
+    ] {
+        let mut s = init();
+        ui::SCENES
+            .iter()
+            .find(|scene| scene.0 == "keypad-undo")
+            .unwrap()
+            .1(&mut s);
+        let mut rt = Runtime::new(s, ui::view, (w, h), Env::new(true, 1.));
+        rt.frame(0.);
+        let (_, play) = rt.find("start-timer").unwrap();
+        let (_, above) = rt.find("digit7").unwrap();
+        for k in ["digit00", "digit0", "digiterase"] {
+            let (_, y) = rt.find(k).unwrap();
+            assert!(y + (y - above) / 2. < play - 30., "{w}x{h}: {k} under play");
+        }
+        tap(&mut rt, "digit00");
+        tap(&mut rt, "digiterase");
+        tap(&mut rt, "start-timer");
+        assert!(rt.state.items.iter().any(
+            |e| matches!(&e.value,Some(Entry{item:Item::Session(t),..}) if t.duration==Some(50000))
+        ));
+    }
+}
+
+#[test]
+fn switching_groups_retains_local_clocks_and_uses_a_new_credential_slot() {
+    let mut s = init();
+    s.edit(None);
+    s.submit(None).unwrap();
+    let e = s.items[0].clone();
+    s.db.set("rev", "987").unwrap();
+    s.db.begin_group_in_slot(sync::PUBLIC, "/other").unwrap();
+    assert_eq!(s.db.get("credential_slot").unwrap(), "/other");
+    assert_eq!(s.db.get("rev").unwrap(), "0");
+    assert_eq!(s.db.queue().unwrap()[0].id, e.id);
+    assert_eq!(s.db.all().unwrap()[0].value, e.value);
 }

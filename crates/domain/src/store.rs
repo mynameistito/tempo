@@ -19,7 +19,7 @@ pub struct Db(pub Connection);
 impl Db {
     pub fn open(path: impl AsRef<Path>) -> Result<Self> {
         let db = Self(Connection::open(path)?);
-        db.0.busy_timeout(Duration::from_secs(4))?;
+        db.0.busy_timeout(Duration::from_secs(10))?;
         match db
             .0
             .query_row("PRAGMA user_version", [], |r| r.get::<_, i32>(0))?
@@ -30,6 +30,14 @@ impl Db {
         }
         db.0.execute("INSERT OR IGNORE INTO meta VALUES('device',?)", [id()])?;
         Ok(db)
+    }
+    // Reserve the writer before reading the parent. Deferred transactions can
+    // fail to upgrade concurrent readers without invoking SQLite's busy handler.
+    fn write_transaction(&self) -> Result<rusqlite::Transaction<'_>> {
+        Ok(rusqlite::Transaction::new_unchecked(
+            &self.0,
+            rusqlite::TransactionBehavior::Immediate,
+        )?)
     }
     pub fn get(&self, key: &str) -> Result<String> {
         Ok(self
@@ -56,7 +64,10 @@ impl Db {
     /// On first enrollment, replay the latest local records with fresh parents.
     /// Keep schedule IDs stable and change the cursor and queue atomically.
     pub fn begin_group(&self, url: &str) -> Result<()> {
-        let tx = self.0.unchecked_transaction()?;
+        self.begin_group_in_slot(url, "")
+    }
+    pub fn begin_group_in_slot(&self, url: &str, slot: &str) -> Result<()> {
+        let tx = self.write_transaction()?;
         tx.execute("DELETE FROM queue", [])?;
         tx.execute("DELETE FROM confirmed", [])?;
         for mut event in self.all()? {
@@ -70,6 +81,7 @@ impl Db {
             )?;
         }
         self.set("url", url)?;
+        self.set("credential_slot", slot)?;
         self.set("rev", "0")?;
         self.set("devices", "[]")?;
         self.set("last", "")?;
@@ -86,8 +98,45 @@ impl Db {
     pub fn queue(&self) -> Result<Vec<Event>> {
         self.events("SELECT body FROM queue ORDER BY seq LIMIT 32")
     }
+    /// Dismiss the entire occurrence, including a local or concurrent snooze.
+    /// A new recurrence or timer generation has a different occurrence ID.
+    pub fn record_action(&self, occurrence: &str, count: u32, until: Option<Ms>) -> Result<()> {
+        let count = if until.is_none() { 0 } else { count };
+        let key = format!("action-{occurrence}-{count}");
+        for _ in 0..3 {
+            let previous = self.all()?.into_iter().find(|e| e.key == key);
+            if let Some(old) = &previous
+                && (until.is_some()
+                    || matches!(
+                        old.value.as_ref().map(|v| &v.item),
+                        Some(Item::Action { until: None, .. })
+                    ))
+            {
+                return Ok(());
+            }
+            let result = self.save(&Event {
+                id: id(),
+                key: key.clone(),
+                parent: previous.map(|e| e.id).unwrap_or_default(),
+                value: Some(Entry {
+                    label: String::new(),
+                    targets: vec![],
+                    sound: Sound::default(),
+                    item: Item::Action {
+                        occurrence: occurrence.into(),
+                        count,
+                        until,
+                    },
+                }),
+            });
+            if !matches!(result, Err(Error::Conflict)) {
+                return result;
+            }
+        }
+        Err(Error::Conflict)
+    }
     pub fn save(&self, e: &Event) -> Result<()> {
-        let tx = self.0.unchecked_transaction()?;
+        let tx = self.write_transaction()?;
         let prev: Option<String> = tx
             .query_row("SELECT body FROM state WHERE key=?", [&e.key], |r| r.get(0))
             .optional()?;
@@ -119,7 +168,7 @@ impl Db {
         Ok(())
     }
     pub fn merge(&self, rev: i64, full: bool, events: &[Event], acked: &[String]) -> Result<()> {
-        let tx = self.0.unchecked_transaction()?;
+        let tx = self.write_transaction()?;
         if rev < self.get("rev")?.parse().unwrap_or(0) {
             return Err(Error::Conflict);
         }

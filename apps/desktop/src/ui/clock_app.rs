@@ -6,14 +6,14 @@ pub struct Layout {
     pub devices: bool,
     minutes: bool,
     menu: bool,
-    timer_input: String,
+    pub(super) timer_input: String,
     new_timer: bool,
     previous: usize,
     pub selected_watch: String,
 }
 
 impl State {
-    pub(super) fn navigate(&mut self, page: usize) {
+    pub(crate) fn navigate(&mut self, page: usize) {
         if self.page != 4 {
             self.layout.previous = self.page;
         }
@@ -50,7 +50,7 @@ impl State {
             self.network.code.clear();
             self.fields[5].clear()
         } else if self.page == 4 {
-            self.navigate(self.layout.previous)
+            self.navigate(self.layout.previous.max(1))
         } else {
             return false;
         }
@@ -66,14 +66,6 @@ impl State {
         }
         self.layout.picker = true;
         self.layout.minutes = false;
-    }
-    fn sleep_alarm(&mut self, wake: bool) {
-        self.open_alarm(None);
-        let f = self.form.as_mut().unwrap();
-        f.day = 127;
-        f.key = format!("sleep-{}-{}", if wake { "wake" } else { "bed" }, id());
-        self.fields[0] = TextEdit::new(if wake { "Wake up" } else { "Bedtime" });
-        self.fields[1] = TextEdit::new(if wake { "07:00" } else { "22:00" });
     }
     fn input_ms(&self) -> i64 {
         let n = self.layout.timer_input.parse::<i64>().unwrap_or_default();
@@ -131,16 +123,12 @@ impl Paint {
         } else {
             col().w(110.).h_full().center().gap(14.).fill(self.bar)
         };
-        let tabs: &[usize] = if self.small {
-            &[1, 0, 2, 3, 5]
-        } else {
-            &[1, 0, 2, 3, 5, 4]
-        };
+        let tabs: &[usize] = &[1, 2, 3];
         for &i in tabs {
             let selected = s.page == i;
             let ink = if selected { self.fg } else { self.dim };
             let width = if self.small {
-                (self.width / 5.).floor()
+                (self.width / 3.).floor()
             } else {
                 110.
             };
@@ -157,7 +145,7 @@ impl Paint {
                         .center()
                         .radius(16.)
                         .fill(if selected { self.selected } else { self.bar })
-                        .child(glyph(if i == 5 { 10 } else { i }, 24., ink)),
+                        .child(glyph(i, 24., ink)),
                 )
                 .child(line(TABS[i], if width < 71. { 11. } else { 13.5 }, ink))
                 .on_press(move |s: &mut State| s.navigate(i));
@@ -192,6 +180,21 @@ impl Paint {
             })
             .key("sync-panel"),
         );
+        #[cfg(windows)]
+        if s.db.get("url").as_deref().is_ok_and(|u| u == sync::PUBLIC) {
+            menu = menu.child(
+                self.btn("Pair phone", true, |s| {
+                    s.navigate(4);
+                    s.layout.devices = true;
+                    s.run(|s| s.connect("invite"))
+                })
+                .key("pair-phone"),
+            );
+        }
+        #[cfg(target_os = "android")]
+        {
+            menu = menu.child(self.scan_button());
+        }
         if s.page == 2 {
             menu = menu.child(self.btn("Custom timer", false, |s| {
                 s.layout.menu = false;
@@ -259,10 +262,26 @@ impl Paint {
         menu
     }
     fn keypad(self, s: &State) -> El {
-        let h = self.available();
+        // Size to the remaining viewport including the undo row, messages,
+        // safe area, navigation, header and the fixed play button.
+        let undo = if s.undo.is_some() { 56. } else { 0. };
+        let message = if s.message.is_empty() { 0. } else { 56. };
+        let height = self.height
+            - 64.
+            - self.play_height()
+            - 14.
+            - if self.small { 80. } else { 0. }
+            - undo
+            - message;
+        let side = height < 295. && self.content_width() >= 456.;
+        let max_keys = if side {
+            height
+        } else {
+            (height * 0.74).min(height - 72.)
+        };
         let size = ((self.content_width() - 24.) / 3.)
-            .min((h * 0.741 - 12.) / 4.)
-            .clamp(47., 111.);
+            .min((max_keys - 12.) / 4.)
+            .clamp(44., 111.);
         let mut keys = col().gap(4.).center();
         for chunk in [
             "1", "2", "3", "4", "5", "6", "7", "8", "9", "00", "0", "erase",
@@ -291,14 +310,16 @@ impl Paint {
                 .child(if erase {
                     glyph(11, 22., self.fg)
                 } else {
-                    digits(k, 35., self.fg)
+                    digits(k, (size * 0.46).min(35.), self.fg)
                 });
                 r = r.child(b);
             }
             keys = keys.child(r)
         }
         let digits6 = format!("{:0>6}", s.layout.timer_input);
-        let mut display = row().center().gap(14.);
+        let display_width = self.content_width() - if side { size * 3. + 28. } else { 0. };
+        let font = (display_width * 0.165).clamp(22., 56.);
+        let mut display = row().center().gap(font * 0.22);
         for (i, unit) in ["h", "m", "s"].iter().enumerate() {
             let c = if 6 - i * 2 > s.layout.timer_input.len() + 1 {
                 self.muted
@@ -308,25 +329,28 @@ impl Paint {
             display = display.child(
                 row()
                     .center_y()
-                    .child(digits(
-                        &digits6[i * 2..i * 2 + 2],
-                        (self.width * 0.147).min(56.),
-                        c,
-                    ))
-                    .child(line(*unit, 23., c).pt(22.)),
+                    .child(digits(&digits6[i * 2..i * 2 + 2], font, c))
+                    .child(line(*unit, font * 0.41, c).pt(font * 0.39)),
             )
         }
-        col()
-            .w_full()
-            .center()
-            .child(
-                row()
-                    .w_full()
-                    .h((h - 4. * size - 12.).max(80.))
-                    .center()
-                    .child(display),
-            )
-            .child(keys)
+        if side {
+            row().w_full().center().gap(20.).child(display).child(keys)
+        } else {
+            col()
+                .w_full()
+                .center()
+                .child(
+                    row()
+                        .w_full()
+                        .h((height - 4. * size - 12.).clamp(68., 235.))
+                        .center()
+                        .child(display),
+                )
+                .child(keys)
+        }
+    }
+    fn play_height(self) -> f32 {
+        if self.height < 620. { 84. } else { 128. }
     }
     fn available(self) -> f32 {
         (self.height - if self.small { 286. } else { 206. }).max(290.)
@@ -621,52 +645,6 @@ impl Paint {
                 ),
         )
     }
-    fn bedtime(self, s: &State) -> El {
-        let mut c = col().w_full().gap(12.);
-        let mut empty = true;
-        for (wake, prefix, title) in [
-            (true, "sleep-wake-", "Wake up"),
-            (false, "sleep-bed-", "Bedtime"),
-        ] {
-            if let Some((e, v)) = s
-                .items
-                .iter()
-                .filter_map(|e| Some((e, e.value.as_ref()?)))
-                .find(|(e, _)| e.key.starts_with(prefix))
-            {
-                empty = false;
-                c = c.child(self.item(s, e, v))
-            } else {
-                c = c.child(self.btn(format!("Set {title} alarm"), false, move |s| {
-                    s.sleep_alarm(wake)
-                }))
-            }
-        }
-        if !empty {
-            return c;
-        }
-        let mut stars = el()
-            .size(268., 202.)
-            .child(circle(48., self.accent).absolute(197., 15.))
-            .child(circle(42., self.bg).absolute(187., 10.))
-            .child(glyph(10, 138., self.dim).absolute(65., 57.));
-        for (x, y) in [
-            (17., 100.),
-            (45., 23.),
-            (88., 49.),
-            (150., 12.),
-            (237., 119.),
-            (186., 69.),
-            (27., 64.),
-        ] {
-            stars = stars.child(circle(4., self.fg).absolute(x, y))
-        }
-        col().w_full().center().pt(44.).gap(25.)
-            .child(col().center().child(line("Keep a regular",24.,self.fg)).child(line("sleep schedule",24.,self.fg)))
-            .child(self.note("Choose a wake-up alarm, then add a reminder for bedtime. Both follow your ringing device settings."))
-            .child(stars)
-            .child(self.btn("Get started",true,|s|s.sleep_alarm(true)).key("bed-start").grow(0.).min_w(132.))
-    }
     pub(super) fn layout(self, s: &State, root: El) -> El {
         if s.layout.picker && s.form.is_some() {
             return root
@@ -752,6 +730,7 @@ impl Paint {
             .pb(4.)
             .gap(8.);
         let mut fab = None;
+        let mut footer = 128.;
         if !s.message.is_empty() {
             c = c.child(line(&s.message, 15., self.accent).wrap_anywhere())
         }
@@ -772,21 +751,6 @@ impl Paint {
                 )
             }
             match page {
-                0 => {
-                    c = c.child(self.home(s));
-                    fab = Some(self.fab(
-                        "new",
-                        "Add city",
-                        if s.expanded == "zones" { 13 } else { 5 },
-                        |s| {
-                            s.expanded = if s.expanded == "zones" {
-                                String::new()
-                            } else {
-                                "zones".into()
-                            }
-                        },
-                    ));
-                }
                 1 => {
                     let mut alarms: Vec<_> = s
                         .items
@@ -835,12 +799,14 @@ impl Paint {
                             s.layout.timer_input.clear()
                         }));
                     } else {
+                        footer = self.play_height();
                         c = c.child(self.keypad(s));
                         let ms = s.input_ms();
                         fab = Some(if ms == 0 {
                             el()
                         } else {
                             self.fab("start-timer", "Start timer", 8, move |s| s.start_timer(ms))
+                                .size(footer * 0.75, footer * 0.75)
                         });
                     }
                 }
@@ -849,13 +815,12 @@ impl Paint {
                     c = c.child(body);
                     fab = Some(actions)
                 }
-                4 => c = c.child(self.settings(s)),
-                _ => c = c.child(self.bedtime(s)),
+                _ => c = c.child(self.settings(s)),
             }
         }
         main = main.child(c);
         if let Some(fab) = fab {
-            main = main.child(row().w_full().h(128.).center().child(fab))
+            main = main.child(row().w_full().h(footer).center().child(fab))
         }
         let nav = self.nav(s);
         if self.small {

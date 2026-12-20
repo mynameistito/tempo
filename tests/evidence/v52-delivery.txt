@@ -1,0 +1,37 @@
+LAB timer sent
+Scheduled after 2.34
+After background kill, Android rang after 23.81
+LAB Windows dismissed
+Android ring stopped after 1.96
+LAB timer sent
+Scheduled after 0.64
+After background kill, Android rang after 26.79
+Android control stopped service after 0.24
+LAB Android dismissed
+lab exit 0
+alarm delivered with expected controls
+alarm cleared after a matching action
+timer delivered with expected controls
+timer cleared after a matching action
+center delivered with expected controls
+Notification Center removal queued a shared dismissal
+Second scheduler exited 0
+[('ack', '{"event0":1797745429459,"event1":1797745429459}'), ('result', 'Wake requested • power policy applies')]
+Native claims [('timer0-1:0', 'started'), ('timer1-1:0', 'started')]
+Two ring launches, no duplicate after refresh
+No popup, both dismissals queued for sync after tray signal
+Second scheduler exited 0
+[('ack', '{"event0":1797745459547,"event1":1797745459547}'), ('result', 'Wake requested • power policy applies')]
+Native claims [('timer0-1:0', 'started'), ('timer1-1:0', 'started')]
+Two ring launches, no duplicate after refresh
+No popup, both dismissals queued for sync after tray signal
+Second scheduler exited 0
+[('ack', '{"event0":1797745472058,"event1":1797745472058}'), ('result', 'Wake requested • power policy applies')]
+Native claims [('timer0-1:0', 'started'), ('timer1-1:0', 'started')]
+Two ring launches, no duplicate after refresh
+No popup, both dismissals queued for sync after tray signal
+Second scheduler exited 0
+[('ack', '{"event0":1797745484508,"event1":1797745484508}'), ('result', 'Wake requested • power policy applies')]
+Native claims [('timer0-1:0', 'started'), ('timer1-1:0', 'started')]
+Two ring launches, no duplicate after refresh
+No popup, both dismissals queued for sync after tray signal

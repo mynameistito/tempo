@@ -14,6 +14,27 @@ import java.util.Date
 class RingService:Service(){
     companion object { var active:RingService?=null }
     private val handler=Handler(Looper.getMainLooper())
+    @Volatile private var listening=false
+    private external fun watch(path:String)
+    fun token(id:String)=readCredential(id)
+    fun watching(refresh:Boolean):Boolean {
+        if(listening && refresh) deferSync()
+        return listening
+    }
+    private fun listenForDismissal(){
+        if (listening || !getSystemService(UserManager::class.java).isUserUnlocked ||
+            !getSharedPreferences("local",MODE_PRIVATE).getBoolean("paired",false)) return
+        listening=true
+        kotlin.concurrent.thread(name="Tempo ring sync",isDaemon=true){
+            System.loadLibrary("tempo")
+            var delay=1000L
+            while(listening){
+                watch(filesDir.absolutePath)
+                if(listening) Thread.sleep(delay)
+                delay=(delay*2).coerceAtMost(30000)
+            }
+        }
+    }
     private var player:MediaPlayer?=null
     private lateinit var lock:PowerManager.WakeLock
     val rings=linkedMapOf<String,JSONObject>()
@@ -30,7 +51,10 @@ class RingService:Service(){
         if(rings.putIfAbsent(r.token(),r)==null){
             val timeout=r.getJSONObject("sound").getInt("silence").coerceIn(1,60)*60000L
             lock.acquire(timeout+3000)
-            if(rings.size==1) show(r)
+            if(rings.size==1) {
+                show(r)
+                listenForDismissal()
+            }
             handler.postDelayed({finishRing(r.token(),false,false,false)},timeout)
         }
         return START_NOT_STICKY
@@ -40,10 +64,11 @@ class RingService:Service(){
         val screen=PendingIntent.getActivity(this,0,Intent(this,Ringing::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_NEW_TASK),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         fun action(title:String,key:String)=Notification.Action.Builder(null,title,signal(r.getString("key"),r.token(),key)).build()
-        val n=Notification.Builder(this,CHANNEL).setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
+        val n=Notification.Builder(this,CHANNEL).setSmallIcon(R.drawable.tempo_alert)
             .setContentTitle(r.getString("label")).setContentText("Tempo • "+DateFormat.getTimeInstance().format(Date(r.getLong("at"))))
+            .setDeleteIntent(signal(r.getString("key"),r.token(),"dismiss"))
             .setCategory(Notification.CATEGORY_ALARM).setOngoing(true).setContentIntent(screen).setFullScreenIntent(screen,true)
-            .addAction(action("Dismiss","dismiss"))
+            .addAction(action("Dismiss everywhere","dismiss"))
         if(r.getInt("count")<s.getInt("limit")) n.addAction(action("Snooze","snooze"))
         startForeground(17,n.build())
         val attr=AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build()
@@ -101,6 +126,7 @@ class RingService:Service(){
         getSystemService(Vibrator::class.java).cancel()
     }
     override fun onDestroy(){
+        listening=false
         active=null
         stopSound()
         handler.removeCallbacksAndMessages(null)
@@ -134,9 +160,8 @@ class Ringing:Activity(){
         val can=r.getInt("count")<s.getInt("limit")
         if(can)control("Snooze "+s.getInt("snooze")+" min",true,store().getBoolean("all",false))
         val all=store().getBoolean("all",false)
-        control(if(all)"Dismiss everywhere" else "Dismiss here",false,all)
-        if(can)control(if(store().getBoolean("all",false))"Snooze here" else "Snooze everywhere",true,!store().getBoolean("all",false))
-        control(if(all)"Dismiss here" else "Dismiss everywhere",false,!all)
+        control("Dismiss everywhere",false,true)
+        if(can)control(if(all)"Snooze here" else "Snooze everywhere",true,!all)
         setContentView(ScrollView(this).apply{isFillViewport=true;addView(box)})
     }
 }

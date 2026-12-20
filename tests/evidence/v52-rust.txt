@@ -1,0 +1,36 @@
+test sync::private::android_dismiss_roundtrip ... ignored, requires a fresh disposable Android group, invitation on stdin
+test sync::private::android_qr_roundtrip ... ignored, paired lab Android device required, one-use QR provided through stdin
+test sync::private::tests::workerd_clients_encrypted ... ignored, requires a disposable workerd instance
+test workerd_clients::workerd_clients ... ignored, requires tests/workerd.mjs to create isolated workerd storage
+test sync::tests::access_is_bound_to_the_personal_worker ... ok
+test tests::switching_groups_retains_local_clocks_and_uses_a_new_credential_slot ... ok
+test tests::scheduling_requires_a_current_acknowledgement ... ok
+test tests::snooze_and_dismiss_only_one_occurrence ... ok
+test native::toast::tests::native_actions_match_the_live_occurrence_and_snooze_limit ... ok
+test sync::private::tests::encrypted_payload_authenticates_and_hides_labels ... ok
+test tests::https_rejects_untrusted_endpoint_without_panicking ... ok
+test tests::render_long_labels_and_many_timers ... ok
+test tests::reference_touch_paths_save_correct_time_and_duration ... ok
+test tests::keypad_after_delete_fits_above_play ... ok
+test tests::real_rune_navigation_and_validation ... ok
+test result: ok. 11 passed; 0 failed; 4 ignored; 0 measured; 0 filtered out; finished in 2.95s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test fold_gap_fixed_travel_skip_and_date ... ok
+test reject_network_outlier ... ok
+test expired_once_is_never_the_next_alarm ... ok
+test suspend_clock_jump_reboot_laps_and_multiple_timers ... ok
+test yearly ... ok
+test offline_queue_survives_restarts_and_fences_stale_writes ... ok
+test non_negative_elapsed ... ok
+test concurrent_ringing_processes_queue_each_dismissal_once ... ok
+test two_devices_faults_and_compaction ... ok
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.86s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test workerd_clients::workerd_clients ... ok
+test sync::private::tests::workerd_clients_encrypted ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 0.52s
+test sync::private::tests::workerd_clients_encrypted ... ok
+test workerd_clients::workerd_clients ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 3.92s

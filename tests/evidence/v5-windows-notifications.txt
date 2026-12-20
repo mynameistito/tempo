@@ -1,0 +1,4 @@
+alarm delivered with expected controls
+alarm cleared after a matching action
+timer delivered with expected controls
+timer cleared after a matching action

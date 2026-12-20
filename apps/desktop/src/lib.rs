@@ -1,4 +1,4 @@
-use chrono::{Offset, TimeZone, Utc};
+use chrono::{TimeZone, Utc};
 use chrono_tz::Tz;
 use rune::{
     AppSpec, Color, Cx, El, TextEdit, TextStyle, Tx, col, el, oklch, row, text, text_input,
@@ -78,6 +78,8 @@ struct State {
     quit: bool,
     network: sync::Network,
     devices: Vec<sync::Device>,
+    #[cfg(windows)]
+    external_action: String,
     rev: String,
     offset: Ms,
 }
@@ -114,8 +116,8 @@ fn init() -> State {
             .get("lastPage")
             .ok()
             .and_then(|x| x.parse().ok())
-            .filter(|&i| matches!(i, 0..=3 | 5))
-            .unwrap_or(0),
+            .filter(|&i| matches!(i, 1..=3))
+            .unwrap_or(1),
         undo: None,
         chrome: None,
         fields: std::array::from_fn(|_| TextEdit::new("")),
@@ -128,6 +130,8 @@ fn init() -> State {
         quit: false,
         network: sync::Network::new(),
         devices: vec![],
+        #[cfg(windows)]
+        external_action: String::new(),
         rev: String::new(),
         offset: 0,
         db,
@@ -144,6 +148,14 @@ fn init() -> State {
         s.refresh()?;
         if !headless() && s.ring.is_none() {
             s.reconcile()?;
+            #[cfg(windows)]
+            if std::env::args().nth(1).as_deref() == Some("--pair-phone")
+                && s.db.get("url")? == sync::PUBLIC
+            {
+                s.navigate(4);
+                s.layout.devices = true;
+                return s.connect("invite");
+            }
             s.connect("")?
         }
         Ok(())
@@ -474,7 +486,23 @@ fn poll(s: &mut State, _: f64, tx: &mut Tx) -> bool {
             }
             #[cfg(windows)]
             if let Ok(status) = s.db.get("result") {
-                s.diagnostics = status
+                s.diagnostics = status;
+                if let Ok(info) = s.db.get("notification_status")
+                    && !info.is_empty()
+                {
+                    s.diagnostics.push_str(&format!("\n{info}"));
+                }
+            }
+            #[cfg(windows)]
+            if s.ring.is_none()
+                && let Ok(action) = s.db.get("windows_action")
+                && s.external_action != action
+            {
+                s.external_action = action;
+                s.run(|s| {
+                    s.refresh()?;
+                    s.connect("")
+                });
             }
             #[cfg(target_os = "android")]
             if let Err(e) = s.consume_actions() {
@@ -484,7 +512,8 @@ fn poll(s: &mut State, _: f64, tx: &mut Tx) -> bool {
                 && (s.now.utc - r.at > r.sound.silence as i64 * 60000
                     || s.items
                         .iter()
-                        .any(|e| e.key == format!("action-{}-{}", r.occurrence, r.count)))
+                        .any(|e| e.key == format!("action-{}-{}", r.occurrence, r.count) ||
+                            matches!(e.value.as_ref().map(|v|&v.item), Some(Item::Action{occurrence,until:None,..}) if occurrence==&r.occurrence)))
             {
                 s.quit = true
             }
@@ -531,7 +560,15 @@ pub fn start() {
             }
             return;
         }
-        if std::env::args().nth(1).is_none() && !native::unique("window") {
+        if std::env::args().nth(1).as_deref() == Some("--ring") {
+            native::toast::present();
+            return;
+        }
+        if matches!(
+            std::env::args().nth(1).as_deref(),
+            None | Some("--pair-phone")
+        ) && !native::unique("window")
+        {
             native::activate();
             return;
         }
@@ -549,27 +586,28 @@ impl State {
     fn respond(&mut self, z: bool, all: bool) -> anyhow::Result<()> {
         let r = self.ring.clone().unwrap();
         let until = z.then_some(self.now.utc + i64::from(r.sound.snooze) * 60000);
-        let key = format!("action-{}-{}", r.occurrence, r.count);
-        let v = Entry {
-            label: r.label,
-            targets: if all {
-                vec![]
-            } else {
-                vec![self.now.device.clone()]
-            },
-            sound: r.sound,
-            item: Item::Action {
-                occurrence: r.occurrence,
-                until,
-                count: r.count,
-            },
-        };
-        if all {
-            self.save(key, String::new(), Some(v))?
+        if !z || all {
+            self.db.record_action(&r.occurrence, r.count, until)?;
+            self.refresh()?;
+            #[cfg(windows)]
+            if !headless() {
+                self.db.set("windows_action", &id())?;
+            }
         } else {
+            let key = format!("action-{}-{}", r.occurrence, r.count);
+            let v = Entry {
+                label: r.label,
+                targets: vec![self.now.device.clone()],
+                sound: r.sound,
+                item: Item::Action {
+                    occurrence: r.occurrence,
+                    until,
+                    count: r.count,
+                },
+            };
             self.db.set(&key, &serde_json::to_string(&v)?)?;
-            self.reconcile()?;
         }
+        self.reconcile()?;
         self.quit = true;
         Ok(())
     }

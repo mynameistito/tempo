@@ -405,6 +405,24 @@ mod tests {
         assert_eq!(read["events"][0]["value"]["label"], "Private morning");
         call(&id(), "", "join", field(&rotation, "code")?, vec![])?;
         let _: Reply = serde_json::from_value(read)?;
+        for (sender, from, receiver, to) in [(&a, first, &c, survivor), (&c, survivor, &a, first)] {
+            let local = init();
+            let occurrence = id();
+            local.db.record_action(&occurrence, 0, None)?;
+            let pending = local.db.queue()?;
+            for _ in 0..2 {
+                call(sender, from, "sync", "", pending.clone())?;
+            }
+            let reply: Reply = serde_json::from_value(call(receiver, to, "sync", "", vec![])?)?;
+            assert_eq!(
+                reply
+                    .events
+                    .iter()
+                    .filter(|e| e.id == pending[0].id)
+                    .count(),
+                1
+            );
+        }
         Ok(())
     }
 }
@@ -472,4 +490,76 @@ fn android_qr_roundtrip() -> anyhow::Result<()> {
 #[cfg(all(windows, test))]
 fn join_for_replay(code: &str) -> Value {
     json!({"command":"join","input":code,"name":"Replay lab","device":id()})
+}
+
+#[cfg(all(windows, test))]
+#[test]
+#[ignore = "requires a fresh disposable Android group, invitation on stdin"]
+fn android_dismiss_roundtrip() -> anyhow::Result<()> {
+    let read = || -> anyhow::Result<String> {
+        let mut line = String::new();
+        std::io::stdin().read_line(&mut line)?;
+        ensure!(!line.trim().is_empty(), "Lab control disconnected");
+        Ok(line.trim().to_string())
+    };
+    let invite = read()?;
+    ensure!(invite.starts_with('P'), "Expected a lab invitation");
+    let device = id();
+    let call = |cmd: &str, input: &str, cred: &str, events: Vec<Event>| {
+        send(
+            PUBLIC,
+            cred,
+            json!({"device":device,"name":"Windows dismissal lab","command":cmd,"input":input,"operations":events,"ack":{},"cursor":0}),
+        )
+    };
+    let enrollment = call("join", &invite, "", vec![])?;
+    let identity = field(&enrollment, "token")?;
+    let sync = |events| -> anyhow::Result<Reply> {
+        Ok(serde_json::from_value(call("sync", "", identity, events)?)?)
+    };
+    let group = sync(vec![])?;
+    ensure!(
+        group.devices.len() == 2 && group.events.is_empty(),
+        "Use an empty disposable lab"
+    );
+    for pc in [true, false] {
+        let mut app = init();
+        app.page = 2;
+        app.edit(None);
+        app.submit(Some(30000))?;
+        let r = plan(&app.items, &app.now, app.zone, app.now.utc).remove(0);
+        let reply = sync(app.db.queue()?)?;
+        app.db
+            .merge(reply.rev, reply.full, &reply.events, &reply.acked)?;
+        println!("LAB timer sent");
+        ensure!(read()? == "dismiss", "Expected dismissal");
+        let key = format!("action-{}-0", r.occurrence);
+        if pc {
+            app.ring = Some(r);
+            app.respond(false, false)?;
+            let reply = sync(app.db.queue()?)?;
+            ensure!(
+                reply.events.iter().any(|e| e.key == key),
+                "Dismiss not saved"
+            );
+            println!("LAB Windows dismissed");
+            ensure!(read()? == "next", "Expected next");
+        } else {
+            for _ in 0..10 {
+                if sync(vec![])?.events.iter().any(|e| {
+                    e.key == key
+                        && matches!(
+                            e.value.as_ref().map(|v| &v.item),
+                            Some(Item::Action { until: None, .. })
+                        )
+                }) {
+                    println!("LAB Android dismissed");
+                    return Ok(());
+                }
+                std::thread::sleep(Duration::from_secs(1));
+            }
+            anyhow::bail!("Android action missing");
+        }
+    }
+    unreachable!()
 }

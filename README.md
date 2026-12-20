@@ -13,9 +13,9 @@ A native clock for Android and Windows. Alarms, timers and stopwatches work offl
 
 ## Optional encrypted sync
 
-1. On your first device open the three-dot menu → Sync & devices → Enable sync. Save the recovery key in a password manager.
-2. Choose Pair another. On the second device open Sync & devices and scan the QR code on Android or enter the code manually. Tap Pair device. The code works once for five minutes.
-3. Check both device lists. An alarm intended for another device needs its scheduling confirmation. Unconfirmed alarms may only ring locally.
+1. On a new Windows installation, open **⋮ → Sync & devices → Enable sync** once. Save the recovery key privately.
+2. Choose **⋮ → Pair phone** on Windows. On Android open Tempo, choose **⋮ → Scan pairing QR**, allow camera use and point at the Windows screen. Tap **Pair device** to confirm. You can also enter the code manually. The code expires in five minutes and works once.
+3. Check both device lists and verify the schedule acknowledgement on the intended phone. Pairing an already connected Android installation switches its sync group and uploads local data. The previous group keeps a copy. Keep its recovery key if you need to return.
 
 Only pair devices you trust. Every paired device can manage the group and create invitations. Anyone with the recovery key can join. To recover, enter it in the pairing field. If you lose every device and the recovery key, the operator cannot restore access. Removing a device rotates the group key and replaces the recovery key. Save the replacement. The removed device retains local copies and may still ring.
 
@@ -25,7 +25,13 @@ Cloud sync is optional. When enabled, the clients encrypt alarm definitions, lab
 
 The service supports up to ten active devices per group and limits requests, retained records and encrypted storage. There is no guaranteed service availability, external security audit, automatic expiry of inactive groups or self-service group deletion in this version. Deleting a record syncs a tombstone. Uninstalling the app does not remove synced data. Use local-only mode if these limits do not suit you.
 
-See the [encrypted sync release notes](docs/encrypted-sync.md), the [Google Clock comparison](docs/clock-comparison.md) and the [phone acceptance tests](docs/acceptance.md).
+## Using Tempo
+
+Switch between Alarm, Timer and Stopwatch with the navigation bar or Alt+1 through Alt+3 on Windows. Settings is under the three-dot menu. On Windows, look for the alarm or timer notification in Win+N if Do Not Disturb hides the banner. Check Settings → System → Notifications in Windows. The background process must be running to deliver new alerts.
+
+Dismiss stops the same occurrence on all paired devices as they sync. This includes the Windows notification body, Dismiss button and removal from Notification Center. Windows never opens a separate ringing window. If Windows blocks notifications, right-click the Tempo tray icon and choose **Dismiss ringing alerts everywhere**. This affects every alert currently ringing on the PC. Snooze has a separate setting.
+
+See the [0.5.2 verification record](docs/windows-and-pairing.md), [protocol notes](docs/encrypted-sync.md) and [hardware checks](docs/acceptance.md).
 
 ## Platform notes
 
@@ -35,15 +41,9 @@ See the [encrypted sync release notes](docs/encrypted-sync.md), the [Google Cloc
 
 ## What follows you
 
-After pairing, all clients use one private sync group. Alarms, timers, stopwatch sessions and laps, world clocks, appearance, time format, timer presets, recent durations, sound choices, snooze defaults and default targets persist locally and sync. Device targeting controls where an event rings. It does not hide the event on other devices. The empty target list includes future devices. A new or edited alarm only shows **scheduled** for a device after that specific version receives a future deadline.
+After pairing, all clients use one private sync group. Alarms, timers, stopwatch sessions and laps, appearance, time format, timer presets, recent durations, sound choices, snooze defaults and default targets persist locally and sync. Device targeting controls where an event rings. It does not hide the event on other devices. The empty target list includes future devices. A new or edited alarm only shows **scheduled** for a device after that specific version receives a future deadline.
 
-OS permissions, imported audio files, login and window behaviour, device credentials, local dismissals and local snoozes stay on the relevant device. An offline edit waits in that device's database until it can sync. A phone cannot ring a new alarm it has yet to receive. If you change the same item or preferences on two offline devices, the first accepted version wins. See the [conflict rules](docs/architecture.md).
-
-## Use
-
-Use the navigation rail or bottom tabs. The plus button adds a world city, alarm, timer or stopwatch. Select an alarm's time to edit it. Expand a row to skip, duplicate, save a preset, export laps or delete. Empty target lists mean all paired devices. Check the schedule status for each target. Pending changes remain in SQLite until accepted. If an alarm is important, check the phone directly while it is offline.
-
-Tap **Alarm → +**, select the hour and minute, check AM or PM and choose OK. Tap the keyboard icon for the full editor, which takes 24-hour input. Expand an alarm to change its repeat, sound or targets. Bedtime uses separately confirmed recurring wake and reminder alarms. For timers, enter digits from right to left and tap play. The three-dot menu contains presets, timer options, stopwatch sessions and Settings. Enter an IANA zone such as Pacific/Auckland or leave it blank to follow the device. Enter a date or select weekdays. The full editor starts the week on Monday. Expanded rows start on Sunday. Tap a world city to remove it. Use Alt+1 through Alt+5 or Escape on desktop.
+OS permissions, imported audio files, login and window behaviour, device credentials and local snoozes stay on the relevant device. An offline edit waits in that device's database until it can sync. A phone cannot ring a new alarm it has yet to receive. If you change the same item or preferences on two offline devices, the first accepted version wins. See the [conflict rules](docs/architecture.md).
 
 ## Build and verify
 
@@ -60,6 +60,6 @@ bun.exe install --frozen-lockfile
 ./scripts/android.ps1
 ```
 
-The Rune checkout is pinned and deliberately excluded from source control. Run the pin script before any Cargo command in a new checkout. Android uses the Kotlin host from exactly that checkout. The release procedure is in [deployment](docs/cloudflare.md). Windows signing supports an external TEMPO_SIGN_CERT_SHA1 certificate with SignTool on PATH. Windows binaries are currently unsigned.
+The Rune checkout is pinned and deliberately excluded from source control. Run the pin script before any Cargo command in a new checkout. Android uses the Kotlin host from exactly that checkout. See [deployment](docs/encrypted-sync.md) for the current procedure. Windows signing supports an external TEMPO_SIGN_CERT_SHA1 certificate with SignTool on PATH. Windows binaries are currently unsigned.
 
 [Architecture and protocol](docs/architecture.md) · [Test run](docs/testing.md) · [Requirements and gaps](docs/requirements.md) · [Actual Rune renders](tests/visual) · [Runtime evidence](tests/evidence)

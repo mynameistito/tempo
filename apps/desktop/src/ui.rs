@@ -2,14 +2,7 @@ use super::*;
 use rune::{Key, KeyEvent, ScrollSpec};
 mod clock_app;
 pub use clock_app::Layout;
-const TABS: [&str; 6] = [
-    "Clock",
-    "Alarm",
-    "Timer",
-    "Stopwatch",
-    "Settings",
-    "Bedtime",
-];
+const TABS: [&str; 5] = ["", "Alarm", "Timer", "Stopwatch", "Settings"];
 type Scene = (&'static str, fn(&mut State));
 pub const SCENES: &[Scene] = &[
     ("alarms", |s| {
@@ -29,7 +22,19 @@ pub const SCENES: &[Scene] = &[
         s.submit(None).unwrap()
     }),
     ("keypad", |s| s.page = 2),
-    ("bedtime", |s| s.page = 5),
+    ("keypad-undo", |s| {
+        s.page = 2;
+        s.edit(None);
+        s.submit(None).unwrap();
+        s.undo = s.items.iter().find_map(|e| {
+            e.value
+                .as_ref()
+                .filter(|v| matches!(v.item, Item::Session(_)))
+                .cloned()
+        });
+        s.items.clear();
+        s.layout.timer_input = "5".into();
+    }),
     ("picker", |s| {
         s.page = 1;
         s.open_alarm(None)
@@ -60,8 +65,8 @@ pub fn key(s: &mut State, e: &KeyEvent, _: &mut Tx) -> bool {
     }
     match &e.key {
         Key::Escape => return s.go_back(),
-        Key::Text(t) if e.mods.alt && ["1", "2", "3", "4", "5"].contains(&t.as_str()) => {
-            s.navigate(t.parse::<usize>().unwrap() - 1)
+        Key::Text(t) if e.mods.alt && ["1", "2", "3"].contains(&t.as_str()) => {
+            s.navigate(t.parse::<usize>().unwrap())
         }
         _ => return false,
     }
@@ -81,7 +86,7 @@ fn fmt(ms: i64, fine: bool) -> String {
     }
     out
 }
-fn clock(s: &State, at: i64, zone: Tz, seconds: bool) -> String {
+pub(super) fn clock(s: &State, at: i64, zone: Tz, seconds: bool) -> String {
     let pattern = match (s.prefs.twelve, seconds) {
         (true, true) => "%-I:%M:%S %p",
         (true, false) => "%-I:%M %p",
@@ -687,169 +692,15 @@ impl Paint {
                 .child(button("Delete", false)),
         )
     }
-    fn home(self, s: &State) -> El {
-        let local = s.zone.timestamp_millis_opt(s.now.utc).unwrap();
-        let mut alarms = vec![];
-        let mut active = col().w_full().gap(12.);
-        for e in &s.items {
-            if let Some(v) = &e.value {
-                match &v.item {
-                    Item::Alarm(a) => {
-                        if let Some(at) = a.next(s.zone, s.now.utc) {
-                            alarms.push((at, &v.label))
-                        }
-                    }
-                    Item::Session(t) if t.running() => {
-                        let ms = t.remaining(&s.now).unwrap_or_else(|| t.total(&s.now));
-                        if t.duration.is_none() || ms > 0 {
-                            active = active.child(
-                                group().child(self.note(&v.label).grow(1.)).child(digits(
-                                    fmt(ms, false),
-                                    20.,
-                                    self.accent,
-                                )),
-                            )
-                        }
-                    }
-                    _ => (),
-                }
-            }
-        }
-        let mut face = col().w_full().px(8.).pt(12.).pb(22.).gap(8.);
-        if s.prefs.analogue {
-            face = face.child(analog(s, self))
-        } else {
-            let pattern = match (s.prefs.twelve, s.prefs.seconds) {
-                (true, true) => "%-I:%M:%S",
-                (true, false) => "%-I:%M",
-                (false, true) => "%H:%M:%S",
-                _ => "%H:%M",
-            };
-            let mut time = row().gap(9.).center_y().child(digits(
-                local.format(pattern).to_string(),
-                if self.small {
-                    if s.prefs.seconds {
-                        if s.prefs.twelve { 49. } else { 59. }
-                    } else {
-                        72.
-                    }
-                } else {
-                    96.
-                },
-                self.fg,
-            ));
-            if s.prefs.twelve {
-                time = time.child(
-                    line(local.format("%p").to_string(), 24., self.fg).pt(if s.prefs.seconds {
-                        19.
-                    } else {
-                        31.
-                    }),
-                )
-            }
-            face = face.child(time)
-        }
-        face = face.child(line(local.format("%a, %-d %b").to_string(), 18., self.fg));
-        if let Some((at, label)) = alarms.into_iter().min() {
-            face = face.child(
-                row()
-                    .center()
-                    .gap(7.)
-                    .min_h(42.)
-                    .role("button")
-                    .label("Next alarm")
-                    .on_press(|s: &mut State| s.page = 1)
-                    .child(glyph(1, 18., self.accent))
-                    .child(
-                        line(
-                            format!(
-                                "{}  ·  {}  ·  in {}",
-                                label,
-                                clock(s, at, s.zone, false),
-                                fmt(at - s.now.utc, false)
-                            ),
-                            14.,
-                            self.accent,
-                        )
-                        .truncate(),
-                    ),
-            )
-        }
-        let mut c = col().w_full().gap(10.).child(face).child(active);
-        if s.expanded == "zones" {
-            c = c.child(self.input(s, 2, "Search cities"));
-            let q = s.fields[2].text.to_lowercase().replace(' ', "_");
-            if !q.is_empty() {
-                for zone in chrono_tz::TZ_VARIANTS
-                    .into_iter()
-                    .filter(|z| z.name().to_lowercase().contains(&q))
-                    .take(6)
-                {
-                    c = c.child(self.btn(zone.name(), false, move |s| {
-                        s.run(|s| {
-                            if !s.prefs.zones.contains(&zone.name().into()) {
-                                s.prefs.zones.push(zone.name().into())
-                            }
-                            s.fields[2].clear();
-                            s.expanded.clear();
-                            s.preference()
-                        })
-                    }))
-                }
-            }
-        }
-        for (i, z) in s.prefs.zones.iter().enumerate() {
-            if let Ok(tz) = z.parse::<Tz>() {
-                let other = local.with_timezone(&tz);
-                let delta = (other.offset().fix().local_minus_utc()
-                    - local.offset().fix().local_minus_utc()) as f32
-                    / 3600.;
-                let title = z.split('/').next_back().unwrap().replace('_', " ");
-                let show = s.expanded == *z;
-                let zone = z.clone();
-                let mut card = self.card().padding(20.).child(
-                    group()
-                        .role("button")
-                        .label(title.clone())
-                        .focusable(true)
-                        .on_press(move |s: &mut State| {
-                            s.expanded = if show { String::new() } else { zone.clone() }
-                        })
-                        .child(
-                            col()
-                                .grow(1.)
-                                .gap(4.)
-                                .child(line(title, 20., self.fg).truncate())
-                                .child(self.note(format!(
-                                    "{} · {} h {}",
-                                    other.format("%a"),
-                                    delta.abs(),
-                                    if delta < 0. { "behind" } else { "ahead" }
-                                ))),
-                        )
-                        .child(digits(
-                            clock(s, s.now.utc, tz, false),
-                            if self.small {
-                                if s.prefs.twelve { 26. } else { 34. }
-                            } else {
-                                43.
-                            },
-                            self.fg,
-                        )),
-                );
-                if show {
-                    card = card.child(self.btn("Remove city", false, move |s| {
-                        s.run(|s| {
-                            s.prefs.zones.remove(i);
-                            s.expanded.clear();
-                            s.preference()
-                        })
-                    }))
-                }
-                c = c.child(card)
-            }
-        }
-        c
+    #[cfg(target_os = "android")]
+    fn scan_button(self) -> El {
+        self.btn("Scan pairing QR", true, |s| {
+            s.navigate(4);
+            s.layout.devices = true;
+            s.expanded = "join-other".into();
+            s.run(|_| native::bridge("scan").map(drop))
+        })
+        .key("scan-pairing")
     }
     fn sync_panel(self, s: &State) -> El {
         let url = s.db.get("url").unwrap_or_default();
@@ -857,37 +708,66 @@ impl Paint {
             .w_full()
             .gap(12.)
             .child(line("Sync & devices", 23., self.fg))
-            .child(self.note(format!(
-                "{}   {}",
-                s.network.status,
-                s.db.get("last").unwrap_or_default()
-            )));
-        if url.is_empty() || url == sync::ORIGIN {
+            .child(
+                self.note(
+                    if let Ok(at) =
+                        s.db.get("last")
+                            .unwrap_or_default()
+                            .parse::<chrono::DateTime<Utc>>()
+                    {
+                        format!(
+                            "{} · Last sync {}",
+                            s.network.status,
+                            clock(s, at.timestamp_millis(), s.zone, false)
+                        )
+                    } else {
+                        s.network.status.clone()
+                    },
+                ),
+            );
+        let switching = url == sync::PUBLIC && s.expanded == "join-other";
+        if url.is_empty() || url == sync::ORIGIN || switching {
             if url == sync::ORIGIN {
                 c=c.child(self.note("Legacy private sync. Start an encrypted group on one device. Pair the others with its code. This keeps local data and leaves the old server copy in place."));
             }
-            c=c.child(self.card().child(line("New sync group",19.,self.fg))
-                .child(self.note("Keep clocks, alarms and preferences together. Save your recovery key somewhere safe. No sign-in required."))
-                .child(self.btn("Enable sync",true,|s|s.run(|s|s.connect("create"))).key("enable-sync")))
-                .child(line("Join a group",19.,self.fg))
-                .child(self.note("Use a code from Pair another, or enter your saved recovery key. Local clocks and settings will merge into this group."))
-                .child(self.input(s,5,"Pairing code or recovery key").secure())
-                .child(self.btn("Pair device",false,|s|s.run(|s|s.connect("join"))).key("pair"));
+            c=c.child(line("Connect to another device",19.,self.fg))
+                .child(self.note("On Windows, choose Pair phone from the menu. Pairing merges your local clocks and settings with the other device."));
+            if switching {
+                c=c.child(self.note("Pair device switches this phone to the scanned group and shares its local data there. Your old group keeps its copy. Keep its recovery key if you need to return."))
+                    .child(self.btn("Cancel",false,|s|{s.fields[5].clear();s.expanded.clear();s.message.clear();}));
+            }
             #[cfg(target_os = "android")]
-            {
-                c = c.child(self.btn("Scan pairing QR", false, |s| {
-                    s.run(|_| {
-                        native::bridge("scan")?;
-                        Ok(())
+            if s.fields[5].text.is_empty() {
+                c = c.child(self.scan_button());
+            }
+            c = c
+                .child(self.input(s, 5, "Pairing code or recovery key").secure())
+                .child(
+                    self.btn("Pair device", !s.fields[5].text.is_empty(), |s| {
+                        s.run(|s| s.connect("join"))
                     })
+                    .key("pair"),
+                );
+            if s.fields[5].text.is_empty() && !switching {
+                c=c.child(self.card().child(line("First device?",19.,self.fg))
+                    .child(self.note("Create a new sync group and save your recovery key. No sign-in required."))
+                    .child(self.btn("Enable sync",false,|s|s.run(|s|s.connect("create"))).key("enable-sync")));
+            } else if !s.fields[5].text.is_empty() {
+                c = c.child(self.btn("Clear code", false, |s| {
+                    s.fields[5].clear();
+                    s.message.clear();
                 }));
             }
             return c;
         }
+        #[cfg(target_os = "android")]
+        if s.network.code.is_empty() {
+            c = c.child(self.scan_button());
+        }
         if !s.network.code.is_empty() {
             let recovery = s.network.code.starts_with('R');
             let mut share=self.card().child(line(if recovery{"Save your recovery key"}else{"Pair another device"},19.,self.fg))
-               .child(self.note(if recovery{"Store this key privately. Anyone with it can access your clocks. It replaces the previous key. This view hides in five minutes."}else{"Scan from another device or type this one-use code within five minutes."}))
+               .child(self.note(if recovery{"Store this key privately. Anyone with it can access your clocks. It replaces the previous key. This view hides in five minutes."}else{"On your phone, open Tempo → ⋮ → Scan pairing QR, then tap Pair device. This code works once for five minutes."}))
                .child(line(&s.network.code,17.,self.accent).wrap_anywhere());
             if !recovery {
                 share = share.child(row().w_full().center().child(pair_qr(&s.network.code)))
@@ -1011,21 +891,6 @@ impl Paint {
                             s.preference()
                         })
                     }))
-                    .child(self.btn("Seconds", s.prefs.seconds, |s| {
-                        s.run(|s| {
-                            s.prefs.seconds ^= true;
-                            s.preference()
-                        })
-                    })),
-            )
-            .child(
-                group()
-                    .child(self.btn("Analogue", s.prefs.analogue, |s| {
-                        s.run(|s| {
-                            s.prefs.analogue ^= true;
-                            s.preference()
-                        })
-                    }))
                     .child(self.btn("Accent", true, |s| {
                         s.run(|s| {
                             s.prefs.accent = (s.prefs.accent + 1) % 4;
@@ -1039,7 +904,7 @@ impl Paint {
                     s.preference()
                 })
             }))
-            .child(self.btn("Dismiss everywhere by default", s.prefs.all, |s| {
+            .child(self.btn("Snooze everywhere by default", s.prefs.all, |s| {
                 s.run(|s| {
                     s.prefs.all ^= true;
                     s.preference()
@@ -1064,6 +929,9 @@ impl Paint {
         }
         #[cfg(windows)]
         {
+            c = c.child(self.btn("Windows notification settings", false, |s| {
+                s.run(|_| native::bridge("notifications").map(drop))
+            }));
             c = c.child(
                 group()
                     .child(self.btn("Pin above", false, |s| {
@@ -1165,7 +1033,7 @@ pub fn view(s: &State, cx: &mut Cx<State>) -> El {
             .child(p.note(format!("Scheduled {}", clock(s, r.at, s.zone, true))));
         for (label, z, all) in [
             ("Snooze", true, s.prefs.all),
-            ("Dismiss", false, s.prefs.all),
+            ("Dismiss everywhere", false, true),
             (
                 if s.prefs.all {
                     "Snooze here"
@@ -1173,15 +1041,6 @@ pub fn view(s: &State, cx: &mut Cx<State>) -> El {
                     "Snooze everywhere"
                 },
                 true,
-                !s.prefs.all,
-            ),
-            (
-                if s.prefs.all {
-                    "Dismiss here"
-                } else {
-                    "Dismiss everywhere"
-                },
-                false,
                 !s.prefs.all,
             ),
         ] {
@@ -1299,52 +1158,12 @@ fn glyph(i: usize, size: f32, c: Color) -> El {
     rune::icon(&ICONS[i], size).color(c)
 }
 
-fn analog(s: &State, p: Paint) -> El {
-    use chrono::Timelike;
-    let t = s.zone.timestamp_millis_opt(s.now.utc).unwrap();
-    let point = |fraction: f32, length: f32| {
-        let a = std::f32::consts::TAU * fraction;
-        [100. + a.sin() * length, 100. - a.cos() * length]
-    };
-    let mut face = rune::Shape::new();
-    for i in 0..60 {
-        let f = i as f32 / 60.;
-        face = face.stroke_with(
-            vec![point(f, if i % 5 == 0 { 82. } else { 90. }), point(f, 94.)],
-            false,
-            if i % 5 == 0 { 3. } else { 1. },
-            rune::LineCap::Round,
-            p.dim,
-        );
-    }
-    let mins = t.minute() as f32 / 60.;
-    for (f, len, w, c) in [
-        (((t.hour() % 12) as f32 + mins) / 12., 48., 7., p.fg),
-        (mins, 74., 4., p.fg),
-        (t.second() as f32 / 60., 78., 2., p.accent),
-    ] {
-        if w > 2. || s.prefs.seconds {
-            face = face.stroke_with(
-                vec![[100., 100.], point(f, len)],
-                false,
-                w,
-                rune::LineCap::Round,
-                c,
-            );
-        }
-    }
-    el().size(200., 200.)
-        .fill(p.panel)
-        .radius(100.)
-        .child(rune::canvas(face).size(200., 200.))
-}
-
 fn pair_qr(code: &str) -> El {
     let Ok(matrix) = qrcode::QrCode::new(code.as_bytes()) else {
         return el();
     };
     let n = matrix.width();
-    let q = 5.;
+    let q = if cfg!(windows) { 7. } else { 5. };
     let w = (n + 8) as f32 * q;
     let mut shape = rune::Shape::new();
     let black = oklch(0., 0., 0.);

@@ -16,7 +16,7 @@ Use disposable test alarms, keep a separate trusted alarm and record OS version,
 ## Windows 11
 
 - [ ] Verify the Start menu shortcut, single instance, tray reopening, complete exit and registration at next login. Stop the tray scheduler before replacing binaries.
-- [ ] Check audible delivery with the main window open, minimized, closed and workstation locked. Verify toast, overlay, dismiss, snooze and simultaneous deadlines.
+- [ ] Check audible delivery with the main window open, minimized, closed and workstation locked. Verify native Windows notification, dismiss, snooze and simultaneous deadlines. Confirm no extra window opens. Clear a notification, then dismiss using the button. Confirm both stop the matching phone alert. Block Windows notifications and use the tray to dismiss ringing alerts. Verify the following recurrence is still scheduled.
 - [ ] Check supported sleep states with `powercfg /a` and armed wake timers with `powercfg /waketimers`. Test on AC and battery. Test resume inside and outside the missed-alarm interval. Verify the missed record. Do not assume powered-off delivery.
 - [ ] Move the clock between monitors at different DPI settings. Check resizing, keyboard shortcuts, pinning and assistive technology.
 

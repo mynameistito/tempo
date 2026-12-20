@@ -1,7 +1,7 @@
 # Use only the disposable AVDs with 30 seconds entered on Tempo's keypad.
-param([int]$X=360,[int]$Y=1460,[switch]$ReleaseLab)
-$d=if($ReleaseLab){'emulator-5578'}else{'emulator-5576'}
-$expected=if($ReleaseLab){'TempoRelease'}else{'TempoLab'}
+param([int]$X=360,[int]$Y=1460,[switch]$ReleaseLab,[switch]$QRLab)
+$d=if($QRLab){'emulator-5582'}elseif($ReleaseLab){'emulator-5578'}else{'emulator-5576'}
+$expected=if($QRLab){'TempoQRTest'}elseif($ReleaseLab){'TempoRelease'}else{'TempoLab'}
 if ((adb -s $d emu avd name |Select-Object -First 1).Trim() -ne $expected){throw 'Wrong emulator'}
 try{
  adb -s $d shell input tap $X $Y

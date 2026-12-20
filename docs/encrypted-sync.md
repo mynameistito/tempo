@@ -1,5 +1,7 @@
 # Tempo 0.4.0 · accountless sync
 
+This is the historical rollout record. See [0.5.2](windows-and-pairing.md) for the current public source, scanner and notification behaviour.
+
 ## Installation and recovery
 
 [Official binaries and checksums](https://github.com/mynameistito/tempo-downloads/releases/tag/v0.4.0) are available without signing in. Only downloads and instructions are public. The release APK upgrades the signed 0.3 installation. Keep a backup wake alarm while completing [hardware acceptance](acceptance.md).

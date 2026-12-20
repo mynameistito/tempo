@@ -97,7 +97,9 @@ class Receiver:BroadcastReceiver() {
         }
         val (key,token)=i.data!!.pathSegments
         if(i.action!="fire"){
-            RingService.active?.finishRing(token,i.action=="snooze",i.action?.endsWith("All")==true,i.action=="snoozeAll")
+            val snooze = i.action == "snooze" || i.action == "snoozeAll"
+            val all = !snooze || i.action == "snoozeAll" || c.store().getBoolean("all",false)
+            RingService.active?.finishRing(token,snooze,all,false)
             return
         }
         val r=JSONObject(c.store().getString("r:$key",null) ?: return)
@@ -112,6 +114,8 @@ class Receiver:BroadcastReceiver() {
         c.startForegroundService(Intent(c,RingService::class.java).putExtra("ring",r.toString()))
     }
 }
+class PairCamera : com.journeyapps.barcodescanner.CaptureActivity()
+
 class Main:dev.rune.RuneActivity() {
     private external fun initTempo(path:String,zone:String,boot:String)
     override fun onCreate(b:Bundle?) {
@@ -129,11 +133,14 @@ class Main:dev.rune.RuneActivity() {
     fun bridge(command:String):String {
         when(command){
             "scan" -> runOnUiThread {
-                com.google.mlkit.vision.codescanner.GmsBarcodeScanning.getClient(this).startScan()
-                    .addOnSuccessListener { result ->
-                        val value=result.rawValue.orEmpty()
-                        scanned.set(if(Regex("P[A-Z2-7]{26}").matches(value)) value else "invalid")
-                    }.addOnFailureListener { scanned.set("unavailable") }
+                scanned.set("")
+                val options = com.journeyapps.barcodescanner.ScanOptions()
+                    .setCaptureActivity(PairCamera::class.java)
+                    .setDesiredBarcodeFormats(com.journeyapps.barcodescanner.ScanOptions.QR_CODE)
+                    .setOrientationLocked(false)
+                    .setBeepEnabled(false)
+                    .setPrompt("Point at the pairing code in Tempo on your other device")
+                startActivityForResult(options.createScanIntent(this), 72)
             }
             "scanResult" -> return scanned.getAndSet("")
             "paired" -> {getSharedPreferences("local",MODE_PRIVATE).edit().putBoolean("paired",true).apply();enableHints()}
@@ -142,9 +149,12 @@ class Main:dev.rune.RuneActivity() {
             "full" -> if(Build.VERSION.SDK_INT>=34) startActivity(Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT,Uri.parse("package:$packageName")))
             "import" -> startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).setType("audio/*").addCategory(Intent.CATEGORY_OPENABLE),71)
             "actions" -> return store().getString("actions","[]")!!
-            "clear" -> store().edit().remove("actions").commit()
             "report" -> return report()
             else -> {
+                if(command.startsWith("clear:")){
+                    if(store().getString("actions","[]")==command.substringAfter(':')) store().edit().remove("actions").commit()
+                    return "ok"
+                }
                 if(command.startsWith("saveCredential:")){
                     val credential=JSONObject(command.substringAfter(':'))
                     val id=credential.getString("id")
@@ -174,6 +184,15 @@ class Main:dev.rune.RuneActivity() {
         if(getSharedPreferences("local",MODE_PRIVATE).getBoolean("paired",false)) deferSync()
     }
     override fun onActivityResult(code:Int,result:Int,data:Intent?) {
+        if (code == 72) {
+            if (result == RESULT_OK) {
+                val value = data?.getStringExtra("SCAN_RESULT").orEmpty()
+                scanned.set(if (Regex("P[A-Z2-7]{26}").matches(value)) value else "invalid")
+            } else if (checkSelfPermission(android.Manifest.permission.CAMERA) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                scanned.set("unavailable")
+            }
+            return
+        }
         if(code!=71) {super.onActivityResult(code,result,data);return}
         data?.data?.let { uri ->
             contentResolver.takePersistableUriPermission(uri,Intent.FLAG_GRANT_READ_URI_PERMISSION)
@@ -193,16 +212,26 @@ fun Context.reconcile(command:String):String{
                 store().edit().putBoolean("all",payload.optBoolean("all")).apply()
                 val items=payload.getJSONArray("rings")
                 val actions=payload.getJSONArray("actions")
+                val dismissed = mutableSetOf<String>()
                 for(index in 0 until actions.length()){
                     val a=actions.getJSONObject(index)
+                    if(a.isNull("until")) dismissed.add(a.getString("occurrence"))
+                }
+                val service = RingService.active
+                service?.rings?.values?.toList()?.filter { it.getString("occurrence") in dismissed }
+                    ?.forEach { service.finishRing(it.token(),false,false,false) }
+                schedules().filter { it.getString("occurrence") in dismissed }.forEach { cancelRing(it) }
+                for(index in 0 until actions.length()){
+                    val a=actions.getJSONObject(index)
+                    if(a.getString("occurrence") in dismissed) continue
                     val token=a.getString("occurrence")+":"+a.getInt("count")
-                    RingService.active?.finishRing(token,!a.isNull("until")&&a.getLong("until")>System.currentTimeMillis(),false,false,a.optLong("until",0))
-                    if(a.isNull("until")) schedules().filter{it.getString("occurrence")==a.getString("occurrence")&&it.getInt("count")>0}.forEach{cancelRing(it)}
+                    RingService.active?.finishRing(token,false,false,false,a.optLong("until",0))
                 }
                 val keys=mutableSetOf<String>()
                 val ack=JSONObject()
                 for(j in 0 until items.length()){
                     val r=items.getJSONObject(j)
+                    if(r.getString("occurrence") in dismissed) continue
                     val key=r.getString("key")
                     if(r.getInt("count")>0 && schedules().any{it.token()==r.token()}) continue
                     keys.add(key)

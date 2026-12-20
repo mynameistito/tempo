@@ -1,3 +1,5 @@
+#[path = "windows/toast.rs"]
+pub mod toast;
 use super::*;
 use std::{
     process::Command,
@@ -98,6 +100,11 @@ pub fn bridge(s: &str) -> anyhow::Result<String> {
                 unsafe { PlaySoundW(null(), null_mut(), 0) };
             });
         }
+        "notifications" => {
+            Command::new("explorer.exe")
+                .arg("ms-settings:notifications")
+                .spawn()?;
+        }
         "exit" => notify("stop")?,
         "startup" | "disable" => {
             let path = "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run";
@@ -159,6 +166,9 @@ pub fn background() -> anyhow::Result<()> {
     }
     let db = open()?;
     let device = db.get("device")?;
+    if toast::enabled() {
+        toast::report(&db);
+    }
     let _tray = if std::env::var_os("TEMPO_HOME").is_none() {
         match tray() {
             Ok(t) => Some(t),
@@ -217,23 +227,6 @@ pub fn background() -> anyhow::Result<()> {
                     if missed {
                         db.set("result", &format!("Missed • {}", r.label))?;
                     } else {
-                        if std::env::var_os("TEMPO_HOME").is_none() {
-                            let label = r.label.clone();
-                            let uid = r.occurrence.clone();
-                            std::thread::spawn(move || {
-                                let identity =
-                                    rune_notify::Identity::new("nz.tempo.clock", "Tempo");
-                                if rune_notify::register(&identity).is_err()
-                                    || !rune_notify::post(
-                                        &rune_notify::Notification::new(uid, label)
-                                            .body("Open Tempo to snooze or dismiss")
-                                            .sound(false),
-                                    )
-                                {
-                                    eprintln!("Notification unavailable")
-                                }
-                            });
-                        }
                         let file = dir().join(format!("ring-{}.json", id()));
                         std::fs::write(&file, serde_json::to_vec(&r)?)?;
                         Command::new(std::env::current_exe()?)
@@ -293,24 +286,21 @@ pub fn background() -> anyhow::Result<()> {
 
 fn tray() -> anyhow::Result<rune::Tray> {
     use rune::{Tray, TrayEvent, TrayIcon, TrayItem, TraySpec};
-    let mut pixels = vec![];
-    for y in -16i32..16 {
-        for x in -16i32..16 {
-            let r = x * x + y * y;
-            let ink = (144..=225).contains(&r)
-                || (x.abs() <= 1 && (-9..=0).contains(&y))
-                || ((0..=7).contains(&x) && (y * 2 - x).abs() <= 2);
-            pixels.extend_from_slice(&[187, 170, 255, if ink { 255 } else { 0 }]);
-        }
-    }
-    let spec = TraySpec::new("nz.tempo.clock", "Tempo", TrayIcon::rgba(32, 32, pixels))
+    let icon = TrayIcon::from_png(include_bytes!("../icons/tempo-32.png"))?;
+    let spec = TraySpec::new("nz.tempo.clock", "Tempo", icon)
         .tooltip("Tempo • alarms running")
         .menu(vec![
             TrayItem::action("open", "Open Tempo"),
+            TrayItem::action("dismiss", "Dismiss ringing alerts everywhere"),
             TrayItem::action("stop", "Stop background alarms"),
         ]);
     let path = std::env::current_exe()?;
     Ok(Tray::new(spec, move |event| match event {
+        TrayEvent::Menu(action) if action == "dismiss" => {
+            if let Err(e) = toast::dismiss_ringing() {
+                eprintln!("Unable to dismiss ringing alerts: {e}");
+            }
+        }
         TrayEvent::Menu(id) if id == "stop" => {
             if let Err(e) = notify("stop") {
                 eprintln!("{e}")
@@ -396,12 +386,13 @@ fn sync_once(listening: &std::sync::Arc<std::sync::atomic::AtomicBool>) -> anyho
     if url.is_empty() {
         return Ok(true);
     }
-    if main_open() {
+    if main_open() && db.queue()?.is_empty() {
         return Ok(false);
     }
     let device = db.get("device")?;
+    let slot = db.get("credential_slot")?;
     let cred = rune::credentials::Credentials::system()
-        .read(&format!("nz.tempo/{url}/{device}"))?
+        .read(&format!("nz.tempo/{url}/{device}{slot}"))?
         .ok_or_else(|| anyhow::anyhow!("Credential missing"))?;
     let token = std::str::from_utf8(cred.secret())?;
     let data = json!({"v":1,"command":"sync","input":"","name":"Windows","device":device,

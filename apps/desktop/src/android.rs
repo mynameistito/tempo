@@ -10,6 +10,8 @@ struct Host {
     zone: Tz,
     boot: String,
 }
+// A pending pull from the previous group must never overwrite a new enrollment.
+pub(super) static ENROLLMENT: Mutex<()> = Mutex::new(());
 static HOST: Mutex<Option<Host>> = Mutex::new(None);
 static DIR: OnceLock<PathBuf> = OnceLock::new();
 #[unsafe(no_mangle)]
@@ -111,25 +113,7 @@ fn save_actions(db: &Db, pending: &str) -> anyhow::Result<()> {
     }
     let batch: Vec<Action> = serde_json::from_str(pending)?;
     for a in batch {
-        let key = format!("action-{}-{}", a.occurrence, a.count);
-        if !db.all()?.iter().any(|e| e.key == key) {
-            let v = Entry {
-                label: String::new(),
-                targets: vec![],
-                sound: Sound::default(),
-                item: Item::Action {
-                    occurrence: a.occurrence,
-                    count: a.count,
-                    until: (a.until > 0).then_some(a.until),
-                },
-            };
-            db.save(&Event {
-                id: id(),
-                key,
-                parent: String::new(),
-                value: Some(v),
-            })?;
-        }
+        db.record_action(&a.occurrence, a.count, (a.until > 0).then_some(a.until))?;
     }
     Ok(())
 }
@@ -152,7 +136,7 @@ impl State {
         let pending = bridge("actions")?;
         if pending != "[]" {
             save_actions(&self.db, &pending)?;
-            bridge("clear")?;
+            bridge(&format!("clear:{pending}"))?;
             self.refresh()?;
             self.connect("")?;
         }
@@ -177,6 +161,7 @@ extern "system" fn Java_nz_tempo_Refresh_sync(
         let boot: String = env.get_string(&boot)?.into();
         let actions: String = env.get_string(&actions)?.into();
         let db = Db::open(PathBuf::from(path).join("tempo.sqlite"))?;
+        let slot = db.get("credential_slot")?;
         let url = db.get("url")?;
         if url.is_empty() {
             return Ok(());
@@ -194,13 +179,22 @@ extern "system" fn Java_nz_tempo_Refresh_sync(
                 .l()?;
             Ok(env.get_string(&JString::from(result))?.into())
         };
-        let token = invoke("token", &format!("nz.tempo/{url}/{device}"))?;
+        let token = invoke("token", &format!("nz.tempo/{url}/{device}{slot}"))?;
         let push = invoke("pushToken", "")?;
         save_actions(&db, &actions)?;
         for _ in 0..4 {
             let before = db.get("ack")?;
             let data = serde_json::json!({"v":1,"command":"sync","push":push,"device":device,"input":"","name":"Android","cursor":db.get("rev")?.parse::<i64>().unwrap_or(0),"operations":db.queue()?,"ack":serde_json::from_str::<serde_json::Value>(&before).unwrap_or(serde_json::json!({}))});
+            if db.get("credential_slot")? != slot {
+                return Ok(());
+            }
             let reply: sync::Reply = serde_json::from_value(sync::send(&url, &token, data)?)?;
+            let enrollment = ENROLLMENT
+                .lock()
+                .map_err(|_| anyhow::anyhow!("Enrollment unavailable"))?;
+            if db.get("credential_slot")? != slot {
+                return Ok(());
+            }
             db.merge(reply.rev, reply.full, &reply.events, &reply.acked)?;
             db.set("devices", &serde_json::to_string(&reply.devices)?)?;
             db.set("last", &Utc::now().to_rfc3339())?;
@@ -222,7 +216,11 @@ extern "system" fn Java_nz_tempo_Refresh_sync(
                 zone.parse().unwrap_or(chrono_tz::Pacific::Auckland),
                 now.utc,
             );
+            drop(enrollment);
             let ack = invoke("applyPlan", &payload(&events, &rings))?;
+            if db.get("credential_slot")? != slot {
+                return Ok(());
+            }
             db.set("ack", &ack)?;
             if ack == before && db.queue()?.is_empty() {
                 return Ok(());
@@ -239,4 +237,70 @@ extern "system" fn Java_nz_tempo_Refresh_sync(
         return 0;
     }
     1
+}
+
+/// Active only for the lifetime of an audible alarm. A cold-start ring has no
+/// Rune window or foreground socket. Pull on connect to catch a missed hint.
+#[unsafe(no_mangle)]
+extern "system" fn Java_nz_tempo_RingService_watch(
+    mut env: JNIEnv,
+    service: JObject,
+    path: JString,
+) {
+    let mut watch = || -> anyhow::Result<()> {
+        let path: String = env.get_string(&path)?.into();
+        let db = Db::open(PathBuf::from(path).join("tempo.sqlite"))?;
+        let url = db.get("url")?;
+        if url != sync::PUBLIC && url != sync::ORIGIN {
+            return Ok(());
+        }
+        let slot = db.get("credential_slot")?;
+        let name = env.new_string(format!("nz.tempo/{url}/{}{slot}", db.get("device")?))?;
+        let result = env
+            .call_method(
+                &service,
+                "token",
+                "(Ljava/lang/String;)Ljava/lang/String;",
+                &[JValue::Object(&name)],
+            )?
+            .l()?;
+        let token: String = env.get_string(&JString::from(result))?.into();
+        let mut ws = sync::open_socket(&url, &token)?;
+        let tcp = match ws.get_ref() {
+            tungstenite::stream::MaybeTlsStream::Rustls(tls) => tls.get_ref(),
+            _ => anyhow::bail!("Expected secure socket"),
+        };
+        tcp.set_read_timeout(Some(Duration::from_secs(2)))?;
+        let mut refresh = true;
+        while env
+            .call_method(
+                &service,
+                "watching",
+                "(Z)Z",
+                &[JValue::Bool(refresh.into())],
+            )?
+            .z()?
+        {
+            refresh = match ws.read() {
+                Ok(message) if message.is_close() => break,
+                Ok(message) => message.is_text(),
+                Err(tungstenite::Error::Io(e))
+                    if matches!(
+                        e.kind(),
+                        std::io::ErrorKind::WouldBlock | std::io::ErrorKind::TimedOut
+                    ) =>
+                {
+                    false
+                }
+                Err(e) => return Err(e.into()),
+            };
+        }
+        Ok(())
+    };
+    if watch().is_err() {
+        if env.exception_check().unwrap_or(false) {
+            let _cleared = env.exception_clear();
+        }
+        eprintln!("Ringing sync offline");
+    }
 }

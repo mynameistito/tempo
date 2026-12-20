@@ -170,9 +170,14 @@ impl Network {
         let device = db.get("device")?;
         #[cfg(windows)]
         let vault = Credentials::system();
-        let service = format!("nz.tempo/{url}/{device}");
+        let service = format!("nz.tempo/{url}/{device}{}", db.get("credential_slot")?);
         let token = if pairing {
-            anyhow::ensure!(existing.is_empty() || existing == ORIGIN, "Already paired");
+            anyhow::ensure!(
+                existing.is_empty()
+                    || existing == ORIGIN
+                    || (cfg!(target_os = "android") && existing == PUBLIC && cmd == "join"),
+                "Already paired"
+            );
             String::new()
         } else {
             #[cfg(target_os = "android")]
@@ -261,10 +266,16 @@ impl State {
 
                     #[cfg(target_os = "android")]
                     {
+                        let slot = format!("/{}", id());
                         native::bridge(&format!(
                             "saveCredential:{}",
-                            json!({"id":format!("nz.tempo/{}/{}",r.url,self.now.device),"token":token})
+                            json!({"id":format!("nz.tempo/{}/{}{slot}",r.url,self.now.device),"token":token})
                         ))?;
+                        let enrollment = native::ENROLLMENT
+                            .lock()
+                            .map_err(|_| anyhow::anyhow!("Enrollment unavailable"))?;
+                        self.db.begin_group_in_slot(&r.url, &slot)?;
+                        drop(enrollment);
                         native::bridge("paired")?;
                     }
                     #[cfg(windows)]
@@ -273,7 +284,11 @@ impl State {
                         "device",
                         token.as_bytes(),
                     )?;
+                    #[cfg(windows)]
                     self.db.begin_group(&r.url)?;
+                    self.expanded.clear();
+                    self.devices.clear();
+                    n.code.clear();
                     n.socket = Arc::default();
                     if r.command == "create" {
                         n.code = r.payload["code"].as_str().unwrap_or_default().to_owned();
@@ -299,6 +314,16 @@ impl State {
                     let before = self.db.get("ack")?;
                     self.db
                         .merge(reply.rev, reply.full, &reply.events, &reply.acked)?;
+                    if n.code.starts_with('P')
+                        && reply.devices.iter().any(|device| {
+                            device.revoked == 0
+                                && device.id != self.now.device
+                                && !self.devices.iter().any(|old| old.id == device.id)
+                        })
+                    {
+                        n.code.clear();
+                        self.message = "Device paired".into();
+                    }
                     self.db
                         .set("devices", &serde_json::to_string(&reply.devices)?)?;
                     self.db.set("last", &Utc::now().to_rfc3339())?;
@@ -334,23 +359,29 @@ impl State {
     }
 }
 
-pub fn socket_session(url: String, token: String, wake: impl Fn()) -> anyhow::Result<()> {
+pub(super) fn open_socket(
+    url: &str,
+    token: &str,
+) -> anyhow::Result<tungstenite::WebSocket<tungstenite::stream::MaybeTlsStream<std::net::TcpStream>>>
+{
+    // Direct Boot can start the ringing process before the first HTTP request.
+    agent()?;
     let live = if url.ends_with("/v2") {
-        url.clone()
+        url.to_owned()
     } else {
         format!("{url}/live")
     };
     let mut req = live.replacen("https:", "wss:", 1).into_client_request()?;
     let identity = if url.ends_with("/v2") {
-        Some(serde_json::from_str::<private::Identity>(&token)?)
+        Some(serde_json::from_str::<private::Identity>(token)?)
     } else {
         None
     };
     if let Some(i) = &identity {
         req.headers_mut().insert("x-tempo-group", i.group.parse()?);
     }
-    let token = identity.as_ref().map(|i| i.auth.as_str()).unwrap_or(&token);
-    let (token, gateway) = credentials(&url, token)?;
+    let token = identity.as_ref().map(|i| i.auth.as_str()).unwrap_or(token);
+    let (token, gateway) = credentials(url, token)?;
     if let Some((id, key)) = gateway {
         req.headers_mut().insert("cf-access-client-id", id.parse()?);
         req.headers_mut()
@@ -358,7 +389,12 @@ pub fn socket_session(url: String, token: String, wake: impl Fn()) -> anyhow::Re
     }
     req.headers_mut()
         .insert("authorization", format!("Bearer {token}").parse()?);
-    let (mut ws, _) = tungstenite::client::connect_with_config(req, None, 0)?;
+    let (ws, _) = tungstenite::client::connect_with_config(req, None, 0)?;
+    Ok(ws)
+}
+
+pub fn socket_session(url: String, token: String, wake: impl Fn()) -> anyhow::Result<()> {
+    let mut ws = open_socket(&url, &token)?;
     wake();
     loop {
         let msg = ws.read()?;
