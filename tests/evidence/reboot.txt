@@ -1,0 +1,14 @@
+Sun Dec 20 15:37:03 NZDT 2026
+>     ELAPSED_WAKEUP #4: Alarm{b60d4e6 type 2 origWhen 1861127 whenElapsed 1861127 nz.tempo}
+        tag=*walarm*:fire
+        type=ELAPSED_WAKEUP origWhen=+1m58s894ms window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x5
+Sun Dec 20 15:37:48 NZDT 2026
+>     ELAPSED_WAKEUP #9: Alarm{8c4ab26 type 2 origWhen 110127 whenElapsed 110127 nz.tempo}
+        tag=*walarm*:fire
+        type=ELAPSED_WAKEUP origWhen=+1m13s119ms window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x5
+exit 0
+Sun Dec 20 15:39:13 NZDT 2026
+  * ServiceRecord{b93907c u0 nz.tempo/.RingService}
+    isForeground=true foregroundId=17 types=00000002 foregroundNoti=Notification(channel=wake_v1 shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0xe2 color=0x00000000 category=alarm actions=2 vis=PRIVATE)
+  mCurrentFocus=Window{c855403 u0 nz.tempo/nz.tempo.Ringing}
+exit 0

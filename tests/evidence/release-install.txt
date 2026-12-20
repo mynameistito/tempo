@@ -1,0 +1,14 @@
+Performing Streamed Install
+Success
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=nz.tempo/.Main }
+Status: ok
+LaunchState: COLD
+Activity: nz.tempo/.Main
+TotalTime: 1567
+WaitTime: 1604
+Complete
+  mCurrentFocus=Window{9aee4ab u0 nz.tempo/nz.tempo.Main}
+    versionCode=2 minSdk=26 targetSdk=36
+    versionName=0.2
+exit 0
+12-20 16:39:42.977  6448  6448 I FirebaseInitProvider: FirebaseApp initialization successful

@@ -1,0 +1,74 @@
+name: Private deployment
+on:
+  workflow_dispatch:
+    inputs:
+      worker:
+        type: boolean
+        description: Update the production Tempo Worker
+        default: false
+      android:
+        type: boolean
+        description: Build the personal signed APK
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: tempo-private
+  cancel-in-progress: false
+jobs:
+  worker:
+    if: inputs.worker && github.ref == 'refs/heads/main' && github.event.repository.private
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.5.0
+      - run: bun install --frozen-lockfile
+      - run: bun run lint && bun run check && bun run test
+      - run: bun build apps/worker/index.ts --target=browser --external cloudflare:workers --outfile=dist/worker.mjs
+      - name: Update the existing Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          TEMPO_BOOTSTRAP: ${{ secrets.TEMPO_BOOTSTRAP }}
+          ALCHEMY_PASSWORD: ${{ secrets.ALCHEMY_PASSWORD }}
+          FCM_ACCOUNT: ${{ secrets.FCM_ACCOUNT }}
+        run: bun packages/infrastructure/production.ts
+      - name: Check the private endpoint
+        env:
+          TEMPO_ACCESS: ${{ secrets.TEMPO_ACCESS }}
+        run: node scripts/health.mjs
+  android:
+    if: inputs.android && github.ref == 'refs/heads/main' && github.event.repository.private
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager "platforms;android-36" "build-tools;35.0.0" "ndk;27.2.12479018"
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,x86_64-linux-android
+      - run: ./scripts/rune.ps1
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo install cargo-ndk --version 4.1.2 --locked
+      - run: ./scripts/native-android.ps1 -Release
+      - name: Sign the APK
+        env:
+          TEMPO_FIREBASE_CONFIG: ${{ secrets.TEMPO_FIREBASE_CONFIG }}
+          TEMPO_KEYSTORE_BASE64: ${{ secrets.TEMPO_KEYSTORE_BASE64 }}
+          TEMPO_STORE_PASSWORD: ${{ secrets.TEMPO_STORE_PASSWORD }}
+        run: ./scripts/sign-android.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Tempo-signed
+          path: dist/Tempo.apk
+          retention-days: 7

@@ -1,0 +1,16 @@
+    ELAPSED_WAKEUP #2: Alarm{3e7d60e type 2 origWhen 939248 whenElapsed 939248 nz.tempo}
+      operation=PendingIntent{9c2982f: PendingIntentRecord{5934e3c nz.tempo broadcastIntent}}
+  * ServiceRecord{687ccc3 u0 nz.tempo/.RingService}
+    allowStartForeground=ALARM_MANAGER_WHILE_IDLE
+    startForegroundCount=1
+    infoAllowStartForeground=[callingPackage: nz.tempo; callingUid: 10190; uidState: RCVR; uidBFSL: n/a; intent: Intent { cmp=nz.tempo/.RingService (has extras) }; code:ALARM_MANAGER_WHILE_IDLE; tempAllowListReason:<23aa41 fire/u0,reasonCode:ALARM_MANAGER_WHILE_IDLE,duration:10000,callingUid:10190>; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+    isForeground=true foregroundId=17 types=00000002 foregroundNoti=Notification(channel=wake_v1 shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0xe2 color=0x00000000 category=alarm actions=2 vis=PRIVATE)
+    NotificationRecord(0x0b5c1eb5: pkg=nz.tempo user=UserHandle{0} id=17 tag=null importance=4 key=0|nz.tempo|17|null|10190: Notification(channel=wake_v1 shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0xe2 color=0x00000000 category=alarm actions=2 vis=PRIVATE))
+      opPkg=nz.tempo
+      icon=Icon(typ=RESOURCE pkg=nz.tempo id=0x0108002e)
+      key=0|nz.tempo|17|null|10190
+      groupKey=0|nz.tempo|17|null|10190
+            fullscreenIntent=PendingIntent{c92694a: PendingIntentRecord{540396c nz.tempo startActivity (allowlist: c37f5c6:+30s0ms/0/NOTIFICATION_SERVICE/NotificationManagerService)}}
+            contentIntent=PendingIntent{fa790bb: PendingIntentRecord{540396c nz.tempo startActivity (allowlist: c37f5c6:+30s0ms/0/NOTIFICATION_SERVICE/NotificationManagerService)}}
+                [0] "Dismiss" -> PendingIntent{413c9d8: PendingIntentRecord{35f8b35 nz.tempo broadcastIntent (allowlist: c37f5c6:+30s0ms/0/NOTIFICATION_SERVICE/NotificationManagerService)}}
+exit 0

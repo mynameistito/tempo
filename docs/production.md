@@ -1,0 +1,17 @@
+# Private release record
+
+On 20 December 2026, the operator authorized deployment for one owner. This supersedes the original test build's hosting and signing notes. See [private operations](cloudflare.md) for the workflow and [phone setup](../README.md) for installation.
+
+- The repository is private on GitHub. No production credentials or signing material are included in source. Nine encrypted Actions secrets support the explicitly triggered private deployment, health check and signing jobs. The private Android signing key is distinct from the Google service-account key.
+- Cloudflare Personal hosts the Tempo Worker. A CLI registration reserved the script name before issuing a token that can only edit that Worker. Alchemy installed the production module with a SQLite-backed Durable Object. A second deployment read the existing binding before and after the update and verified namespace identity.
+- The previous wildcard Access policy returned a browser login redirect. A dedicated service-auth policy covers the exact Tempo hostname. The other applications were left alone. The new health probe returned 401 without the gateway credential and returned protocol v1 and schema v1 with it. The underlying device API still requires separate device authentication.
+- Firebase Spark contains a dedicated Android app. The service account's public certificate was uploaded, authorization succeeded and Google accepted an FCM validation request without sending a message. Temporary Android registration permissions were removed. Physical token registration and delivery require pairing the phone.
+- Initial Windows enrollment exposed a missing WebPKI trust-root feature in the HTTPS client. Both platforms were rebuilt with the trust store enabled. The regression suite passes 14 ordinary Rust tests and both phases of the separate workerd exercise. An isolated invalid TLS endpoint now returns an error. See [regression output](../tests/evidence/access-regression.txt).
+- Windows enrollment succeeded with the protected bootstrap. The local installation hash matched the packaged executable, the Start menu shortcut exists and the background helper completed a live sync. Run at login is an opt-in setting. Current installation does not modify this setting automatically.
+- The Personal account showed a billing warning. The Worker deployed despite it. No payment changes were made.
+
+The [deployment log](../tests/evidence/deployment.txt) contains only status information. No live personal alarms were used. Keep another wake-up alarm until [the hardware checks](acceptance.md) are complete.
+
+## Signed APK
+
+The release APK was built from optimized ARM64 and x86_64 native libraries. Both library entries passed archive validation. Android's [signature verifier](../tests/evidence/release-signing.txt) accepted the APK. On a fresh API 34 x86_64 emulator, [the installed package](../tests/evidence/release-install.txt) launched and Firebase initialized. The lab used a 720×1800 screen at 320 dpi on emulator-5578, with the Doze helper targeting TempoRelease and the 30-second button at (114, 627). The screen was turned off, the background process was sent am kill and the device entered deep Doze. The [service trace](../tests/evidence/release-doze.txt) captured foreground execution, two notification actions and the focused [ringing screen](../tests/evidence/release-ring.png). The lab was kept outside the personal account.

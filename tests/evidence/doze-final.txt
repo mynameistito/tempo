@@ -1,0 +1,13 @@
+>     ELAPSED_WAKEUP #3: Alarm{e8536ef type 2 origWhen 1731537 whenElapsed 1731537 nz.tempo}
+        tag=*walarm*:fire
+        type=ELAPSED_WAKEUP origWhen=+27s923ms window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x5
+Now forced in to deep idle mode
+  mForceIdle=true
+  mScreenOn=false
+  mCharging=false
+  mState=IDLE mLightState=OVERRIDE
+  * ServiceRecord{c271590 u0 nz.tempo/.RingService}
+    isForeground=true foregroundId=17 types=00000002 foregroundNoti=Notification(channel=wake_v1 shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0xe2 color=0x00000000 category=alarm actions=2 vis=PRIVATE)
+  mCurrentFocus=Window{e41ba09 u0 nz.tempo/nz.tempo.Ringing}
+Light state: ACTIVE, deep state: ACTIVE
+exit 0

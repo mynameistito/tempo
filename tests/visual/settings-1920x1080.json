@@ -1,0 +1,2880 @@
+{
+  "t": 0.0,
+  "anim_t": 0.0,
+  "viewport": [
+    1920.0,
+    1080.0
+  ],
+  "scale": 1.0,
+  "dark_system": true,
+  "reduced_motion": false,
+  "time_scale": 1.0,
+  "animating": false,
+  "elements": [
+    {
+      "path": "#0",
+      "role": "group",
+      "rect": [
+        0.0,
+        0.0,
+        1920.0,
+        1080.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#111117ff",
+      "baseline": 372.88
+    },
+    {
+      "path": "#0/#0",
+      "role": "group",
+      "rect": [
+        0.0,
+        0.0,
+        1920.0,
+        1080.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "baseline": 372.88
+    },
+    {
+      "path": "#0/#0/#0",
+      "role": "group",
+      "rect": [
+        0.0,
+        0.0,
+        110.0,
+        1080.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#1e1e25ff",
+      "baseline": 372.88
+    },
+    {
+      "path": "#0/#0/#0/tab0",
+      "role": "button",
+      "rect": [
+        0.0,
+        339.0,
+        110.0,
+        66.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": true,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "key": "tab0",
+      "label": "Clock",
+      "baseline": 372.88
+    },
+    {
+      "path": "#0/#0/#0/tab0/#0",
+      "role": "group",
+      "rect": [
+        23.0,
+        345.38,
+        64.0,
+        32.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 18.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#1e1e25ff",
+      "baseline": 372.88
+    },
+    {
+      "path": "#0/#0/#0/tab0/#0/#0",
+      "role": "icon",
+      "rect": [
+        43.5,
+        349.88,
+        23.0,
+        23.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "color": "#aaaab3ff"
+    },
+    {
+      "path": "#0/#0/#0/tab0/#1",
+      "role": "text",
+      "rect": [
+        37.28,
+        382.38,
+        35.44,
+        16.25
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "Clock",
+      "color": "#aaaab3ff",
+      "textStyle": {
+        "size": 13.0,
+        "weight": 460.0,
+        "lineHeight": 16.25,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        35.44,
+        16.25
+      ],
+      "baseline": 395.38,
+      "inkBounds": [
+        37.28,
+        382.38,
+        35.43,
+        16.25
+      ]
+    },
+    {
+      "path": "#0/#0/#0/tab1",
+      "role": "button",
+      "rect": [
+        0.0,
+        423.0,
+        110.0,
+        66.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": true,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "key": "tab1",
+      "label": "Alarms",
+      "baseline": 456.88
+    },
+    {
+      "path": "#0/#0/#0/tab1/#0",
+      "role": "group",
+      "rect": [
+        23.0,
+        429.38,
+        64.0,
+        32.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 18.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#1e1e25ff",
+      "baseline": 456.88
+    },
+    {
+      "path": "#0/#0/#0/tab1/#0/#0",
+      "role": "icon",
+      "rect": [
+        43.5,
+        433.88,
+        23.0,
+        23.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "color": "#aaaab3ff"
+    },
+    {
+      "path": "#0/#0/#0/tab1/#1",
+      "role": "text",
+      "rect": [
+        33.19,
+        466.38,
+        43.63,
+        16.25
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "Alarms",
+      "color": "#aaaab3ff",
+      "textStyle": {
+        "size": 13.0,
+        "weight": 460.0,
+        "lineHeight": 16.25,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        43.63,
+        16.25
+      ],
+      "baseline": 479.38,
+      "inkBounds": [
+        33.19,
+        466.38,
+        43.61,
+        16.25
+      ]
+    },
+    {
+      "path": "#0/#0/#0/tab2",
+      "role": "button",
+      "rect": [
+        0.0,
+        507.0,
+        110.0,
+        66.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": true,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "key": "tab2",
+      "label": "Timers",
+      "baseline": 540.88
+    },
+    {
+      "path": "#0/#0/#0/tab2/#0",
+      "role": "group",
+      "rect": [
+        23.0,
+        513.38,
+        64.0,
+        32.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 18.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#1e1e25ff",
+      "baseline": 540.88
+    },
+    {
+      "path": "#0/#0/#0/tab2/#0/#0",
+      "role": "icon",
+      "rect": [
+        43.5,
+        517.88,
+        23.0,
+        23.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "color": "#aaaab3ff"
+    },
+    {
+      "path": "#0/#0/#0/tab2/#1",
+      "role": "text",
+      "rect": [
+        33.52,
+        550.38,
+        42.98,
+        16.25
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "Timers",
+      "color": "#aaaab3ff",
+      "textStyle": {
+        "size": 13.0,
+        "weight": 460.0,
+        "lineHeight": 16.25,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        42.98,
+        16.25
+      ],
+      "baseline": 563.38,
+      "inkBounds": [
+        33.52,
+        550.38,
+        42.97,
+        16.25
+      ]
+    },
+    {
+      "path": "#0/#0/#0/tab3",
+      "role": "button",
+      "rect": [
+        0.0,
+        591.0,
+        110.0,
+        66.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": true,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "key": "tab3",
+      "label": "Stopwatch",
+      "baseline": 624.88
+    },
+    {
+      "path": "#0/#0/#0/tab3/#0",
+      "role": "group",
+      "rect": [
+        23.0,
+        597.38,
+        64.0,
+        32.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 18.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#1e1e25ff",
+      "baseline": 624.88
+    },
+    {
+      "path": "#0/#0/#0/tab3/#0/#0",
+      "role": "icon",
+      "rect": [
+        43.5,
+        601.88,
+        23.0,
+        23.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "color": "#aaaab3ff"
+    },
+    {
+      "path": "#0/#0/#0/tab3/#1",
+      "role": "text",
+      "rect": [
+        21.94,
+        634.38,
+        66.14,
+        16.25
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "Stopwatch",
+      "color": "#aaaab3ff",
+      "textStyle": {
+        "size": 13.0,
+        "weight": 460.0,
+        "lineHeight": 16.25,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        66.14,
+        16.25
+      ],
+      "baseline": 647.38,
+      "inkBounds": [
+        21.94,
+        634.38,
+        66.14,
+        16.25
+      ]
+    },
+    {
+      "path": "#0/#0/#0/tab4",
+      "role": "button",
+      "rect": [
+        0.0,
+        675.0,
+        110.0,
+        66.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": true,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "key": "tab4",
+      "label": "Settings",
+      "baseline": 708.88
+    },
+    {
+      "path": "#0/#0/#0/tab4/#0",
+      "role": "group",
+      "rect": [
+        23.0,
+        681.38,
+        64.0,
+        32.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 18.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#463e65ff",
+      "baseline": 708.88
+    },
+    {
+      "path": "#0/#0/#0/tab4/#0/#0",
+      "role": "icon",
+      "rect": [
+        43.5,
+        685.88,
+        23.0,
+        23.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "color": "#f4f4feff"
+    },
+    {
+      "path": "#0/#0/#0/tab4/#1",
+      "role": "text",
+      "rect": [
+        29.5,
+        718.38,
+        51.0,
+        16.25
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "Settings",
+      "color": "#f4f4feff",
+      "textStyle": {
+        "size": 13.0,
+        "weight": 460.0,
+        "lineHeight": 16.25,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        51.0,
+        16.25
+      ],
+      "baseline": 731.38,
+      "inkBounds": [
+        29.5,
+        718.38,
+        50.99,
+        16.25
+      ]
+    },
+    {
+      "path": "#0/#0/#1",
+      "role": "group",
+      "rect": [
+        110.0,
+        0.0,
+        1810.0,
+        1080.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "baseline": 38.0
+    },
+    {
+      "path": "#0/#0/#1/#0",
+      "role": "group",
+      "rect": [
+        110.0,
+        0.0,
+        1810.0,
+        49.25
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "baseline": 38.0
+    },
+    {
+      "path": "#0/#0/#1/#0/#0",
+      "role": "text",
+      "rect": [
+        639.0,
+        14.0,
+        688.52,
+        31.25
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "Settings",
+      "color": "#f4f4feff",
+      "textStyle": {
+        "size": 25.0,
+        "weight": 460.0,
+        "lineHeight": 31.25,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        98.06,
+        31.25
+      ],
+      "baseline": 38.0,
+      "inkBounds": [
+        639.0,
+        14.0,
+        98.06,
+        31.25
+      ]
+    },
+    {
+      "path": "#0/#0/#1/#0/#1",
+      "role": "text",
+      "rect": [
+        1327.52,
+        21.5,
+        63.48,
+        16.25
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "Local only",
+      "color": "#aaaab3ff",
+      "textStyle": {
+        "size": 13.0,
+        "weight": 460.0,
+        "lineHeight": 16.25,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        63.48,
+        16.25
+      ],
+      "baseline": 34.5,
+      "inkBounds": [
+        1327.52,
+        21.5,
+        63.47,
+        16.25
+      ],
+      "truncate": true
+    },
+    {
+      "path": "#0/#0/#1/page4false",
+      "role": "group",
+      "rect": [
+        110.0,
+        49.25,
+        1810.0,
+        1030.75
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "key": "page4false",
+      "baseline": 93.88,
+      "clips": true
+    },
+    {
+      "path": "#0/#0/#1/page4false/#0",
+      "role": "group",
+      "rect": [
+        635.0,
+        65.25,
+        760.0,
+        868.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "baseline": 93.88
+    },
+    {
+      "path": "#0/#0/#1/page4false/#0/#0",
+      "role": "group",
+      "rect": [
+        635.0,
+        65.25,
+        760.0,
+        48.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "baseline": 93.88
+    },
+    {
+      "path": "#0/#0/#1/page4false/#0/#0/#0",
+      "role": "button",
+      "rect": [
+        635.0,
+        65.25,
+        249.33,
+        48.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 24.0,
+      "focusable": true,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#323239ff",
+      "label": "Dark",
+      "baseline": 93.88
+    },
+    {
+      "path": "#0/#0/#1/page4false/#0/#0/#0/#0",
+      "role": "text",
+      "rect": [
+        742.78,
+        79.88,
+        33.77,
+        18.75
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "Dark",
+      "color": "#f4f4feff",
+      "textStyle": {
+        "size": 15.0,
+        "weight": 460.0,
+        "lineHeight": 18.75,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        33.77,
+        18.75
+      ],
+      "baseline": 93.88,
+      "inkBounds": [
+        742.78,
+        79.88,
+        33.76,
+        18.75
+      ]
+    },
+    {
+      "path": "#0/#0/#1/page4false/#0/#0/#1",
+      "role": "button",
+      "rect": [
+        890.33,
+        65.25,
+        249.33,
+        48.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 24.0,
+      "focusable": true,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#323239ff",
+      "label": "12 hour",
+      "baseline": 93.88
+    },
+    {
+      "path": "#0/#0/#1/page4false/#0/#0/#1/#0",
+      "role": "text",
+      "rect": [
+        988.81,
+        79.88,
+        52.38,
+        18.75
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "12 hour",
+      "color": "#f4f4feff",
+      "textStyle": {
+        "size": 15.0,
+        "weight": 460.0,
+        "lineHeight": 18.75,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        52.38,
+        18.75
+      ],
+      "baseline": 93.88,
+      "inkBounds": [
+        988.81,
+        79.88,
+        52.38,
+        18.75
+      ]
+    },
+    {
+      "path": "#0/#0/#1/page4false/#0/#0/#2",
+      "role": "button",
+      "rect": [
+        1145.67,
+        65.25,
+        249.33,
+        48.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 24.0,
+      "focusable": true,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#d0c2ffff",
+      "label": "Seconds",
+      "baseline": 93.88
+    },
+    {
+      "path": "#0/#0/#1/page4false/#0/#0/#2/#0",
+      "role": "text",
+      "rect": [
+        1239.03,
+        79.88,
+        62.59,
+        18.75
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "Seconds",
+      "color": "#111117ff",
+      "textStyle": {
+        "size": 15.0,
+        "weight": 460.0,
+        "lineHeight": 18.75,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        62.59,
+        18.75
+      ],
+      "baseline": 93.88,
+      "inkBounds": [
+        1239.03,
+        79.88,
+        62.59,
+        18.75
+      ]
+    },
+    {
+      "path": "#0/#0/#1/page4false/#0/#1",
+      "role": "group",
+      "rect": [
+        635.0,
+        125.25,
+        760.0,
+        48.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "baseline": 153.88
+    },
+    {
+      "path": "#0/#0/#1/page4false/#0/#1/#0",
+      "role": "button",
+      "rect": [
+        635.0,
+        125.25,
+        377.0,
+        48.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 24.0,
+      "focusable": true,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#323239ff",
+      "label": "Analogue",
+      "baseline": 153.88
+    },
+    {
+      "path": "#0/#0/#1/page4false/#0/#1/#0/#0",
+      "role": "text",
+      "rect": [
+        789.42,
+        139.88,
+        68.16,
+        18.75
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "Analogue",
+      "color": "#f4f4feff",
+      "textStyle": {
+        "size": 15.0,
+        "weight": 460.0,
+        "lineHeight": 18.75,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        68.16,
+        18.75
+      ],
+      "baseline": 153.88,
+      "inkBounds": [
+        789.42,
+        139.88,
+        68.14,
+        18.75
+      ]
+    },
+    {
+      "path": "#0/#0/#1/page4false/#0/#1/#1",
+      "role": "button",
+      "rect": [
+        1018.0,
+        125.25,
+        377.0,
+        48.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 24.0,
+      "focusable": true,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#d0c2ffff",
+      "label": "Accent",
+      "baseline": 153.88
+    },
+    {
+      "path": "#0/#0/#1/page4false/#0/#1/#1/#0",
+      "role": "text",
+      "rect": [
+        1181.11,
+        139.88,
+        50.78,
+        18.75
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "Accent",
+      "color": "#111117ff",
+      "textStyle": {
+        "size": 15.0,
+        "weight": 460.0,
+        "lineHeight": 18.75,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        50.78,
+        18.75
+      ],
+      "baseline": 153.88,
+      "inkBounds": [
+        1181.11,
+        139.88,
+        50.77,
+        18.75
+      ]
+    },
+    {
+      "path": "#0/#0/#1/page4false/#0/#2",
+      "role": "button",
+      "rect": [
+        635.0,
+        185.25,
+        760.0,
+        48.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 24.0,
+      "focusable": true,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#d0c2ffff",
+      "label": "Count overtime",
+      "baseline": 213.88
+    },
+    {
+      "path": "#0/#0/#1/page4false/#0/#2/#0",
+      "role": "text",
+      "rect": [
+        959.89,
+        199.88,
+        110.22,
+        18.75
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "Count overtime",
+      "color": "#111117ff",
+      "textStyle": {
+        "size": 15.0,
+        "weight": 460.0,
+        "lineHeight": 18.75,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        110.22,
+        18.75
+      ],
+      "baseline": 213.88,
+      "inkBounds": [
+        959.89,
+        199.88,
+        110.21,
+        18.75
+      ]
+    },
+    {
+      "path": "#0/#0/#1/page4false/#0/#3",
+      "role": "button",
+      "rect": [
+        635.0,
+        245.25,
+        760.0,
+        48.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 24.0,
+      "focusable": true,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#323239ff",
+      "label": "Dismiss everywhere by default",
+      "baseline": 273.88
+    },
+    {
+      "path": "#0/#0/#1/page4false/#0/#3/#0",
+      "role": "text",
+      "rect": [
+        904.67,
+        259.88,
+        220.66,
+        18.75
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "Dismiss everywhere by default",
+      "color": "#f4f4feff",
+      "textStyle": {
+        "size": 15.0,
+        "weight": 460.0,
+        "lineHeight": 18.75,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        220.66,
+        18.75
+      ],
+      "baseline": 273.88,
+      "inkBounds": [
+        904.67,
+        259.88,
+        220.65,
+        18.75
+      ]
+    },
+    {
+      "path": "#0/#0/#1/page4false/#0/#4",
+      "role": "text",
+      "rect": [
+        635.0,
+        305.25,
+        760.0,
+        23.75
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "Alarm reliability",
+      "color": "#f4f4feff",
+      "textStyle": {
+        "size": 19.0,
+        "weight": 460.0,
+        "lineHeight": 23.75,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        140.98,
+        23.75
+      ],
+      "baseline": 323.25,
+      "inkBounds": [
+        635.0,
+        305.25,
+        140.98,
+        23.75
+      ]
+    },
+    {
+      "path": "#0/#0/#1/page4false/#0/#5",
+      "role": "text",
+      "rect": [
+        635.0,
+        341.0,
+        760.0,
+        17.5
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "",
+      "color": "#aaaab3ff",
+      "textStyle": {
+        "size": 14.0,
+        "weight": 460.0,
+        "lineHeight": 17.5,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        0.0,
+        17.5
+      ],
+      "baseline": 355.0
+    },
+    {
+      "path": "#0/#0/#1/page4false/#0/#6",
+      "role": "group",
+      "rect": [
+        635.0,
+        370.5,
+        760.0,
+        48.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "baseline": 399.13
+    },
+    {
+      "path": "#0/#0/#1/page4false/#0/#6/#0",
+      "role": "button",
+      "rect": [
+        635.0,
+        370.5,
+        377.0,
+        48.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 24.0,
+      "focusable": true,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#323239ff",
+      "label": "Pin above",
+      "baseline": 399.13
+    },
+    {
+      "path": "#0/#0/#1/page4false/#0/#6/#0/#0",
+      "role": "text",
+      "rect": [
+        788.44,
+        385.13,
+        70.14,
+        18.75
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "Pin above",
+      "color": "#f4f4feff",
+      "textStyle": {
+        "size": 15.0,
+        "weight": 460.0,
+        "lineHeight": 18.75,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        70.14,
+        18.75
+      ],
+      "baseline": 399.13,
+      "inkBounds": [
+        788.44,
+        385.13,
+        70.14,
+        18.75
+      ]
+    },
+    {
+      "path": "#0/#0/#1/page4false/#0/#6/#1",
+      "role": "button",
+      "rect": [
+        1018.0,
+        370.5,
+        377.0,
+        48.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 24.0,
+      "focusable": true,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#323239ff",
+      "label": "Unpin",
+      "baseline": 399.13
+    },
+    {
+      "path": "#0/#0/#1/page4false/#0/#6/#1/#0",
+      "role": "text",
+      "rect": [
+        1185.41,
+        385.13,
+        42.2,
+        18.75
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "Unpin",
+      "color": "#f4f4feff",
+      "textStyle": {
+        "size": 15.0,
+        "weight": 460.0,
+        "lineHeight": 18.75,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        42.2,
+        18.75
+      ],
+      "baseline": 399.13,
+      "inkBounds": [
+        1185.41,
+        385.13,
+        42.2,
+        18.75
+      ]
+    },
+    {
+      "path": "#0/#0/#1/page4false/#0/#7",
+      "role": "text",
+      "rect": [
+        635.0,
+        430.5,
+        760.0,
+        17.5
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "Closing this window leaves alarms running. Exit stops delivery until Tempo opens again.",
+      "color": "#aaaab3ff",
+      "textStyle": {
+        "size": 14.0,
+        "weight": 460.0,
+        "lineHeight": 17.5,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        586.59,
+        17.5
+      ],
+      "baseline": 444.5,
+      "inkBounds": [
+        635.0,
+        430.5,
+        586.59,
+        17.5
+      ]
+    },
+    {
+      "path": "#0/#0/#1/page4false/#0/#8",
+      "role": "group",
+      "rect": [
+        635.0,
+        460.0,
+        760.0,
+        48.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "baseline": 488.63
+    },
+    {
+      "path": "#0/#0/#1/page4false/#0/#8/#0",
+      "role": "button",
+      "rect": [
+        635.0,
+        460.0,
+        249.33,
+        48.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 24.0,
+      "focusable": true,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#323239ff",
+      "label": "Run at login",
+      "baseline": 488.63
+    },
+    {
+      "path": "#0/#0/#1/page4false/#0/#8/#0/#0",
+      "role": "text",
+      "rect": [
+        717.5,
+        474.63,
+        84.33,
+        18.75
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "Run at login",
+      "color": "#f4f4feff",
+      "textStyle": {
+        "size": 15.0,
+        "weight": 460.0,
+        "lineHeight": 18.75,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        84.33,
+        18.75
+      ],
+      "baseline": 488.63,
+      "inkBounds": [
+        717.5,
+        474.63,
+        84.32,
+        18.75
+      ]
+    },
+    {
+      "path": "#0/#0/#1/page4false/#0/#8/#1",
+      "role": "button",
+      "rect": [
+        890.33,
+        460.0,
+        249.33,
+        48.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 24.0,
+      "focusable": true,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#323239ff",
+      "label": "Disable login",
+      "baseline": 488.63
+    },
+    {
+      "path": "#0/#0/#1/page4false/#0/#8/#1/#0",
+      "role": "text",
+      "rect": [
+        969.0,
+        474.63,
+        92.0,
+        18.75
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "Disable login",
+      "color": "#f4f4feff",
+      "textStyle": {
+        "size": 15.0,
+        "weight": 460.0,
+        "lineHeight": 18.75,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        92.0,
+        18.75
+      ],
+      "baseline": 488.63,
+      "inkBounds": [
+        969.0,
+        474.63,
+        92.0,
+        18.75
+      ]
+    },
+    {
+      "path": "#0/#0/#1/page4false/#0/#8/#2",
+      "role": "button",
+      "rect": [
+        1145.67,
+        460.0,
+        249.33,
+        48.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 24.0,
+      "focusable": true,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#323239ff",
+      "label": "Exit fully",
+      "baseline": 488.63
+    },
+    {
+      "path": "#0/#0/#1/page4false/#0/#8/#2/#0",
+      "role": "text",
+      "rect": [
+        1239.69,
+        474.63,
+        61.3,
+        18.75
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "Exit fully",
+      "color": "#f4f4feff",
+      "textStyle": {
+        "size": 15.0,
+        "weight": 460.0,
+        "lineHeight": 18.75,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        61.3,
+        18.75
+      ],
+      "baseline": 488.63,
+      "inkBounds": [
+        1239.69,
+        474.63,
+        61.29,
+        18.75
+      ]
+    },
+    {
+      "path": "#0/#0/#1/page4false/#0/#9",
+      "role": "group",
+      "rect": [
+        635.0,
+        520.0,
+        760.0,
+        48.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "baseline": 548.63
+    },
+    {
+      "path": "#0/#0/#1/page4false/#0/#9/#0",
+      "role": "button",
+      "rect": [
+        635.0,
+        520.0,
+        377.0,
+        48.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 24.0,
+      "focusable": true,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#323239ff",
+      "label": "Missed: 10 min",
+      "baseline": 548.63
+    },
+    {
+      "path": "#0/#0/#1/page4false/#0/#9/#0/#0",
+      "role": "text",
+      "rect": [
+        770.36,
+        534.63,
+        106.3,
+        18.75
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "Missed: 10 min",
+      "color": "#f4f4feff",
+      "textStyle": {
+        "size": 15.0,
+        "weight": 460.0,
+        "lineHeight": 18.75,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        106.3,
+        18.75
+      ],
+      "baseline": 548.63,
+      "inkBounds": [
+        770.36,
+        534.63,
+        106.29,
+        18.75
+      ]
+    },
+    {
+      "path": "#0/#0/#1/page4false/#0/#9/#1",
+      "role": "button",
+      "rect": [
+        1018.0,
+        520.0,
+        377.0,
+        48.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 24.0,
+      "focusable": true,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#323239ff",
+      "label": "Missed: 1 min",
+      "baseline": 548.63
+    },
+    {
+      "path": "#0/#0/#1/page4false/#0/#9/#1/#0",
+      "role": "text",
+      "rect": [
+        1158.2,
+        534.63,
+        96.61,
+        18.75
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "Missed: 1 min",
+      "color": "#f4f4feff",
+      "textStyle": {
+        "size": 15.0,
+        "weight": 460.0,
+        "lineHeight": 18.75,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        96.61,
+        18.75
+      ],
+      "baseline": 548.63,
+      "inkBounds": [
+        1158.2,
+        534.63,
+        96.61,
+        18.75
+      ]
+    },
+    {
+      "path": "#0/#0/#1/page4false/#0/#10",
+      "role": "text",
+      "rect": [
+        635.0,
+        580.0,
+        760.0,
+        23.75
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "Devices",
+      "color": "#f4f4feff",
+      "textStyle": {
+        "size": 19.0,
+        "weight": 460.0,
+        "lineHeight": 23.75,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        72.58,
+        23.75
+      ],
+      "baseline": 598.0,
+      "inkBounds": [
+        635.0,
+        580.0,
+        72.58,
+        23.75
+      ]
+    },
+    {
+      "path": "#0/#0/#1/page4false/#0/#11",
+      "role": "text",
+      "rect": [
+        635.0,
+        615.75,
+        760.0,
+        17.5
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "Local only  •  revision 0  ",
+      "color": "#aaaab3ff",
+      "textStyle": {
+        "size": 14.0,
+        "weight": 460.0,
+        "lineHeight": 17.5,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        163.61,
+        17.5
+      ],
+      "baseline": 629.75,
+      "inkBounds": [
+        635.0,
+        615.75,
+        163.6,
+        17.5
+      ]
+    },
+    {
+      "path": "#0/#0/#1/page4false/#0/input3",
+      "role": "textbox",
+      "rect": [
+        635.0,
+        645.25,
+        760.0,
+        48.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 10.0,
+      "focusable": true,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#323239ff",
+      "key": "input3",
+      "label": "https://your-worker.workers.dev",
+      "text": "",
+      "color": "#f4f4feff",
+      "textStyle": {
+        "size": 16.0,
+        "weight": 480.0,
+        "lineHeight": 20.0,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        0.0,
+        20.0
+      ],
+      "baseline": 673.25
+    },
+    {
+      "path": "#0/#0/#1/page4false/#0/input5",
+      "role": "textbox",
+      "rect": [
+        635.0,
+        705.25,
+        760.0,
+        48.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 10.0,
+      "focusable": true,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#323239ff",
+      "key": "input5",
+      "color": "#f4f4feff",
+      "textStyle": {
+        "size": 16.0,
+        "weight": 480.0,
+        "lineHeight": 20.0,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "secure": true
+    },
+    {
+      "path": "#0/#0/#1/page4false/#0/#14",
+      "role": "button",
+      "rect": [
+        635.0,
+        765.25,
+        760.0,
+        48.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 24.0,
+      "focusable": true,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#d0c2ffff",
+      "label": "Pair device",
+      "baseline": 793.88
+    },
+    {
+      "path": "#0/#0/#1/page4false/#0/#14/#0",
+      "role": "text",
+      "rect": [
+        975.34,
+        779.88,
+        79.33,
+        18.75
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "Pair device",
+      "color": "#111117ff",
+      "textStyle": {
+        "size": 15.0,
+        "weight": 460.0,
+        "lineHeight": 18.75,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        79.33,
+        18.75
+      ],
+      "baseline": 793.88,
+      "inkBounds": [
+        975.34,
+        779.88,
+        79.32,
+        18.75
+      ]
+    },
+    {
+      "path": "#0/#0/#1/page4false/#0/#15",
+      "role": "button",
+      "rect": [
+        635.0,
+        825.25,
+        760.0,
+        48.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 24.0,
+      "focusable": true,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#323239ff",
+      "label": "Restore missing from backup",
+      "baseline": 853.88
+    },
+    {
+      "path": "#0/#0/#1/page4false/#0/#15/#0",
+      "role": "text",
+      "rect": [
+        910.52,
+        839.88,
+        208.97,
+        18.75
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "Restore missing from backup",
+      "color": "#f4f4feff",
+      "textStyle": {
+        "size": 15.0,
+        "weight": 460.0,
+        "lineHeight": 18.75,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        208.97,
+        18.75
+      ],
+      "baseline": 853.88,
+      "inkBounds": [
+        910.52,
+        839.88,
+        208.97,
+        18.75
+      ]
+    },
+    {
+      "path": "#0/#0/#1/page4false/#0/#16",
+      "role": "button",
+      "rect": [
+        635.0,
+        885.25,
+        760.0,
+        48.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 24.0,
+      "focusable": true,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#323239ff",
+      "label": "Export local data",
+      "baseline": 913.88
+    },
+    {
+      "path": "#0/#0/#1/page4false/#0/#16/#0",
+      "role": "text",
+      "rect": [
+        954.84,
+        899.88,
+        120.33,
+        18.75
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "Export local data",
+      "color": "#f4f4feff",
+      "textStyle": {
+        "size": 15.0,
+        "weight": 460.0,
+        "lineHeight": 18.75,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        120.33,
+        18.75
+      ],
+      "baseline": 913.88,
+      "inkBounds": [
+        954.84,
+        899.88,
+        120.32,
+        18.75
+      ]
+    }
+  ],
+  "warnings": [],
+  "title": "Tempo",
+  "accessibility": {
+    "bounds": [
+      0.0,
+      0.0,
+      1920.0,
+      1080.0
+    ],
+    "children": [
+      {
+        "actions": [
+          "click",
+          "focus"
+        ],
+        "bounds": [
+          0.0,
+          339.0,
+          110.0,
+          66.0
+        ],
+        "key": "tab0",
+        "name": "Clock",
+        "role": "button"
+      },
+      {
+        "actions": [
+          "click",
+          "focus"
+        ],
+        "bounds": [
+          0.0,
+          423.0,
+          110.0,
+          66.0
+        ],
+        "key": "tab1",
+        "name": "Alarms",
+        "role": "button"
+      },
+      {
+        "actions": [
+          "click",
+          "focus"
+        ],
+        "bounds": [
+          0.0,
+          507.0,
+          110.0,
+          66.0
+        ],
+        "key": "tab2",
+        "name": "Timers",
+        "role": "button"
+      },
+      {
+        "actions": [
+          "click",
+          "focus"
+        ],
+        "bounds": [
+          0.0,
+          591.0,
+          110.0,
+          66.0
+        ],
+        "key": "tab3",
+        "name": "Stopwatch",
+        "role": "button"
+      },
+      {
+        "actions": [
+          "click",
+          "focus"
+        ],
+        "bounds": [
+          0.0,
+          675.0,
+          110.0,
+          66.0
+        ],
+        "key": "tab4",
+        "name": "Settings",
+        "role": "button"
+      },
+      {
+        "bounds": [
+          639.0,
+          14.0,
+          688.5,
+          31.3
+        ],
+        "name": "Settings",
+        "role": "label"
+      },
+      {
+        "bounds": [
+          1327.5,
+          21.5,
+          63.5,
+          16.3
+        ],
+        "name": "Local only",
+        "role": "label"
+      },
+      {
+        "actions": [
+          "scroll-up",
+          "scroll-down",
+          "set-scroll-offset"
+        ],
+        "bounds": [
+          110.0,
+          49.3,
+          1810.0,
+          1030.8
+        ],
+        "children": [
+          {
+            "actions": [
+              "click",
+              "focus",
+              "scroll-into-view"
+            ],
+            "bounds": [
+              635.0,
+              65.3,
+              249.3,
+              48.0
+            ],
+            "name": "Dark",
+            "role": "button"
+          },
+          {
+            "actions": [
+              "click",
+              "focus",
+              "scroll-into-view"
+            ],
+            "bounds": [
+              890.3,
+              65.3,
+              249.3,
+              48.0
+            ],
+            "name": "12 hour",
+            "role": "button"
+          },
+          {
+            "actions": [
+              "click",
+              "focus",
+              "scroll-into-view"
+            ],
+            "bounds": [
+              1145.7,
+              65.3,
+              249.3,
+              48.0
+            ],
+            "name": "Seconds",
+            "role": "button"
+          },
+          {
+            "actions": [
+              "click",
+              "focus",
+              "scroll-into-view"
+            ],
+            "bounds": [
+              635.0,
+              125.3,
+              377.0,
+              48.0
+            ],
+            "name": "Analogue",
+            "role": "button"
+          },
+          {
+            "actions": [
+              "click",
+              "focus",
+              "scroll-into-view"
+            ],
+            "bounds": [
+              1018.0,
+              125.3,
+              377.0,
+              48.0
+            ],
+            "name": "Accent",
+            "role": "button"
+          },
+          {
+            "actions": [
+              "click",
+              "focus",
+              "scroll-into-view"
+            ],
+            "bounds": [
+              635.0,
+              185.3,
+              760.0,
+              48.0
+            ],
+            "name": "Count overtime",
+            "role": "button"
+          },
+          {
+            "actions": [
+              "click",
+              "focus",
+              "scroll-into-view"
+            ],
+            "bounds": [
+              635.0,
+              245.3,
+              760.0,
+              48.0
+            ],
+            "name": "Dismiss everywhere by default",
+            "role": "button"
+          },
+          {
+            "actions": [
+              "scroll-into-view"
+            ],
+            "bounds": [
+              635.0,
+              305.3,
+              760.0,
+              23.8
+            ],
+            "name": "Alarm reliability",
+            "role": "label"
+          },
+          {
+            "actions": [
+              "scroll-into-view"
+            ],
+            "bounds": [
+              635.0,
+              341.0,
+              760.0,
+              17.5
+            ],
+            "name": "",
+            "role": "label"
+          },
+          {
+            "actions": [
+              "click",
+              "focus",
+              "scroll-into-view"
+            ],
+            "bounds": [
+              635.0,
+              370.5,
+              377.0,
+              48.0
+            ],
+            "name": "Pin above",
+            "role": "button"
+          },
+          {
+            "actions": [
+              "click",
+              "focus",
+              "scroll-into-view"
+            ],
+            "bounds": [
+              1018.0,
+              370.5,
+              377.0,
+              48.0
+            ],
+            "name": "Unpin",
+            "role": "button"
+          },
+          {
+            "actions": [
+              "scroll-into-view"
+            ],
+            "bounds": [
+              635.0,
+              430.5,
+              760.0,
+              17.5
+            ],
+            "name": "Closing this window leaves alarms running. Exit stops delivery until Tempo opens again.",
+            "role": "label"
+          },
+          {
+            "actions": [
+              "click",
+              "focus",
+              "scroll-into-view"
+            ],
+            "bounds": [
+              635.0,
+              460.0,
+              249.3,
+              48.0
+            ],
+            "name": "Run at login",
+            "role": "button"
+          },
+          {
+            "actions": [
+              "click",
+              "focus",
+              "scroll-into-view"
+            ],
+            "bounds": [
+              890.3,
+              460.0,
+              249.3,
+              48.0
+            ],
+            "name": "Disable login",
+            "role": "button"
+          },
+          {
+            "actions": [
+              "click",
+              "focus",
+              "scroll-into-view"
+            ],
+            "bounds": [
+              1145.7,
+              460.0,
+              249.3,
+              48.0
+            ],
+            "name": "Exit fully",
+            "role": "button"
+          },
+          {
+            "actions": [
+              "click",
+              "focus",
+              "scroll-into-view"
+            ],
+            "bounds": [
+              635.0,
+              520.0,
+              377.0,
+              48.0
+            ],
+            "name": "Missed: 10 min",
+            "role": "button"
+          },
+          {
+            "actions": [
+              "click",
+              "focus",
+              "scroll-into-view"
+            ],
+            "bounds": [
+              1018.0,
+              520.0,
+              377.0,
+              48.0
+            ],
+            "name": "Missed: 1 min",
+            "role": "button"
+          },
+          {
+            "actions": [
+              "scroll-into-view"
+            ],
+            "bounds": [
+              635.0,
+              580.0,
+              760.0,
+              23.8
+            ],
+            "name": "Devices",
+            "role": "label"
+          },
+          {
+            "actions": [
+              "scroll-into-view"
+            ],
+            "bounds": [
+              635.0,
+              615.8,
+              760.0,
+              17.5
+            ],
+            "name": "Local only  •  revision 0  ",
+            "role": "label"
+          },
+          {
+            "actions": [
+              "click",
+              "focus",
+              "set-value",
+              "replace-selected-text",
+              "set-text-selection",
+              "scroll-into-view"
+            ],
+            "bounds": [
+              635.0,
+              645.3,
+              760.0,
+              48.0
+            ],
+            "key": "input3",
+            "name": "https://your-worker.workers.dev",
+            "placeholder": "https://your-worker.workers.dev",
+            "role": "text-input",
+            "selection": [
+              1,
+              0,
+              1,
+              0
+            ],
+            "value": ""
+          },
+          {
+            "actions": [
+              "click",
+              "focus",
+              "set-value",
+              "replace-selected-text",
+              "scroll-into-view"
+            ],
+            "bounds": [
+              635.0,
+              705.3,
+              760.0,
+              48.0
+            ],
+            "key": "input5",
+            "role": "password-input"
+          },
+          {
+            "actions": [
+              "click",
+              "focus",
+              "scroll-into-view"
+            ],
+            "bounds": [
+              635.0,
+              765.3,
+              760.0,
+              48.0
+            ],
+            "name": "Pair device",
+            "role": "button"
+          },
+          {
+            "actions": [
+              "click",
+              "focus",
+              "scroll-into-view"
+            ],
+            "bounds": [
+              635.0,
+              825.3,
+              760.0,
+              48.0
+            ],
+            "name": "Restore missing from backup",
+            "role": "button"
+          },
+          {
+            "actions": [
+              "click",
+              "focus",
+              "scroll-into-view"
+            ],
+            "bounds": [
+              635.0,
+              885.3,
+              760.0,
+              48.0
+            ],
+            "name": "Export local data",
+            "role": "button"
+          }
+        ],
+        "key": "page4false",
+        "role": "scroll-view",
+        "scroll": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "states": [
+          "clips"
+        ]
+      },
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "role": "status",
+        "states": [
+          "live-polite"
+        ]
+      }
+    ],
+    "name": "Tempo",
+    "role": "window"
+  }
+}

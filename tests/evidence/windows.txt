@@ -1,0 +1,5 @@
+Second scheduler exited 0
+[('ack', '{"event0":1797734003763,"event1":1797734003763}'), ('result', 'Wake requested • power policy applies')]
+Native claims [('timer0-1:0', 'started'), ('timer1-1:0', 'started')]
+Two ring launches, no duplicate after refresh
+exit 0

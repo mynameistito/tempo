@@ -1,0 +1,2 @@
+Installed C:\Users\mynameistito\code\tempo\.tools\installer-test\Tempo\Tempo.exe
+exit 0

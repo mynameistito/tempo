@@ -1,0 +1,547 @@
+{
+  "t": 0.0,
+  "anim_t": 0.0,
+  "viewport": [
+    412.0,
+    915.0
+  ],
+  "scale": 2.0,
+  "dark_system": true,
+  "reduced_motion": false,
+  "time_scale": 1.0,
+  "animating": false,
+  "elements": [
+    {
+      "path": "#0",
+      "role": "group",
+      "rect": [
+        0.0,
+        0.0,
+        412.0,
+        915.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#111117ff",
+      "baseline": 282.25
+    },
+    {
+      "path": "#0/#0",
+      "role": "text",
+      "rect": [
+        150.13,
+        254.75,
+        111.74,
+        35.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "Morning",
+      "color": "#f4f4feff",
+      "textStyle": {
+        "size": 28.0,
+        "weight": 460.0,
+        "lineHeight": 35.0,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        111.74,
+        35.0
+      ],
+      "baseline": 282.25,
+      "inkBounds": [
+        150.13,
+        254.75,
+        111.74,
+        35.0
+      ]
+    },
+    {
+      "path": "#0/#1",
+      "role": "text",
+      "rect": [
+        90.88,
+        305.75,
+        230.24,
+        65.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "16:06:33",
+      "color": "#d0c2ffff",
+      "textStyle": {
+        "size": 52.0,
+        "weight": 390.0,
+        "lineHeight": 65.0,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        230.24,
+        65.0
+      ],
+      "baseline": 357.25,
+      "inkBounds": [
+        90.88,
+        305.75,
+        230.24,
+        65.0
+      ]
+    },
+    {
+      "path": "#0/#2",
+      "role": "text",
+      "rect": [
+        139.24,
+        386.75,
+        133.52,
+        17.5
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "Scheduled 16:06:33",
+      "color": "#aaaab3ff",
+      "textStyle": {
+        "size": 14.0,
+        "weight": 460.0,
+        "lineHeight": 17.5,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        133.52,
+        17.5
+      ],
+      "baseline": 400.25,
+      "inkBounds": [
+        139.24,
+        386.75,
+        133.51,
+        17.5
+      ]
+    },
+    {
+      "path": "#0/#3",
+      "role": "button",
+      "rect": [
+        30.0,
+        420.25,
+        352.0,
+        48.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 24.0,
+      "focusable": true,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#d0c2ffff",
+      "label": "Snooze",
+      "baseline": 448.63
+    },
+    {
+      "path": "#0/#3/#0",
+      "role": "text",
+      "rect": [
+        182.8,
+        436.13,
+        46.4,
+        16.25
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "Snooze",
+      "color": "#111117ff",
+      "textStyle": {
+        "size": 13.0,
+        "weight": 460.0,
+        "lineHeight": 16.25,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        46.4,
+        16.25
+      ],
+      "baseline": 448.63,
+      "inkBounds": [
+        182.8,
+        436.13,
+        46.4,
+        16.25
+      ]
+    },
+    {
+      "path": "#0/#4",
+      "role": "button",
+      "rect": [
+        30.0,
+        484.25,
+        352.0,
+        48.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 24.0,
+      "focusable": true,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#323239ff",
+      "label": "Dismiss",
+      "baseline": 512.63
+    },
+    {
+      "path": "#0/#4/#0",
+      "role": "text",
+      "rect": [
+        181.76,
+        500.13,
+        48.48,
+        16.25
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "Dismiss",
+      "color": "#f4f4feff",
+      "textStyle": {
+        "size": 13.0,
+        "weight": 460.0,
+        "lineHeight": 16.25,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        48.48,
+        16.25
+      ],
+      "baseline": 512.63,
+      "inkBounds": [
+        181.76,
+        500.13,
+        48.48,
+        16.25
+      ]
+    },
+    {
+      "path": "#0/#5",
+      "role": "button",
+      "rect": [
+        30.0,
+        548.25,
+        352.0,
+        48.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 24.0,
+      "focusable": true,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#d0c2ffff",
+      "label": "Snooze everywhere",
+      "baseline": 576.63
+    },
+    {
+      "path": "#0/#5/#0",
+      "role": "text",
+      "rect": [
+        144.27,
+        564.13,
+        123.47,
+        16.25
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "Snooze everywhere",
+      "color": "#111117ff",
+      "textStyle": {
+        "size": 13.0,
+        "weight": 460.0,
+        "lineHeight": 16.25,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        123.47,
+        16.25
+      ],
+      "baseline": 576.63,
+      "inkBounds": [
+        144.27,
+        564.13,
+        123.47,
+        16.25
+      ]
+    },
+    {
+      "path": "#0/#6",
+      "role": "button",
+      "rect": [
+        30.0,
+        612.25,
+        352.0,
+        48.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 24.0,
+      "focusable": true,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#323239ff",
+      "label": "Dismiss everywhere",
+      "baseline": 640.63
+    },
+    {
+      "path": "#0/#6/#0",
+      "role": "text",
+      "rect": [
+        143.22,
+        628.13,
+        125.56,
+        16.25
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "Dismiss everywhere",
+      "color": "#f4f4feff",
+      "textStyle": {
+        "size": 13.0,
+        "weight": 460.0,
+        "lineHeight": 16.25,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        125.56,
+        16.25
+      ],
+      "baseline": 640.63,
+      "inkBounds": [
+        143.22,
+        628.13,
+        125.56,
+        16.25
+      ]
+    }
+  ],
+  "warnings": [],
+  "title": "Tempo",
+  "accessibility": {
+    "bounds": [
+      0.0,
+      0.0,
+      412.0,
+      915.0
+    ],
+    "children": [
+      {
+        "bounds": [
+          150.1,
+          254.8,
+          111.8,
+          35.0
+        ],
+        "name": "Morning",
+        "role": "label"
+      },
+      {
+        "bounds": [
+          90.9,
+          305.8,
+          230.3,
+          65.0
+        ],
+        "name": "16:06:33",
+        "role": "label"
+      },
+      {
+        "bounds": [
+          139.3,
+          386.8,
+          133.5,
+          17.5
+        ],
+        "name": "Scheduled 16:06:33",
+        "role": "label"
+      },
+      {
+        "actions": [
+          "click",
+          "focus"
+        ],
+        "bounds": [
+          30.0,
+          420.3,
+          352.0,
+          48.0
+        ],
+        "name": "Snooze",
+        "role": "button"
+      },
+      {
+        "actions": [
+          "click",
+          "focus"
+        ],
+        "bounds": [
+          30.0,
+          484.3,
+          352.0,
+          48.0
+        ],
+        "name": "Dismiss",
+        "role": "button"
+      },
+      {
+        "actions": [
+          "click",
+          "focus"
+        ],
+        "bounds": [
+          30.0,
+          548.3,
+          352.0,
+          48.0
+        ],
+        "name": "Snooze everywhere",
+        "role": "button"
+      },
+      {
+        "actions": [
+          "click",
+          "focus"
+        ],
+        "bounds": [
+          30.0,
+          612.3,
+          352.0,
+          48.0
+        ],
+        "name": "Dismiss everywhere",
+        "role": "button"
+      },
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "role": "status",
+        "states": [
+          "live-polite"
+        ]
+      }
+    ],
+    "name": "Tempo",
+    "role": "window"
+  }
+}

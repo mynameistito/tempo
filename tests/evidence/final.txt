@@ -1,0 +1,58 @@
+
+running 5 tests
+test workerd_clients::workerd_clients ... ignored, requires tests/workerd.mjs to create isolated workerd storage
+test tests::scheduling_requires_a_current_acknowledgement ... ok
+test tests::snooze_and_dismiss_only_one_occurrence ... ok
+test tests::render_long_labels_and_many_timers ... ok
+test tests::real_rune_navigation_and_validation ... ok
+
+test result: ok. 4 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 2.55s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 8 tests
+test expired_once_is_never_the_next_alarm ... ok
+test reject_network_outlier ... ok
+test suspend_clock_jump_reboot_laps_and_multiple_timers ... ok
+test fold_gap_fixed_travel_skip_and_date ... ok
+test yearly ... ok
+test non_negative_elapsed ... ok
+test offline_queue_survives_restarts_and_fences_stale_writes ... ok
+test two_devices_faults_and_compaction ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.83s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+Loopback push + pull 16.7147ms, displayed difference 12 ms
+test workerd_clients::workerd_clients ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.35s
+
+
+running 1 test
+Recovered after 1,056 changes without a hint, conflicting actions and offline reset
+test workerd_clients::workerd_clients ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 5.93s
+
+exit 0

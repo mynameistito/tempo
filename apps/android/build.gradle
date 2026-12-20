@@ -1,0 +1,44 @@
+plugins {
+    id 'com.android.application' version '8.10.1'
+    id 'org.jetbrains.kotlin.android' version '2.1.20'
+}
+android {
+    namespace 'nz.tempo'
+    compileSdk 36
+    ndkVersion '27.2.12479018'
+    defaultConfig {
+        applicationId 'nz.tempo'
+        minSdk 26
+        targetSdk 36
+        versionCode 2
+        versionName "0.2"
+        if (System.getenv("TEMPO_FIREBASE_APP_ID")) {
+            resValue "string", "google_app_id", System.getenv("TEMPO_FIREBASE_APP_ID")
+            resValue "string", "google_api_key", System.getenv("TEMPO_FIREBASE_CLIENT_KEY")
+            resValue "string", "project_id", System.getenv("TEMPO_FIREBASE_PROJECT")
+            resValue "string", "gcm_defaultSenderId", System.getenv("TEMPO_FIREBASE_SENDER")
+        }
+    }
+    if (System.getenv('TEMPO_KEYSTORE')) {
+        signingConfigs {
+            external {
+                storeFile file(System.getenv('TEMPO_KEYSTORE'))
+                storePassword System.getenv('TEMPO_STORE_PASSWORD')
+                keyAlias System.getenv('TEMPO_KEY_ALIAS')
+                keyPassword System.getenv('TEMPO_KEY_PASSWORD')
+            }
+        }
+        buildTypes.release.signingConfig signingConfigs.external
+    }
+    sourceSets.main.java.srcDirs += ['../../.tools/rune/crates/rune/android/src/main/java']
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = '17' }
+}
+
+dependencies {
+    implementation 'com.google.firebase:firebase-messaging:24.1.2'
+    implementation 'androidx.work:work-runtime:2.10.1'
+}

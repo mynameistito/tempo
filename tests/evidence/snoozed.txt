@@ -1,0 +1,4 @@
+  * ServiceRecord{c948dfe u0 nz.tempo/.RingService}
+    isForeground=true foregroundId=17 types=00000002 foregroundNoti=Notification(channel=wake_v1 shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0xe2 color=0x00000000 category=alarm actions=2 vis=PRIVATE)
+ACTIVITY MANAGER SERVICES (dumpsys activity services)
+  (nothing)

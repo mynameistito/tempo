@@ -1,0 +1,11 @@
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+[updated]   tempo-clock Updated Resource
+Verified Tempo Worker and account binding
+Access rejected anonymous traffic. Private Worker and SQLite health passed.
+exit 0
+FCM authorization 200
+FCM validate-only 200 OK
+public 401
+private 404
+Windows activation succeeded

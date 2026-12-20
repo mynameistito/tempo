@@ -1,0 +1,10 @@
+Second scheduler exited 0
+[('ack', '{"event0":1797736096215,"event1":1797736096215}'), ('result', 'Wake requested • power policy applies')]
+Native claims [('timer0-1:0', 'started'), ('timer1-1:0', 'started')]
+Two ring launches, no duplicate after refresh
+Window title Tempo
+Second instance exited 0
+Main process CPU milliseconds in ten wall seconds 1234.4
+Scheduler survived window close
+Reopened and closed
+exit 0

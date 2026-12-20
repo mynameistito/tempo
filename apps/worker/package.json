@@ -1,0 +1,9 @@
+{
+  "name": "@tempo/worker",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "effect": "^3.19.0",
+    "jose": "^6.1.0"
+  }
+}

@@ -1,0 +1,11 @@
+Finished in 87ms on 6 files using 16 threads.
+
+ RUN  v4.1.12 C:/Users/mynameistito/code/tempo
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  15:44:20
+   Duration  8.75s (transform 5.18s, setup 0ms, import 7.65s, tests 221ms, environment 0ms)
+
+exit 0

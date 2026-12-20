@@ -1,0 +1,78 @@
+
+running 5 tests
+test workerd_clients::workerd_clients ... ignored, requires tests/workerd.mjs to create isolated workerd storage
+test tests::snooze_and_dismiss_only_one_occurrence ... ok
+test tests::scheduling_requires_a_current_acknowledgement ... ok
+test tests::render_long_labels_and_many_timers ... ok
+test tests::real_rune_navigation_and_validation ... ok
+
+test result: ok. 4 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 4.32s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 8 tests
+test expired_once_is_never_the_next_alarm ... ok
+test reject_network_outlier ... ok
+test fold_gap_fixed_travel_skip_and_date ... ok
+test suspend_clock_jump_reboot_laps_and_multiple_timers ... ok
+test yearly ... ok
+test non_negative_elapsed ... ok
+test offline_queue_survives_restarts_and_fences_stale_writes ... ok
+test two_devices_faults_and_compaction ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.75s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+bun install v1.5.0 (9749a871a)
+
+Checked 315 installs across 484 packages (no changes) [812.00ms]
+
+ RUN  v4.1.12 C:/Users/mynameistito/code/tempo
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  16:02:16
+   Duration  31.33s (transform 23.99s, setup 0ms, import 27.59s, tests 178ms, environment 0ms)
+
+Bundled 464 modules in 35ms
+
+  worker.mjs  0.43 MB  (entry point)
+
+
+running 1 test
+Loopback push + pull 21.7746ms, displayed difference 6 ms
+test workerd_clients::workerd_clients ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.43s
+
+
+running 1 test
+Recovered after 1,056 changes without a hint, conflicting actions and offline reset
+test workerd_clients::workerd_clients ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 4.25s
+
+Second scheduler exited 0
+[('ack', '{"event0":1797735820682,"event1":1797735820682}'), ('result', 'Wake requested • power policy applies')]
+Native claims [('timer0-1:0', 'started'), ('timer1-1:0', 'started')]
+Two ring launches, no duplicate after refresh
+exit 0

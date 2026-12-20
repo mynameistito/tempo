@@ -1,0 +1,6 @@
+Window title Tempo
+Second instance exited 0
+Main process CPU milliseconds in ten wall seconds 2781.2
+Scheduler survived window close
+Reopened and closed
+exit
