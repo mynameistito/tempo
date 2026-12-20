@@ -1,6 +1,6 @@
 # Requirements review · 20 December 2026
 
-This is a test build. Each row applies the indicated status to the requirements in its scope. Verified means the narrow test named in that row ran. A local workerd run is separate from a deployed account, an Android emulator is separate from an S21 Ultra, and successful scheduling cannot guarantee audible delivery. See [execution records](testing.md), [platform acceptance steps](acceptance.md), [protocol and conflict rules](architecture.md) and [private deployment](cloudflare.md).
+This is a test build. Each row applies the indicated status to the requirements in its scope. Verified means the narrow test named in that row ran. A local workerd run is separate from a deployed account, an Android emulator is separate from an S21 Ultra, and successful scheduling cannot guarantee audible delivery. See [execution records](testing.md), [platform acceptance steps](acceptance.md), [protocol and conflict rules](architecture.md) and [encrypted sync deployment](encrypted-sync.md).
 
 ## Product and shared experience · sections 1–3, 8–10
 
@@ -8,7 +8,7 @@ This is a test build. Each row applies the indicated status to the requirements 
 |---|---|---|
 | Windows x64 executable, Android x86_64, Rune pin and native hosts | Implemented and verified | Built and launched on Windows and the API 34 emulator. Real Rune UI and native delivery adapters. |
 | Galaxy ARM64 and other API levels | Blocked by an identified external dependency | ARM64 built into the APK. S21 Ultra and other OS images were not exercised. Run the Android acceptance matrix on each target. |
-| Personal ownership, no public sign-up, one canonical account, additional devices | Implemented and verified | Local Worker consumed bootstrap once, paired a second device and rejected reuse. |
+| Accountless private groups, additional devices, group isolation | Implemented and verified | v2 deployed. Two groups and cross-group denial tested. Concurrent invitation use admitted one client in workerd. |
 | Persistent local state, shared settings, timers, alarms, watch and laps | Implemented and verified | SQLite reopening, Worker restart, two independent stores, Android app upgrade. Live Windows activation and background sync also succeeded. Phone pairing remains outstanding. OS capabilities and credentials remain local. |
 | Digital clock, analogue mode, calendar, default world clocks, time differences, empty states, sync label | Implemented and verified | Rune headless scenes and installed phone captures. |
 | Seconds, 12/24 display, named city search, removal, next alarm countdown and active sessions | Implemented but runtime verification pending | Test all combinations with half-hour zones, AM/PM, large font and short windows. The dial supports AM/PM and 24-hour selection. Keyboard entry uses 24 hours. |
@@ -50,8 +50,8 @@ This is a test build. Each row applies the indicated status to the requirements 
 | Local, uploaded, received, failed, waiting and imminent alarm warnings | Implemented and verified | SQLite watermarks, matching revision and expiry tests, simulated phone negative and positive receipts. A stale receipt cannot confirm a new revision. Verify OS permission revocation on real paired devices separately. |
 | Conflicting edits, pause/resume, reset, concurrent laps, delete, stale commands, dismiss/snooze | Partially implemented | First valid parent wins for concurrent updates, deletes fence edits and dismiss beats snooze. Same-session competing laps and independent fields of one settings record can lose the later change. Add per-field and lap reconciliation, exercise all simultaneous races. |
 | One-use bootstrap, expiring invitations, device tokens, limits, revoke and reconnect | Implemented and verified | Local authenticated Vitest and Rust client tests include reuse, rate limit, revoke and restart. Expiry time boundary and real credential storage require separate tests. |
-| Android Keystore, Windows Credential Manager, QR, renaming, last seen, list, recovery | Implemented but runtime verification pending | Use [pairing procedure](cloudflare.md) on actual devices. QR needs an external reader. Recovery rotates the bootstrap through the same private deployment. |
-| Credential rotation and loss recovery UI | Partially implemented | Server rotation command exists. No automatic rotation or in-app recovery wizard. Verify token replacement and old-session closure before enabling automated rotation. |
+| Android Keystore, Windows Credential Manager, QR, renaming, last seen, list, recovery | Implemented but runtime verification pending | [Pairing](encrypted-sync.md) worked from a lab QR decoded via ADB. Test Android camera scanning on the S21, plus device renaming and last-seen timestamps. |
+| Credential rotation and loss recovery UI | Partially implemented | Recovery by key and group key replacement on revocation passed in production using synthetic groups. No automatic device token rotation. Test with disconnected survivors. |
 
 ## Engineering, tests and distribution · sections 10–18
 
@@ -64,8 +64,8 @@ This is a test build. Each row applies the indicated status to the requirements 
 | UI testing, image evidence and physical checklist | Implemented and verified | Headless renders, trees, keyboard, pointer, large labels and real emulator interactions. The physical checklist is supplied, not executed. |
 | Idle cost, 60 FPS, subsecond controls, battery, timing under network skew and multi-day soak | Partially implemented | [Measured samples](testing.md) cover local loopback and Windows process CPU. Run sustained frame, network traffic, Android battery and hardware soak measurements before making performance claims. |
 | Windows installer, x64 binary, debug APK with ARM64 and x86_64, Worker module | Implemented and verified | Files built locally, sandbox installer hash comparison, emulator installation, Worker executed locally. Windows package is a per-user EXE installer. |
-| CI automation, signing and artifact publication | Implemented but runtime verification pending | GitHub Actions configured with read-only access. Private GitHub workflows include a manual production update and Android signing. Check the remote runs before relying on CI. Windows is unsigned. No public release. |
-| Cloudflare, Access, Alchemy production update and Windows enrollment | Implemented and verified | Deployment succeeded, namespace stayed stable on update, anonymous traffic was rejected and the private health probe read SQLite. One active Windows enrollment was verified. |
+| CI automation, signing and artifact publication | Implemented but runtime verification pending | GitHub Actions configured with read-only access. Private GitHub workflows include a manual production update and Android signing. Check the remote runs before relying on CI. Windows is unsigned. Public 0.4 downloads verified anonymously. The manual cf CLI workflow still needs a runner test. |
+| Cloudflare CLI, path-specific Access, retained namespace and Windows enrollment | Implemented and verified | Deployment succeeded, namespace stayed stable on update, private endpoints rejected anonymous traffic and the private health probe read SQLite. One active Windows enrollment was verified. |
 | Firebase Android registration, FCM authorization, signing materials | Implemented and verified | Registered nz.tempo and confirmed a Google validate-only send. The dedicated signing key was stored and verified with 1Password. |
 | Physical push, Windows-to-phone pairing and background receipt | Blocked by an identified external dependency | The S21 Ultra is not connected. Use the signed package with the owner’s invitation and run the physical acceptance checks. |
 | Cost model, deployment, protocol, schema, build, results, limitations, acceptance documents | Implemented and verified | Local documentation and test outputs included. Pricing is a model based on published rates. Actual usage depends on hosting and traffic. |
@@ -85,5 +85,5 @@ This is a test build. Each row applies the indicated status to the requirements 
 | 14 Auckland seasonal transitions | Implemented and verified | Gap, fold, travel and year tests. |
 | 15 Object restart | Implemented and verified | Miniflare disposed and recreated with persisted DO SQLite. |
 | 16–18 Imminent or unreachable phone and failure | Implemented and verified | UI status function and simulated acknowledgements, including missing, expired and negative values. |
-| 19 Lost FCM and reconciliation | Partially implemented | Forced full recovery after missed hints. No actual FCM service tested. |
+| 19 Lost FCM and reconciliation | Partially implemented | Forced full recovery after missed hints. Background update reached the emulator but the test did not isolate FCM from WebSocket refresh. |
 | 20 Simultaneous timers and alarms | Partially implemented | Concurrent Windows timers and synthetic claims tested. Repeat with mixed alarms, simultaneous Android sound and actions. |

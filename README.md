@@ -1,28 +1,41 @@
 # Tempo
 
-A private, local-first clock for Windows 11 and Android 8+. The primary interface is Rust and Rune. A Kotlin receiver and service handle phone alarms without loading the main UI. The sync backend is a single Cloudflare Durable Object for one owner.
+A native clock for Android and Windows. Alarms, timers and stopwatches work offline. No account, email address or subscription is required.
 
-**Keep an independent alarm until your phone has passed the [acceptance tests](docs/acceptance.md).** The private Worker is deployed and protected by a dedicated Cloudflare Access service policy. Windows is enrolled. No phone has been enrolled automatically.
+[Download for Android](https://github.com/mynameistito/tempo-downloads/releases/latest/download/Tempo.apk) · [Download for Windows](https://github.com/mynameistito/tempo-downloads/releases/latest/download/Tempo-Setup.exe) · [All files and SHA-256 checksums](https://github.com/mynameistito/tempo-downloads/releases/latest)
 
-See the [Google Clock comparison and 0.3 test results](docs/clock-comparison.md).
+## Installation
 
-## Start on your phone
+- **Android** supports ARM64 and x86_64 from Android 8. Install the signed APK. Allow notifications, check exact alarm and full-screen permissions, and test with the screen locked. Install future updates over the existing app.
+- **Windows** supports Windows 11 x64. The installer and standalone executable are unsigned. The background scheduler continues after closing the main window. Enable startup in Settings if you want it to run after sign-in.
 
-1. Install the signed **Tempo.apk** from the private repository's Releases page or from the local dist folder. The debug APK has a different signing identity. Export any data before removing a debug build. Future updates must use the same release signing key.
-2. On Windows open Tempo from Start. In Settings → Devices choose **Pair another**. The code is single-use and expires in five minutes.
-3. On the phone tap the three dots at top right, then **Settings → Devices**. Leave the prefilled Worker address intact. From 1Password's **github-actions** vault, paste **Tempo Access Gateway** into the first masked field. Enter the Windows invitation in the second field, then select **Pair device**. The QR represents the invitation only. Both devices should show the other under Devices.
-4. Check Alarm reliability, notification settings, full-screen access and volume. Keep the phone online for its first sync. Create a disposable timer and confirm receipt on both devices before scheduling a real alarm. The [acceptance checklist](docs/acceptance.md) covers offline and locked-screen delivery.
+**Early release. Keep a backup wake-up alarm.** Test on your own hardware, including reboot and offline use. Power-off, force-stop, volume, sleep settings, missing permissions and battery restrictions can prevent alerts.
 
+## Optional encrypted sync
 
-## Install
+1. On your first device open the three-dot menu → Sync & devices → Enable sync. Save the recovery key in a password manager.
+2. Choose Pair another. On the second device open Sync & devices and scan the QR code on Android or enter the code manually. Tap Pair device. The code works once for five minutes.
+3. Check both device lists. An alarm intended for another device needs its scheduling confirmation. Unconfirmed alarms may only ring locally.
+
+Only pair devices you trust. Every paired device can manage the group and create invitations. Anyone with the recovery key can join. To recover, enter it in the pairing field. If you lose every device and the recovery key, the operator cannot restore access. Removing a device rotates the group key and replaces the recovery key. Save the replacement. The removed device retains local copies and may still ring.
+
+## Privacy and limits
+
+Cloud sync is optional. When enabled, the clients encrypt alarm definitions, labels, timers, stopwatch data, preferences, device names and scheduling acknowledgements before upload. Cloudflare hosts the service. Device identifiers, public keys, membership, revisions, some operation metadata, encrypted sizes, traffic timing and push routing information remain visible to the service. The network providers process connection information including IP addresses. Local app data and exported backups are not encrypted by this sync layer. Android uses Firebase Cloud Messaging for refresh hints where available. Hints contain no alarm details. No ads or analytics.
+
+The service supports up to ten active devices per group and limits requests, retained records and encrypted storage. There is no guaranteed service availability, external security audit, automatic expiry of inactive groups or self-service group deletion in this version. Deleting a record syncs a tombstone. Uninstalling the app does not remove synced data. Use local-only mode if these limits do not suit you.
+
+See the [encrypted sync release notes](docs/encrypted-sync.md), the [Google Clock comparison](docs/clock-comparison.md) and the [phone acceptance tests](docs/acceptance.md).
+
+## Platform notes
 
 - On Windows run `dist/Tempo-Setup.exe` to install into the current user's Programs folder and create a Start menu shortcut. Alternatively launch `dist/Tempo.exe` directly. These local builds are unsigned. Under Settings choose **Run at login** if you want alarm delivery after signing back in. Closing the window leaves a separate scheduler running. **Exit fully** stops it. Stop the scheduler before updating.
-- On Android install the private release with `adb -s SERIAL install -r dist/Tempo.apk`. This universal APK includes arm64-v8a and x86_64. Allow notifications and review Settings → Alarm reliability. Allow full-screen alerts and exact alarms where shown. Check alarm volume and battery restrictions. Use the debug package only for isolated development.
-- [Deployment and recovery](docs/cloudflare.md) covers the existing installation. FCM is configured for the signed APK and the production Worker. There is no Cloudflare service credential in the binary.
+- On Android install the release with `adb -s SERIAL install -r dist/Tempo.apk`. This universal APK includes arm64-v8a and x86_64. Allow notifications and review Settings → Alarm reliability. Allow full-screen alerts and exact alarms where shown. Check alarm volume and battery restrictions. Use the debug package only for isolated development.
+- [Deployment and recovery](docs/encrypted-sync.md) covers the existing installation. FCM is configured for the signed APK and the production Worker. There is no Cloudflare service credential in the binary.
 
 ## What follows you
 
-After pairing, all clients use the same private account. Alarms, timers, stopwatch sessions and laps, world clocks, appearance, time format, timer presets, recent durations, sound choices, snooze defaults and default targets persist locally and sync. Device targeting controls where an event rings. It does not hide the event on other devices. The empty target list includes future devices. A new or edited alarm only shows **scheduled** for a device after that specific version receives a future deadline.
+After pairing, all clients use one private sync group. Alarms, timers, stopwatch sessions and laps, world clocks, appearance, time format, timer presets, recent durations, sound choices, snooze defaults and default targets persist locally and sync. Device targeting controls where an event rings. It does not hide the event on other devices. The empty target list includes future devices. A new or edited alarm only shows **scheduled** for a device after that specific version receives a future deadline.
 
 OS permissions, imported audio files, login and window behaviour, device credentials, local dismissals and local snoozes stay on the relevant device. An offline edit waits in that device's database until it can sync. A phone cannot ring a new alarm it has yet to receive. If you change the same item or preferences on two offline devices, the first accepted version wins. See the [conflict rules](docs/architecture.md).
 

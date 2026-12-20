@@ -1,16 +1,18 @@
-# Private deployment and pairing
+# Cloudflare operations
 
-## Live deployment
+**Use [v2 deployment and pairing](encrypted-sync.md) for Tempo 0.4 and later.** The commands for Alchemy and the Access credential below record the original 0.2 installation. Do not rerun bootstrap or the old deploy for v2. The public route uses a path-specific Access exception. The historical cost example covers one small group only.
+
+## Original private deployment
 
 The production Worker is **tempo-clock** in Cloudflare Personal, on the workers.dev host prefilled by the apps. The account-wide wildcard Access application is unchanged. A more specific Access application covers only this hostname. Its Service Auth policy accepts the dedicated Tempo service identity. Anonymous requests return 401. HTTPS and WebSocket clients additionally authenticate to the Durable Object with their own device credentials. The Access credential alone cannot pair or fetch personal data. It is kept alongside the device token in the platform vault. Secrets are never placed in query strings.
 
-The native endpoint requires both the Access credential and a personal invitation. Follow the [phone setup instructions](../README.md). Revoke a lost device in Settings. Rotate the gateway credential if it may also have been extracted. A gateway rotation requires reprovisioning clients, so keep a working recovery path. The Access token expires in December 2028. Renew the FCM public certificate and matching private key before December 2028 as well.
+The native endpoint requires both the Access credential and a personal invitation. Revoke a lost device in Settings. Rotate the gateway credential if it may also have been extracted. A gateway rotation requires reprovisioning clients, so keep a working recovery path. The Access token expires in December 2028. Renew the FCM public certificate and matching private key before December 2028 as well.
 
 **Billing notice.** The Personal dashboard displayed an outstanding balance during provisioning. Deployment and subsequent update succeeded. Billing was not modified. Service interruption could stop sync, though previously scheduled local alarms remain local.
 
-## Operations
+## Original operations
 
-Use the manual **Private deployment** Actions workflow on main. Select the Worker or signed APK explicitly. Push and pull-request CI receive no production secrets. The Worker job builds and tests the module, then runs [the production Alchemy resource](../packages/infrastructure/production.ts) using a Workers Editor token limited to this script. The standard provider reads the account's subdomain, outside this token's scope. The production resource instead reads settings for the single script, creates the SQLite namespace only on first binding, verifies the same namespace after every update, disables preview URLs and refuses destruction. Keep the script and binding names unchanged. The original [general Alchemy example](../packages/infrastructure/alchemy.run.ts) is for a separate new account only. Do not run it against the live account.
+The original installation used the **Private deployment** Actions workflow on main. Select the Worker or signed APK explicitly. Push and pull-request CI receive no production secrets. The Worker job builds and tests the module, then runs [the production Alchemy resource](../packages/infrastructure/production.ts) using a Workers Editor token limited to this script. The standard provider reads the account's subdomain, outside this token's scope. The production resource instead reads settings for the single script, creates the SQLite namespace only on first binding, verifies the same namespace after every update, disables preview URLs and refuses destruction. Keep the script and binding names unchanged. The original [general Alchemy example](../packages/infrastructure/alchemy.run.ts) is for a separate new account only. Do not run it against the live account.
 
 The private repository has encrypted Actions secrets for the Cloudflare account identifier, scoped deploy credential, Access health probe, Alchemy password, bootstrap, messaging key, SDK configuration, signing keystore and signing password. Corresponding secret items are in the **github-actions** vault under **Tempo**. The account identifier is non-secret. Never commit resolved files or enable untrusted workflows with secret access. Only run private jobs from reviewed main. The Android signing job materializes the signing key in the ephemeral runner directory and removes it in a finally block. A persistent local copy is in the owner's TempoSigning directory under LocalAppData. Keep the 1Password backup for upgrades.
 

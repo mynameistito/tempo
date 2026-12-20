@@ -1,8 +1,9 @@
 import { DurableObject } from "cloudflare:workers";
 import { Effect, Schema } from "effect";
 
+import { Room, createTables, directory, routeGrant, route } from "./public";
 import { hintDevices } from "./push";
-interface Env {
+export interface Env {
   ACCOUNT: DurableObjectNamespace<Account>;
   BOOTSTRAP: string;
   FCM_ACCOUNT?: string;
@@ -118,6 +119,7 @@ export class Account extends DurableObject<Env> {
   private sql = this.ctx.storage.sql;
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
+    createTables(ctx.storage.sql);
     this.sql
       .exec(`CREATE TABLE IF NOT EXISTS devices(id TEXT PRIMARY KEY,name TEXT,token TEXT UNIQUE,seen INTEGER,revoked INTEGER DEFAULT 0,ack TEXT DEFAULT '{}',cursor INTEGER DEFAULT 0);
  CREATE TABLE IF NOT EXISTS invites(hash TEXT PRIMARY KEY,expires INTEGER,creator TEXT);
@@ -127,6 +129,12 @@ export class Account extends DurableObject<Env> {
  CREATE TABLE IF NOT EXISTS bootstrap(hash TEXT PRIMARY KEY);
  CREATE TABLE IF NOT EXISTS push(id TEXT PRIMARY KEY,token TEXT);
  CREATE TABLE IF NOT EXISTS migrations(version INTEGER PRIMARY KEY); INSERT OR IGNORE INTO migrations VALUES(1);`);
+  }
+  directory(ip: string, action: string, lookup: string) {
+    return directory(this.sql, ip, action, lookup);
+  }
+  routeGrant(group: string, lookup: string, owner: string) {
+    return routeGrant(this.sql, group, lookup, owner);
   }
   private broadcast(except: string) {
     for (const ws of this.ctx.getWebSockets()) {
@@ -302,6 +310,8 @@ export class Account extends DurableObject<Env> {
     };
   }
   override async fetch(req: Request): Promise<Response> {
+    if (new URL(req.url).pathname === "/v2")
+      return new Room(this.ctx, this.env).handle(req);
     if (req.method === "GET" && new URL(req.url).pathname === "/health") {
       const row = this.sql
         .exec("SELECT max(version) AS version FROM migrations")
@@ -434,6 +444,7 @@ export class Account extends DurableObject<Env> {
 }
 export default {
   fetch(req: Request, env: Env) {
+    if (new URL(req.url).pathname === "/v2") return route(req, env);
     return env.ACCOUNT.getByName("personal").fetch(req);
   },
 } satisfies ExportedHandler<Env>;

@@ -421,13 +421,7 @@ impl State {
                 "rename" | "revoke" => self.fields[0].text.trim(),
                 _ => "",
             };
-            self.network.request(
-                &self.db,
-                cmd,
-                &self.fields[3].text,
-                input,
-                self.fields[6].text.trim(),
-            )?
+            self.network.request(&self.db, cmd, input)?
         }
         Ok(())
     }
@@ -516,6 +510,15 @@ fn poll(s: &mut State, _: f64, tx: &mut Tx) -> bool {
 pub fn start() {
     #[cfg(windows)]
     if !headless() {
+        if std::env::args().nth(1).as_deref() == Some("--migrate-personal") {
+            if sync::migrate_personal().is_err() {
+                eprintln!(
+                    "Migration stopped. Check the vault and local sync state before retrying."
+                );
+                std::process::exit(1)
+            }
+            return;
+        }
         if std::env::args().nth(1).as_deref() == Some("--enroll-windows") {
             if sync::enroll_windows().is_err() {
                 std::process::exit(1)

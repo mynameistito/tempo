@@ -10,8 +10,8 @@ android {
         applicationId 'nz.tempo'
         minSdk 26
         targetSdk 36
-        versionCode 3
-        versionName "0.3"
+        versionCode 4
+        versionName "0.4"
         if (System.getenv("TEMPO_FIREBASE_APP_ID")) {
             resValue "string", "google_app_id", System.getenv("TEMPO_FIREBASE_APP_ID")
             resValue "string", "google_api_key", System.getenv("TEMPO_FIREBASE_CLIENT_KEY")
@@ -39,6 +39,7 @@ android {
 }
 
 dependencies {
+    implementation 'com.google.android.gms:play-services-code-scanner:16.1.0'
     implementation 'com.google.firebase:firebase-messaging:24.1.2'
     implementation 'androidx.work:work-runtime:2.10.1'
 }

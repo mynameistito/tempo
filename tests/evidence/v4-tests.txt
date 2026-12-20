@@ -1,0 +1,42 @@
+Rust workspace
+test sync::private::android_qr_roundtrip ... ignored, paired lab Android device required, one-use QR provided through stdin
+test sync::private::tests::workerd_clients_encrypted ... ignored, requires a disposable workerd instance
+test workerd_clients::workerd_clients ... ignored, requires tests/workerd.mjs to create isolated workerd storage
+test sync::tests::access_is_bound_to_the_personal_worker ... ok
+test tests::snooze_and_dismiss_only_one_occurrence ... ok
+test tests::scheduling_requires_a_current_acknowledgement ... ok
+test sync::private::tests::encrypted_payload_authenticates_and_hides_labels ... ok
+test tests::https_rejects_untrusted_endpoint_without_panicking ... ok
+test tests::render_long_labels_and_many_timers ... ok
+test tests::reference_touch_paths_save_correct_time_and_duration ... ok
+test tests::real_rune_navigation_and_validation ... ok
+test result: ok. 8 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 2.70s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test reject_network_outlier ... ok
+test suspend_clock_jump_reboot_laps_and_multiple_timers ... ok
+test expired_once_is_never_the_next_alarm ... ok
+test fold_gap_fixed_travel_skip_and_date ... ok
+test yearly ... ok
+test non_negative_elapsed ... ok
+test offline_queue_survives_restarts_and_fences_stale_writes ... ok
+test two_devices_faults_and_compaction ... ok
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.83s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+Local workerd, create and recover
+test workerd_clients::workerd_clients ... ok
+test sync::private::tests::workerd_clients_encrypted ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.49s
+test sync::private::tests::workerd_clients_encrypted ... ok
+test workerd_clients::workerd_clients ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 4.54s
+
+Live synthetic groups
+test sync::private::tests::workerd_clients_encrypted ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 4.63s
+
+Worker Vitest
+Test Files  1 passed (1)
+Tests  2 passed (2)

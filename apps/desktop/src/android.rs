@@ -135,6 +135,20 @@ fn save_actions(db: &Db, pending: &str) -> anyhow::Result<()> {
 }
 impl State {
     pub fn consume_actions(&mut self) -> anyhow::Result<()> {
+        if self.layout.devices {
+            let result = bridge("scanResult")?;
+            match result.as_str() {
+                "" => (),
+                "invalid" | "unavailable" => {
+                    self.message =
+                        "Scan unavailable or invalid. Enter the pairing code manually.".into()
+                }
+                _ => {
+                    self.fields[5] = TextEdit::new(result).secure();
+                    self.message = "Code scanned. Tap Pair device to confirm.".into();
+                }
+            }
+        }
         let pending = bridge("actions")?;
         if pending != "[]" {
             save_actions(&self.db, &pending)?;

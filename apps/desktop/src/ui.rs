@@ -851,10 +851,149 @@ impl Paint {
         }
         c
     }
-    fn settings(self, s: &State) -> El {
+    fn sync_panel(self, s: &State) -> El {
+        let url = s.db.get("url").unwrap_or_default();
         let mut c = col()
             .w_full()
             .gap(12.)
+            .child(line("Sync & devices", 23., self.fg))
+            .child(self.note(format!(
+                "{}   {}",
+                s.network.status,
+                s.db.get("last").unwrap_or_default()
+            )));
+        if url.is_empty() || url == sync::ORIGIN {
+            if url == sync::ORIGIN {
+                c=c.child(self.note("Legacy private sync. Start an encrypted group on one device. Pair the others with its code. This keeps local data and leaves the old server copy in place."));
+            }
+            c=c.child(self.card().child(line("New sync group",19.,self.fg))
+                .child(self.note("Keep clocks, alarms and preferences together. Save your recovery key somewhere safe. No sign-in required."))
+                .child(self.btn("Enable sync",true,|s|s.run(|s|s.connect("create"))).key("enable-sync")))
+                .child(line("Join a group",19.,self.fg))
+                .child(self.note("Use a code from Pair another, or enter your saved recovery key. Local clocks and settings will merge into this group."))
+                .child(self.input(s,5,"Pairing code or recovery key").secure())
+                .child(self.btn("Pair device",false,|s|s.run(|s|s.connect("join"))).key("pair"));
+            #[cfg(target_os = "android")]
+            {
+                c = c.child(self.btn("Scan pairing QR", false, |s| {
+                    s.run(|_| {
+                        native::bridge("scan")?;
+                        Ok(())
+                    })
+                }));
+            }
+            return c;
+        }
+        if !s.network.code.is_empty() {
+            let recovery = s.network.code.starts_with('R');
+            let mut share=self.card().child(line(if recovery{"Save your recovery key"}else{"Pair another device"},19.,self.fg))
+               .child(self.note(if recovery{"Store this key privately. Anyone with it can access your clocks. It replaces the previous key. This view hides in five minutes."}else{"Scan from another device or type this one-use code within five minutes."}))
+               .child(line(&s.network.code,17.,self.accent).wrap_anywhere());
+            if !recovery {
+                share = share.child(row().w_full().center().child(pair_qr(&s.network.code)))
+            }
+            c = c.child(
+                share.child(
+                    group()
+                        .child(
+                            el().key("copy")
+                                .role("button")
+                                .label("Copy key")
+                                .focusable(true)
+                                .grow(1.)
+                                .min_h(48.)
+                                .center()
+                                .fill(self.selected)
+                                .radius(24.)
+                                .child(line("Copy", 15., self.fg))
+                                .on_press(|s: &mut State, tx: &mut Tx| {
+                                    let _copy = tx.copy_secret(
+                                        s.network.code.clone(),
+                                        Duration::from_secs(60),
+                                    );
+                                }),
+                        )
+                        .child(self.btn("Hide", false, |s| s.network.code.clear())),
+                ),
+            );
+        }
+        c = c.child(
+            group()
+                .child(self.btn("Sync now", true, |s| s.run(|s| s.connect(""))))
+                .child(
+                    self.btn("Pair another", false, |s| s.run(|s| s.connect("invite")))
+                        .key("invite"),
+                ),
+        );
+        if s.expanded == "replace-key" {
+            c = c
+                .child(
+                    self.note("Your old recovery key will stop working. Save the replacement now."),
+                )
+                .child(
+                    group()
+                        .child(self.btn("Cancel", false, |s| s.expanded.clear()))
+                        .child(self.btn("Replace key", true, |s| {
+                            s.expanded.clear();
+                            s.run(|s| s.connect("recovery"))
+                        })),
+                );
+        } else {
+            c = c.child(self.btn("New recovery key", false, |s| {
+                s.expanded = "replace-key".into()
+            }))
+        }
+        c = c.child(self.input(s, 0, "Device name")).child(self.btn(
+            "Rename this device",
+            false,
+            |s| s.run(|s| s.connect("rename")),
+        ));
+        for d in &s.devices {
+            let id = d.id.clone();
+            let here = id == s.now.device;
+            let stamp = s
+                .zone
+                .timestamp_millis_opt(d.seen)
+                .single()
+                .map(|t| t.format("%d %b, %H:%M").to_string())
+                .unwrap_or_default();
+            let status = if d.revoked > 0 {
+                "Removed".to_string()
+            } else if here {
+                "This device".to_string()
+            } else {
+                format!("Last seen {stamp}")
+            };
+            let mut row = self
+                .card()
+                .child(line(&d.name, 17., self.fg).truncate())
+                .child(self.note(status));
+            if d.revoked == 0 && !here {
+                if s.expanded == id {
+                    row=row.child(self.note("Remove access and rotate the encryption and recovery keys? The device retains any local copies."))
+                        .child(group().child(self.btn("Cancel",false,|s|s.expanded.clear())).child(self.btn("Remove",true,move |s|{
+                           s.expanded.clear();s.fields[0]=TextEdit::new(&id);s.run(|s|s.connect("revoke"))
+                        })));
+                } else {
+                    row = row.child(self.btn("Revoke", false, move |s| s.expanded = id.clone()))
+                }
+            }
+            c = c.child(row)
+        }
+        c
+    }
+    fn settings(self, s: &State) -> El {
+        if s.layout.devices {
+            return self.sync_panel(s);
+        }
+
+        let mut c = col()
+            .w_full()
+            .gap(12.)
+            .child(
+                self.btn("Sync & devices", false, |s| s.layout.devices = true)
+                    .key("devices"),
+            )
             .child(
                 group()
                     .child(
@@ -963,58 +1102,6 @@ impl Paint {
                         })
                     })),
             );
-        }
-        c = c
-            .child(line("Devices", 19., self.fg))
-            .child(self.note(format!(
-                "{}  •  revision {}  {}",
-                s.network.status,
-                if s.rev.is_empty() { "0" } else { &s.rev },
-                s.db.get("last").unwrap_or_default()
-            )));
-        if s.db.get("url").unwrap_or_default().is_empty() {
-            c = c
-                .child(self.input(s, 3, "https://your-worker.workers.dev"))
-                .child(self.input(s, 6, "Tempo Access Gateway").secure())
-                .child(self.input(s, 5, "Single-use pairing code").secure())
-                .child(self.btn("Pair device", true, |s| s.run(|s| s.connect("join"))))
-        } else {
-            c = c
-                .child(
-                    group()
-                        .child(self.btn("Sync now", true, |s| s.run(|s| s.connect(""))))
-                        .child(self.btn("Pair another", false, |s| s.run(|s| s.connect("invite")))),
-                )
-                .child(self.note(&s.network.code));
-            if !s.network.code.is_empty() {
-                c = c
-                    .child(row().w_full().center().child(pair_qr(&s.network.code)))
-                    .child(
-                        self.note("Single use • expires in five minutes. Scan to copy the code."),
-                    );
-            }
-            c = c.child(self.input(s, 0, "Device name")).child(self.btn(
-                "Rename this device",
-                false,
-                |s| s.run(|s| s.connect("rename")),
-            ));
-            for d in &s.devices {
-                let id = d.id.clone();
-                c = c.child(self.note(format!(
-                    "{} • last seen {} {}",
-                    d.name,
-                    d.seen,
-                    if d.revoked > 0 { "Revoked" } else { "" }
-                )));
-                if d.revoked == 0 && id != s.now.device {
-                    c = c.child(self.btn("Revoke", false, move |s| {
-                        s.run(|s| {
-                            s.fields[0] = TextEdit::new(&id);
-                            s.connect("revoke")
-                        })
-                    }))
-                }
-            }
         }
         c = c.child(self.btn("Restore missing from backup", false, |s| {
             s.run(State::restore)
@@ -1257,7 +1344,7 @@ fn pair_qr(code: &str) -> El {
         return el();
     };
     let n = matrix.width();
-    let q = 6.;
+    let q = 5.;
     let w = (n + 8) as f32 * q;
     let mut shape = rune::Shape::new();
     let black = oklch(0., 0., 0.);

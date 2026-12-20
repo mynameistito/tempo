@@ -1,3 +1,4 @@
+mod private;
 use super::*;
 #[cfg(windows)]
 use rune::credentials::Credentials;
@@ -33,7 +34,7 @@ struct Response {
     payload: Value,
     url: String,
     command: String,
-    gateway: String,
+
     sent: Ms,
     received: Ms,
 }
@@ -44,6 +45,7 @@ pub struct Network {
     pub expires: Ms,
     tx: mpsc::Sender<Option<Response>>,
     rx: mpsc::Receiver<Option<Response>>,
+    action: String,
     busy: bool,
     again: bool,
     retry: Option<Instant>,
@@ -52,6 +54,7 @@ pub struct Network {
     socket: Arc<AtomicBool>,
     offset: tempo_domain::Offset,
 }
+pub const PUBLIC: &str = "https://tempo-clock.mynameistito.workers.dev/v2";
 pub const ORIGIN: &str = "https://tempo-clock.mynameistito.workers.dev";
 fn credentials<'a>(
     url: &str,
@@ -73,7 +76,7 @@ fn credentials<'a>(
     );
     Ok((bearer, Some((id, key))))
 }
-pub(crate) fn send(url: &str, token: &str, body: Value) -> anyhow::Result<Value> {
+fn agent() -> anyhow::Result<ureq::Agent> {
     // Select the single compiled rustls provider before ureq creates a TLS connector.
     if rustls::crypto::CryptoProvider::get_default().is_none() {
         let installed = rustls::crypto::aws_lc_rs::default_provider().install_default();
@@ -87,7 +90,13 @@ pub(crate) fn send(url: &str, token: &str, body: Value) -> anyhow::Result<Value>
         .max_redirects(0)
         .build()
         .new_agent();
-    let mut req = agent
+    Ok(agent)
+}
+pub(crate) fn send(url: &str, token: &str, body: Value) -> anyhow::Result<Value> {
+    if url.ends_with("/v2") {
+        return private::exchange(url, token, body);
+    }
+    let mut req = agent()?
         .post(format!("{url}/v1"))
         .header("Content-Type", "application/json");
     let (token, gateway) = credentials(url, token)?;
@@ -121,6 +130,7 @@ impl Network {
             tx,
             rx,
             busy: false,
+            action: String::new(),
             again: false,
             retry: None,
             backoff: 1,
@@ -135,46 +145,35 @@ impl Network {
     pub fn ready(&self) -> bool {
         self.busy || self.dirty.load(Ordering::Acquire)
     }
-    pub fn request(
-        &mut self,
-        db: &Db,
-        cmd: &str,
-        address: &str,
-        input: &str,
-        gateway: &str,
-    ) -> anyhow::Result<()> {
+    pub fn request(&mut self, db: &Db, cmd: &str, input: &str) -> anyhow::Result<()> {
         if self.busy {
             anyhow::ensure!(cmd.is_empty(), "Sync in progress");
             self.again = true;
             return Ok(());
         }
-        let pairing = cmd == "join";
+        let pairing = matches!(cmd, "join" | "create");
+        let existing = db.get("url")?;
         let url = if pairing {
-            address.trim().trim_end_matches('/').to_string()
+            PUBLIC.to_string()
         } else {
-            db.get("url")?
+            existing.clone()
         };
-        if url.is_empty() && !pairing {
+        if url.is_empty() {
             return Ok(());
         }
         anyhow::ensure!(
-            url.starts_with("https://") && !url[8..].contains(['@', '?', '#', '/']),
-            "Enter the HTTPS Worker origin"
+            url == PUBLIC
+                || url == ORIGIN
+                || (url.starts_with("https://") && !url[8..].contains(['@', '?', '#', '/'])),
+            "Invalid sync endpoint"
         );
         let device = db.get("device")?;
         #[cfg(windows)]
         let vault = Credentials::system();
         let service = format!("nz.tempo/{url}/{device}");
         let token = if pairing {
-            anyhow::ensure!(db.get("url")?.is_empty(), "Already paired");
-            if url == ORIGIN {
-                let packed = format!("{gateway}|");
-                credentials(&url, &packed)?;
-                packed
-            } else {
-                anyhow::ensure!(gateway.is_empty(), "Use your personal origin for Access");
-                String::new()
-            }
+            anyhow::ensure!(existing.is_empty() || existing == ORIGIN, "Already paired");
+            String::new()
         } else {
             #[cfg(target_os = "android")]
             {
@@ -199,6 +198,7 @@ impl Network {
         let tx = self.tx.clone();
         let dirty = self.dirty.clone();
         let socket = self.socket.clone();
+        self.action = command.clone();
         self.busy = true;
         self.status = "Syncing…".into();
         std::thread::spawn(move || {
@@ -207,11 +207,6 @@ impl Network {
                 payload,
                 url: url.clone(),
                 command,
-                gateway: if pairing {
-                    token.clone()
-                } else {
-                    String::new()
-                },
                 sent,
                 received: Utc::now().timestamp_millis(),
             });
@@ -232,6 +227,11 @@ impl State {
             n.busy = false;
             let Some(r) = result else {
                 n.connected = false;
+                if n.action != "sync" {
+                    n.status = "Request failed".into();
+                    self.message=match n.action.as_str(){"join"=>"Could not pair. Check the code, expiry and connection.","revoke"=>"Check the device list before retrying. Get a new recovery key if revocation succeeded.","create"=>"Could not enable sync. Check your connection or try later.",_=>"Request failed. Check your connection and try again."}.into();
+                    return Ok(());
+                }
                 n.status = "Offline • check connection or pairing".into();
                 n.retry = Some(
                     Instant::now()
@@ -254,11 +254,11 @@ impl State {
                     }),
             );
             match r.command.as_str() {
-                "join" => {
+                "join" | "create" => {
                     let token = r.payload["token"]
                         .as_str()
                         .ok_or_else(|| anyhow::anyhow!("Pairing failed"))?;
-                    let token = format!("{}{token}", r.gateway);
+
                     #[cfg(target_os = "android")]
                     {
                         native::bridge(&format!(
@@ -273,12 +273,24 @@ impl State {
                         "device",
                         token.as_bytes(),
                     )?;
-                    self.db.set("url", &r.url)?;
+                    self.db.begin_group(&r.url)?;
+                    n.socket = Arc::default();
+                    if r.command == "create" {
+                        n.code = r.payload["code"].as_str().unwrap_or_default().to_owned();
+                        n.expires = self.now.utc + 300000;
+                    }
+                    self.message = if r.command == "create" {
+                        "Sync enabled. Save the recovery key below."
+                    } else {
+                        "Device paired"
+                    }
+                    .into();
                     self.fields[5].clear();
                     self.fields[6].clear();
                     n.again = true;
                 }
-                "invite" => {
+                "invite" | "recovery" | "revoke" => {
+                    n.again = true;
                     n.expires = self.now.utc + 300000;
                     n.code = r.payload["code"].as_str().unwrap_or_default().to_string()
                 }
@@ -323,8 +335,22 @@ impl State {
 }
 
 pub fn socket_session(url: String, token: String, wake: impl Fn()) -> anyhow::Result<()> {
-    let mut req = format!("{}/live", url.replacen("https:", "wss:", 1)).into_client_request()?;
-    let (token, gateway) = credentials(&url, &token)?;
+    let live = if url.ends_with("/v2") {
+        url.clone()
+    } else {
+        format!("{url}/live")
+    };
+    let mut req = live.replacen("https:", "wss:", 1).into_client_request()?;
+    let identity = if url.ends_with("/v2") {
+        Some(serde_json::from_str::<private::Identity>(&token)?)
+    } else {
+        None
+    };
+    if let Some(i) = &identity {
+        req.headers_mut().insert("x-tempo-group", i.group.parse()?);
+    }
+    let token = identity.as_ref().map(|i| i.auth.as_str()).unwrap_or(&token);
+    let (token, gateway) = credentials(&url, token)?;
     if let Some((id, key)) = gateway {
         req.headers_mut().insert("cf-access-client-id", id.parse()?);
         req.headers_mut()
@@ -382,6 +408,76 @@ pub(super) fn enroll_windows() -> anyhow::Result<()> {
     db.merge(reply.rev, reply.full, &reply.events, &reply.acked)?;
     db.set("devices", &serde_json::to_string(&reply.devices)?)?;
     db.set("last", &Utc::now().to_rfc3339())?;
+    Ok(())
+}
+
+// Operator-only upgrade of a single-device v1 installation. Never emit the recovery key.
+#[cfg(windows)]
+pub(super) fn migrate_personal() -> anyhow::Result<()> {
+    use std::io::Write;
+    use std::process::{Command, Stdio};
+    let db = open()?;
+    let vault = std::env::var("TEMPO_RECOVERY_VAULT")?;
+    let account = std::env::var("TEMPO_RECOVERY_ACCOUNT")?;
+    let device = db.get("device")?;
+    anyhow::ensure!(
+        db.get("url")? == ORIGIN && db.queue()?.is_empty(),
+        "Sync the original installation first"
+    );
+    let devices: Vec<Device> = serde_json::from_str(&db.get("devices")?)?;
+    anyhow::ensure!(
+        devices.iter().filter(|d| d.revoked == 0).count() == 1
+            && devices.iter().any(|d| d.id == device && d.revoked == 0),
+        "Expected a single legacy device"
+    );
+    let service = format!("nz.tempo/{PUBLIC}/{device}");
+    let credentials = Credentials::system();
+    anyhow::ensure!(
+        credentials.read(&service)?.is_none(),
+        "Credential already exists"
+    );
+    let enrolled = send(
+        PUBLIC,
+        "",
+        json!({"device":device,"command":"create","name":"Windows"}),
+    )?;
+    let mut save = Command::new("2password.exe")
+        .args([
+            "create",
+            "api-credential",
+            "--title",
+            "Tempo Personal Recovery",
+            "--vault",
+            &vault,
+            "--account",
+            &account,
+            "--stdin",
+        ])
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::null())
+        .spawn()?;
+    save.stdin
+        .take()
+        .ok_or_else(|| anyhow::anyhow!("No input"))?
+        .write_all(
+            enrolled["code"]
+                .as_str()
+                .ok_or_else(|| anyhow::anyhow!("Recovery unavailable"))?
+                .as_bytes(),
+        )?;
+    let result = save.wait_with_output()?;
+    anyhow::ensure!(
+        result.status.success()
+            && serde_json::from_slice::<Value>(&result.stdout)?["verified"] == true,
+        "Check the vault before proceeding"
+    );
+    let token = enrolled["token"]
+        .as_str()
+        .ok_or_else(|| anyhow::anyhow!("Enrollment incomplete"))?;
+    credentials.write(&service, "device", token.as_bytes())?;
+    db.begin_group(PUBLIC)?;
+    println!("Verified recovery backup and encrypted enrollment");
     Ok(())
 }
 

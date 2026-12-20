@@ -53,6 +53,29 @@ impl Db {
     pub fn all(&self) -> Result<Vec<Event>> {
         self.events("SELECT body FROM state ORDER BY rowid")
     }
+    /// On first enrollment, replay the latest local records with fresh parents.
+    /// Keep schedule IDs stable and change the cursor and queue atomically.
+    pub fn begin_group(&self, url: &str) -> Result<()> {
+        let tx = self.0.unchecked_transaction()?;
+        tx.execute("DELETE FROM queue", [])?;
+        tx.execute("DELETE FROM confirmed", [])?;
+        for mut event in self.all()? {
+            if event.value.is_none() {
+                continue;
+            }
+            event.parent.clear();
+            tx.execute(
+                "INSERT INTO queue(id,body) VALUES(?,?)",
+                params![event.id, serde_json::to_string(&event)?],
+            )?;
+        }
+        self.set("url", url)?;
+        self.set("rev", "0")?;
+        self.set("devices", "[]")?;
+        self.set("last", "")?;
+        tx.commit()?;
+        Ok(())
+    }
     pub fn confirmations(&self) -> Result<std::collections::BTreeMap<String, i64>> {
         Ok(self
             .0

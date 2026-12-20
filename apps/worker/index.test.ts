@@ -129,3 +129,50 @@ it("pairs once, orders offline changes, confirms only the scheduled revision and
   for (let i = 0; i < 12; i++) await send("bad", "join", "", "wrong");
   expect((await send("bad", "join", "", "wrong")).status).toBe(429);
 }, 30000);
+
+it("v2 isolates groups and requires a valid invitation and device credential", async () => {
+  const post = (command: string, fields = {}, group = "", token = "") =>
+    SELF.fetch(origin + "/v2", {
+      method: "POST",
+      headers: {
+        "X-Tempo-Group": group,
+        authorization: "Bearer " + token,
+      },
+      body: JSON.stringify({ v: 2, device: "test", command, ...fields }),
+    });
+  expect((await post("bootstrap")).status).toBe(400);
+  expect((await post("keys")).status).toBe(401);
+  const box = "Z".repeat(64);
+  const make = async (n: string) => {
+    const response = await post("create", {
+      key: "d".repeat(64),
+      box,
+      name: box,
+      grant: { lookup: n.repeat(64), box },
+    });
+    expect(response.status).toBe(200);
+    return response.json<{ group: string; token: string }>();
+  };
+  const first = await make("a");
+  const second = await make("b");
+  expect(first.group).not.toBe(second.group);
+  expect((await post("keys", {}, second.group, first.token)).status).toBe(401);
+  expect((await post("keys", {}, first.group, first.token)).status).toBe(200);
+  const lookup = "c".repeat(64);
+  expect((await post("lookup", { lookup })).status).toBe(401);
+  expect(
+    (
+      await post(
+        "invite",
+        { epoch: 1, grant: { lookup, box } },
+        first.group,
+        first.token
+      )
+    ).status
+  ).toBe(200);
+  const join = (device: string) =>
+    post("join", { device, lookup, key: "e".repeat(64), box, name: box });
+  const replies = await Promise.all([join("desktop"), join("phone")]);
+  expect(replies.map((r) => r.status).sort()).toEqual([200, 401]);
+  expect((await post("lookup", { lookup })).status).toBe(401);
+}, 30000);

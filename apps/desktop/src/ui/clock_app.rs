@@ -3,6 +3,7 @@ use chrono::Timelike;
 #[derive(Default)]
 pub struct Layout {
     pub picker: bool,
+    pub devices: bool,
     minutes: bool,
     menu: bool,
     timer_input: String,
@@ -16,6 +17,9 @@ impl State {
         if self.page != 4 {
             self.layout.previous = self.page;
         }
+        self.layout.devices = false;
+        self.network.code.clear();
+        self.fields[5].clear();
         self.page = page;
         self.layout.menu = false;
         self.layout.new_timer = false;
@@ -41,6 +45,10 @@ impl State {
             self.layout.new_timer = false
         } else if !self.expanded.is_empty() {
             self.expanded.clear()
+        } else if self.layout.devices {
+            self.layout.devices = false;
+            self.network.code.clear();
+            self.fields[5].clear()
         } else if self.page == 4 {
             self.navigate(self.layout.previous)
         } else {
@@ -177,6 +185,13 @@ impl Paint {
                     .key("settings"),
             )
             .child(self.note(&s.network.status));
+        menu = menu.child(
+            self.btn("Sync & devices", false, |s| {
+                s.navigate(4);
+                s.layout.devices = true
+            })
+            .key("sync-panel"),
+        );
         if s.page == 2 {
             menu = menu.child(self.btn("Custom timer", false, |s| {
                 s.layout.menu = false;

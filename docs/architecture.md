@@ -1,5 +1,7 @@
 # Tempo internals
 
+For public sync, [protocol v2](encrypted-sync.md) supersedes the original single-account transport, credential, wire format and server storage sections. The local alarm and timekeeping model still applies.
+
 ## Ownership and persistence
 
 There is one owner and one named SQLite-backed Durable Object, `personal`. The Worker accepts no account selector and offers no public registration. Each installation has one SQLite file in its private app directory (Windows LocalAppData/Tempo, Android filesDir). Keep the file between upgrades. Clearing app data or uninstalling Android erases unuploaded changes. Revoking a lost device denies future service access but cannot erase its offline copies or cancel already-scheduled OS events.

@@ -125,8 +125,17 @@ class Main:dev.rune.RuneActivity() {
             requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS),2)
         }
     }
+    private val scanned = java.util.concurrent.atomic.AtomicReference("")
     fun bridge(command:String):String {
         when(command){
+            "scan" -> runOnUiThread {
+                com.google.mlkit.vision.codescanner.GmsBarcodeScanning.getClient(this).startScan()
+                    .addOnSuccessListener { result ->
+                        val value=result.rawValue.orEmpty()
+                        scanned.set(if(Regex("P[A-Z2-7]{26}").matches(value)) value else "invalid")
+                    }.addOnFailureListener { scanned.set("unavailable") }
+            }
+            "scanResult" -> return scanned.getAndSet("")
             "paired" -> {getSharedPreferences("local",MODE_PRIVATE).edit().putBoolean("paired",true).apply();enableHints()}
             "settings" -> startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE,packageName))
             "exact" -> if(Build.VERSION.SDK_INT>=31 && !exact()) startActivity(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,Uri.parse("package:$packageName")))

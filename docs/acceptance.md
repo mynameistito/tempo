@@ -34,3 +34,10 @@ Use disposable test alarms, keep a separate trusted alarm and record OS version,
 - [ ] With a backup alarm in place, compare the AM/PM picker and the inner and outer 24-hour rings. Drag through individual minutes and verify the stored time matches the display. Cancel with Android Back and confirm no alarm was created.
 - [ ] Confirm the repeat days and target devices on each new alarm. Check Bedtime and Wake up separately with the phone locked. Bedtime is an audible alarm.
 - [ ] On Timer enter 1 and 00, start, pause, add one minute, resume and reset. Check the presets under the three-dot menu. On Stopwatch start, lap, pause, reset and switch sessions from the menu.
+
+## Encrypted sync on a physical phone
+
+- [ ] Update the signed APK in place. Open Sync & devices, scan a disposable invitation and tap Pair device. Confirm that a second device cannot reuse that code. Check manual entry after the scanner is cancelled.
+- [ ] Confirm both rosters, edit a disabled alarm, and verify it persists on both devices through a reboot. Arm a disposable timer with the phone offline. Confirm Windows shows pending until the phone acknowledges the exact revision.
+- [ ] With the Android UI closed and the WebSocket disconnected, check that an FCM hint triggers WorkManager and native scheduling. Repeat with delayed hints and verify foreground catch-up.
+- [ ] In a disposable test group, revoke an offline device. Check closed sockets and stale credentials, old recovery key rejection, replacement key recovery, and decryption by a retained device. Cancel local alarms on the removed device manually.

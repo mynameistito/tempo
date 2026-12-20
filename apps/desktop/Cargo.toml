@@ -16,6 +16,10 @@ qrcode={version="0.14",default-features=false}
 ureq={version="3",default-features=false,features=["json","rustls-no-provider","rustls-webpki-roots"]}
 rustls={version="0.23",default-features=false,features=["aws_lc_rs","std","tls12"]}
 tungstenite={version="0.28",features=["rustls-tls-webpki-roots"]}
+crypto_box = { version = "0.9.1", features = ["seal"] }
+data-encoding = "2"
+aws-lc-rs = "1"
+rand_core = "0.6"
 [target.'cfg(target_os="android")'.dependencies]
 jni="0.21"
 libc="0.2"
