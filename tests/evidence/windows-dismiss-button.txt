@@ -1,0 +1,24 @@
+21 December 2026 · Windows 11 to Samsung Galaxy S21 Ultra, wireless ADB
+Live timer, 0.5.2. Time origin reset after baseline.
+00.93s Samsung baseline (ring service, alarm audio, notification) (False, False, False)
+00.26s Temporary 25-second timer created
+00.70s PC scheduled and uploaded True
+03.02s Android exact timer scheduled
+26.66s Samsung ringing (service, alarm audio, notification) (True, True, True)
+26.91s Windows native alert present
+28.79s Invoked Windows VerbButton Dismiss on the labelled Tempo alert
+29.24s PC shared dismissal recorded True
+29.97s Samsung after button (service, alarm audio, notification) (False, False, False) elapsed 1.18
+29.97s Dismissal confirmed by server True
+30.20s Windows notification gone
+32.53s Samsung recheck (False, False, False)
+32.53s PASS
+32.79s Temporary timer deleted and synced True
+
+Installed Windows build after snooze picker fix, muted and isolated
+alarm delivered with expected controls
+Invoked Windows VerbButton Dismiss on the labelled Tempo alert
+alarm exited, notification gone, one shared dismissal queued
+timer delivered with expected controls
+Invoked Windows VerbButton Dismiss on the labelled Tempo alert
+timer exited, notification gone, one shared dismissal queued

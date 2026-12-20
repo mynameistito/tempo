@@ -1,0 +1,25 @@
+Tempo 0.5.2, Windows 11 and physical Galaxy S21 Ultra, wireless ADB, 20 December 2026.
+One temporary countdown created via Tempo's Rust domain and persistence library.
+The installed apps performed scheduling, native delivery, dismissal and sync.
+The test cleared only the matching Windows toast through WinRT notification history.
+No Android dismissal was sent. This did not exercise a physical button click.
+Observations are elapsed seconds from timer creation except the initial preflight.
+The 2.02 seconds includes polling and ADB measurement overhead.
+
+01.32s Samsung baseline (ring service, alarm playback, notification) (False, False, False)
+00.41s Temporary 25-second timer created
+00.62s PC scheduled and uploaded True
+01.18s Android exact timer scheduled True
+25.99s Samsung ringing (service, playback, notification) (True, True, True)
+26.35s Windows native alert present
+27.26s PC Notification Center cleared
+28.26s Windows recorded shared dismissal True
+29.28s Samsung after PC dismissal (service, playback, notification) (False, False, False) elapsed 2.02
+29.28s Shared dismissal confirmed by server True
+29.66s Windows notification now absent
+32.33s Samsung recheck (False, False, False)
+32.33s PASS
+32.59s Temporary timer deleted and synced True
+Follow-up: both devices at revision 33, no remaining scheduled countdown,
+test timer tombstoned, no pending uploads. Audio verified through Android playback
+state for Tempo's UID and USAGE_ALARM, not an acoustic measurement.
