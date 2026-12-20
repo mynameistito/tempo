@@ -1,0 +1,2050 @@
+{
+  "t": 0.0,
+  "anim_t": 0.0,
+  "viewport": [
+    1920.0,
+    1080.0
+  ],
+  "scale": 1.0,
+  "dark_system": true,
+  "reduced_motion": false,
+  "time_scale": 1.0,
+  "animating": false,
+  "elements": [
+    {
+      "path": "#0",
+      "role": "group",
+      "rect": [
+        0.0,
+        0.0,
+        1920.0,
+        1080.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#0b0c0eff",
+      "baseline": 314.25
+    },
+    {
+      "path": "#0/alarm-dialog",
+      "role": "group",
+      "rect": [
+        0.0,
+        0.0,
+        1920.0,
+        1080.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "key": "alarm-dialog",
+      "baseline": 314.25,
+      "clips": true
+    },
+    {
+      "path": "#0/alarm-dialog/#0",
+      "role": "group",
+      "rect": [
+        796.0,
+        282.25,
+        328.0,
+        515.5
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 28.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#262932ff",
+      "baseline": 314.25
+    },
+    {
+      "path": "#0/alarm-dialog/#0/#0",
+      "role": "text",
+      "rect": [
+        814.0,
+        300.25,
+        292.0,
+        17.5
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "Select time",
+      "color": "#c4c5d0ff",
+      "textStyle": {
+        "size": 14.0,
+        "weight": 460.0,
+        "lineHeight": 17.5,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        74.55,
+        17.5
+      ],
+      "baseline": 314.25,
+      "inkBounds": [
+        814.0,
+        300.25,
+        74.55,
+        17.5
+      ]
+    },
+    {
+      "path": "#0/alarm-dialog/#0/#1",
+      "role": "group",
+      "rect": [
+        814.0,
+        341.75,
+        292.0,
+        80.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "baseline": 400.63
+    },
+    {
+      "path": "#0/alarm-dialog/#0/#1/#0",
+      "role": "group",
+      "rect": [
+        825.33,
+        341.75,
+        269.36,
+        80.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "baseline": 400.63
+    },
+    {
+      "path": "#0/alarm-dialog/#0/#1/#0/hours",
+      "role": "button",
+      "rect": [
+        825.33,
+        341.75,
+        94.0,
+        80.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 9.0,
+      "focusable": true,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#334879ff",
+      "key": "hours",
+      "label": "Hour",
+      "baseline": 400.63
+    },
+    {
+      "path": "#0/alarm-dialog/#0/#1/#0/hours/#0",
+      "role": "text",
+      "rect": [
+        837.95,
+        348.63,
+        68.73,
+        66.25
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "06",
+      "color": "#e3e2eaff",
+      "textStyle": {
+        "size": 53.0,
+        "weight": 390.0,
+        "lineHeight": 66.25,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        68.73,
+        66.25
+      ],
+      "baseline": 400.63,
+      "inkBounds": [
+        837.95,
+        348.63,
+        68.73,
+        66.25
+      ]
+    },
+    {
+      "path": "#0/alarm-dialog/#0/#1/#0/#1",
+      "role": "text",
+      "rect": [
+        926.33,
+        353.0,
+        12.36,
+        57.5
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": ":",
+      "color": "#e3e2eaff",
+      "textStyle": {
+        "size": 46.0,
+        "weight": 390.0,
+        "lineHeight": 57.5,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        12.36,
+        57.5
+      ],
+      "baseline": 398.0,
+      "inkBounds": [
+        926.33,
+        353.0,
+        12.35,
+        57.5
+      ]
+    },
+    {
+      "path": "#0/alarm-dialog/#0/#1/#0/minutes",
+      "role": "button",
+      "rect": [
+        945.69,
+        341.75,
+        94.0,
+        80.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 9.0,
+      "focusable": true,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#44464fff",
+      "key": "minutes",
+      "label": "Minute",
+      "baseline": 400.63
+    },
+    {
+      "path": "#0/alarm-dialog/#0/#1/#0/minutes/#0",
+      "role": "text",
+      "rect": [
+        958.31,
+        348.63,
+        68.73,
+        66.25
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "00",
+      "color": "#e3e2eaff",
+      "textStyle": {
+        "size": 53.0,
+        "weight": 390.0,
+        "lineHeight": 66.25,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        68.73,
+        66.25
+      ],
+      "baseline": 400.63,
+      "inkBounds": [
+        958.31,
+        348.63,
+        68.73,
+        66.25
+      ]
+    },
+    {
+      "path": "#0/alarm-dialog/#0/#1/#0/#3",
+      "role": "group",
+      "rect": [
+        1046.69,
+        341.75,
+        48.0,
+        80.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "baseline": 367.25
+    },
+    {
+      "path": "#0/alarm-dialog/#0/#1/#0/#3/AM",
+      "role": "button",
+      "rect": [
+        1046.69,
+        341.75,
+        48.0,
+        39.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 7.0,
+      "focusable": true,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#1b1c21ff",
+      "key": "AM",
+      "label": "AM",
+      "baseline": 367.25
+    },
+    {
+      "path": "#0/alarm-dialog/#0/#1/#0/#3/AM/#0",
+      "role": "text",
+      "rect": [
+        1057.7,
+        351.25,
+        25.95,
+        20.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "AM",
+      "color": "#c4c5d0ff",
+      "textStyle": {
+        "size": 16.0,
+        "weight": 460.0,
+        "lineHeight": 20.0,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        25.95,
+        20.0
+      ],
+      "baseline": 367.25,
+      "inkBounds": [
+        1057.7,
+        351.25,
+        25.95,
+        20.0
+      ]
+    },
+    {
+      "path": "#0/alarm-dialog/#0/#1/#0/#3/PM",
+      "role": "button",
+      "rect": [
+        1046.69,
+        382.75,
+        48.0,
+        39.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 7.0,
+      "focusable": true,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#603f5aff",
+      "key": "PM",
+      "label": "PM",
+      "baseline": 408.25
+    },
+    {
+      "path": "#0/alarm-dialog/#0/#1/#0/#3/PM/#0",
+      "role": "text",
+      "rect": [
+        1058.25,
+        392.25,
+        24.88,
+        20.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "PM",
+      "color": "#e3e2eaff",
+      "textStyle": {
+        "size": 16.0,
+        "weight": 460.0,
+        "lineHeight": 20.0,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        24.88,
+        20.0
+      ],
+      "baseline": 408.25,
+      "inkBounds": [
+        1058.25,
+        392.25,
+        24.87,
+        20.0
+      ]
+    },
+    {
+      "path": "#0/alarm-dialog/#0/#2",
+      "role": "group",
+      "rect": [
+        814.0,
+        445.75,
+        292.0,
+        268.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "baseline": 713.75
+    },
+    {
+      "path": "#0/alarm-dialog/#0/#2/dial",
+      "role": "group",
+      "rect": [
+        832.0,
+        457.75,
+        256.0,
+        256.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 128.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#44464fff",
+      "key": "dial",
+      "label": "Select time"
+    },
+    {
+      "path": "#0/alarm-dialog/#0/#2/dial/#0",
+      "role": "image",
+      "rect": [
+        832.0,
+        457.75,
+        256.0,
+        256.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000"
+    },
+    {
+      "path": "#0/alarm-dialog/#0/#2/dial/#1",
+      "role": "group",
+      "rect": [
+        956.0,
+        581.75,
+        8.0,
+        8.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 4.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#b3c6ffff"
+    },
+    {
+      "path": "#0/alarm-dialog/#0/#2/dial/#2",
+      "role": "group",
+      "rect": [
+        937.0,
+        662.75,
+        46.0,
+        46.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 23.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#b3c6ffff"
+    },
+    {
+      "path": "#0/alarm-dialog/#0/#2/dial/#3",
+      "role": "group",
+      "rect": [
+        943.0,
+        468.75,
+        34.0,
+        34.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "baseline": 490.38
+    },
+    {
+      "path": "#0/alarm-dialog/#0/#2/dial/#3/#0",
+      "role": "text",
+      "rect": [
+        952.27,
+        476.38,
+        15.47,
+        18.75
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "12",
+      "color": "#e3e2eaff",
+      "textStyle": {
+        "size": 15.0,
+        "weight": 460.0,
+        "lineHeight": 18.75,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        15.47,
+        18.75
+      ],
+      "baseline": 490.38,
+      "inkBounds": [
+        952.27,
+        476.38,
+        15.47,
+        18.75
+      ]
+    },
+    {
+      "path": "#0/alarm-dialog/#0/#2/dial/#4",
+      "role": "group",
+      "rect": [
+        993.0,
+        482.14,
+        34.0,
+        34.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "baseline": 503.77
+    },
+    {
+      "path": "#0/alarm-dialog/#0/#2/dial/#4/#0",
+      "role": "text",
+      "rect": [
+        1006.89,
+        489.77,
+        6.23,
+        18.75
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "1",
+      "color": "#e3e2eaff",
+      "textStyle": {
+        "size": 15.0,
+        "weight": 460.0,
+        "lineHeight": 18.75,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        6.23,
+        18.75
+      ],
+      "baseline": 503.77,
+      "inkBounds": [
+        1006.89,
+        489.77,
+        6.23,
+        18.75
+      ]
+    },
+    {
+      "path": "#0/alarm-dialog/#0/#2/dial/#5",
+      "role": "group",
+      "rect": [
+        1029.61,
+        518.75,
+        34.0,
+        34.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "baseline": 540.38
+    },
+    {
+      "path": "#0/alarm-dialog/#0/#2/dial/#5/#0",
+      "role": "text",
+      "rect": [
+        1041.98,
+        526.38,
+        9.25,
+        18.75
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "2",
+      "color": "#e3e2eaff",
+      "textStyle": {
+        "size": 15.0,
+        "weight": 460.0,
+        "lineHeight": 18.75,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        9.25,
+        18.75
+      ],
+      "baseline": 540.38,
+      "inkBounds": [
+        1041.98,
+        526.38,
+        9.24,
+        18.75
+      ]
+    },
+    {
+      "path": "#0/alarm-dialog/#0/#2/dial/#6",
+      "role": "group",
+      "rect": [
+        1043.0,
+        568.75,
+        34.0,
+        34.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "baseline": 590.38
+    },
+    {
+      "path": "#0/alarm-dialog/#0/#2/dial/#6/#0",
+      "role": "text",
+      "rect": [
+        1055.3,
+        576.38,
+        9.41,
+        18.75
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "3",
+      "color": "#e3e2eaff",
+      "textStyle": {
+        "size": 15.0,
+        "weight": 460.0,
+        "lineHeight": 18.75,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        9.41,
+        18.75
+      ],
+      "baseline": 590.38,
+      "inkBounds": [
+        1055.3,
+        576.38,
+        9.4,
+        18.75
+      ]
+    },
+    {
+      "path": "#0/alarm-dialog/#0/#2/dial/#7",
+      "role": "group",
+      "rect": [
+        1029.61,
+        618.75,
+        34.0,
+        34.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "baseline": 640.38
+    },
+    {
+      "path": "#0/alarm-dialog/#0/#2/dial/#7/#0",
+      "role": "text",
+      "rect": [
+        1041.69,
+        626.38,
+        9.84,
+        18.75
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "4",
+      "color": "#e3e2eaff",
+      "textStyle": {
+        "size": 15.0,
+        "weight": 460.0,
+        "lineHeight": 18.75,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        9.84,
+        18.75
+      ],
+      "baseline": 640.38,
+      "inkBounds": [
+        1041.69,
+        626.38,
+        9.84,
+        18.75
+      ]
+    },
+    {
+      "path": "#0/alarm-dialog/#0/#2/dial/#8",
+      "role": "group",
+      "rect": [
+        993.0,
+        655.36,
+        34.0,
+        34.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "baseline": 676.98
+    },
+    {
+      "path": "#0/alarm-dialog/#0/#2/dial/#8/#0",
+      "role": "text",
+      "rect": [
+        1005.48,
+        662.98,
+        9.05,
+        18.75
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "5",
+      "color": "#e3e2eaff",
+      "textStyle": {
+        "size": 15.0,
+        "weight": 460.0,
+        "lineHeight": 18.75,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        9.05,
+        18.75
+      ],
+      "baseline": 676.98,
+      "inkBounds": [
+        1005.48,
+        662.98,
+        9.05,
+        18.75
+      ]
+    },
+    {
+      "path": "#0/alarm-dialog/#0/#2/dial/#9",
+      "role": "group",
+      "rect": [
+        943.0,
+        668.75,
+        34.0,
+        34.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "baseline": 690.38
+    },
+    {
+      "path": "#0/alarm-dialog/#0/#2/dial/#9/#0",
+      "role": "text",
+      "rect": [
+        955.28,
+        676.38,
+        9.45,
+        18.75
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "6",
+      "color": "#192e5eff",
+      "textStyle": {
+        "size": 15.0,
+        "weight": 460.0,
+        "lineHeight": 18.75,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        9.45,
+        18.75
+      ],
+      "baseline": 690.38,
+      "inkBounds": [
+        955.28,
+        676.38,
+        9.45,
+        18.75
+      ]
+    },
+    {
+      "path": "#0/alarm-dialog/#0/#2/dial/#10",
+      "role": "group",
+      "rect": [
+        893.0,
+        655.36,
+        34.0,
+        34.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "baseline": 676.98
+    },
+    {
+      "path": "#0/alarm-dialog/#0/#2/dial/#10/#0",
+      "role": "text",
+      "rect": [
+        905.72,
+        662.98,
+        8.58,
+        18.75
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "7",
+      "color": "#e3e2eaff",
+      "textStyle": {
+        "size": 15.0,
+        "weight": 460.0,
+        "lineHeight": 18.75,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        8.58,
+        18.75
+      ],
+      "baseline": 676.98,
+      "inkBounds": [
+        905.72,
+        662.98,
+        8.57,
+        18.75
+      ]
+    },
+    {
+      "path": "#0/alarm-dialog/#0/#2/dial/#11",
+      "role": "group",
+      "rect": [
+        856.39,
+        618.75,
+        34.0,
+        34.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "baseline": 640.38
+    },
+    {
+      "path": "#0/alarm-dialog/#0/#2/dial/#11/#0",
+      "role": "text",
+      "rect": [
+        868.67,
+        626.38,
+        9.45,
+        18.75
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "8",
+      "color": "#e3e2eaff",
+      "textStyle": {
+        "size": 15.0,
+        "weight": 460.0,
+        "lineHeight": 18.75,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        9.45,
+        18.75
+      ],
+      "baseline": 640.38,
+      "inkBounds": [
+        868.67,
+        626.38,
+        9.44,
+        18.75
+      ]
+    },
+    {
+      "path": "#0/alarm-dialog/#0/#2/dial/#12",
+      "role": "group",
+      "rect": [
+        843.0,
+        568.75,
+        34.0,
+        34.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "baseline": 590.38
+    },
+    {
+      "path": "#0/alarm-dialog/#0/#2/dial/#12/#0",
+      "role": "text",
+      "rect": [
+        855.28,
+        576.38,
+        9.45,
+        18.75
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "9",
+      "color": "#e3e2eaff",
+      "textStyle": {
+        "size": 15.0,
+        "weight": 460.0,
+        "lineHeight": 18.75,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        9.45,
+        18.75
+      ],
+      "baseline": 590.38,
+      "inkBounds": [
+        855.28,
+        576.38,
+        9.45,
+        18.75
+      ]
+    },
+    {
+      "path": "#0/alarm-dialog/#0/#2/dial/#13",
+      "role": "group",
+      "rect": [
+        856.39,
+        518.75,
+        34.0,
+        34.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "baseline": 540.38
+    },
+    {
+      "path": "#0/alarm-dialog/#0/#2/dial/#13/#0",
+      "role": "text",
+      "rect": [
+        865.44,
+        526.38,
+        15.92,
+        18.75
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "10",
+      "color": "#e3e2eaff",
+      "textStyle": {
+        "size": 15.0,
+        "weight": 460.0,
+        "lineHeight": 18.75,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        15.92,
+        18.75
+      ],
+      "baseline": 540.38,
+      "inkBounds": [
+        865.44,
+        526.38,
+        15.91,
+        18.75
+      ]
+    },
+    {
+      "path": "#0/alarm-dialog/#0/#2/dial/#14",
+      "role": "group",
+      "rect": [
+        893.0,
+        482.14,
+        34.0,
+        34.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "baseline": 503.77
+    },
+    {
+      "path": "#0/alarm-dialog/#0/#2/dial/#14/#0",
+      "role": "text",
+      "rect": [
+        903.78,
+        489.77,
+        12.45,
+        18.75
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "11",
+      "color": "#e3e2eaff",
+      "textStyle": {
+        "size": 15.0,
+        "weight": 460.0,
+        "lineHeight": 18.75,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        12.45,
+        18.75
+      ],
+      "baseline": 503.77,
+      "inkBounds": [
+        903.78,
+        489.77,
+        12.45,
+        18.75
+      ]
+    },
+    {
+      "path": "#0/alarm-dialog/#0/#3",
+      "role": "group",
+      "rect": [
+        814.0,
+        737.75,
+        292.0,
+        48.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "baseline": 773.25
+    },
+    {
+      "path": "#0/alarm-dialog/#0/#3/manual",
+      "role": "button",
+      "rect": [
+        814.0,
+        737.75,
+        48.0,
+        48.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": true,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "key": "manual",
+      "label": "Enter time and details",
+      "baseline": 773.25
+    },
+    {
+      "path": "#0/alarm-dialog/#0/#3/manual/#0",
+      "role": "icon",
+      "rect": [
+        826.5,
+        750.25,
+        23.0,
+        23.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "color": "#c4c5d0ff"
+    },
+    {
+      "path": "#0/alarm-dialog/#0/#3/#1",
+      "role": "group",
+      "rect": [
+        868.0,
+        761.75,
+        101.0,
+        0.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000"
+    },
+    {
+      "path": "#0/alarm-dialog/#0/#3/cancel",
+      "role": "button",
+      "rect": [
+        975.0,
+        737.75,
+        77.0,
+        48.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": true,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "key": "cancel",
+      "label": "Cancel",
+      "baseline": 766.38
+    },
+    {
+      "path": "#0/alarm-dialog/#0/#3/cancel/#0",
+      "role": "text",
+      "rect": [
+        988.61,
+        752.38,
+        49.8,
+        18.75
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "Cancel",
+      "color": "#b3c6ffff",
+      "textStyle": {
+        "size": 15.0,
+        "weight": 460.0,
+        "lineHeight": 18.75,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        49.8,
+        18.75
+      ],
+      "baseline": 766.38,
+      "inkBounds": [
+        988.61,
+        752.38,
+        49.79,
+        18.75
+      ]
+    },
+    {
+      "path": "#0/alarm-dialog/#0/#3/save",
+      "role": "button",
+      "rect": [
+        1058.0,
+        737.75,
+        48.0,
+        48.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": true,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "key": "save",
+      "label": "OK",
+      "baseline": 766.38
+    },
+    {
+      "path": "#0/alarm-dialog/#0/#3/save/#0",
+      "role": "text",
+      "rect": [
+        1071.09,
+        752.38,
+        21.81,
+        18.75
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "OK",
+      "color": "#b3c6ffff",
+      "textStyle": {
+        "size": 15.0,
+        "weight": 460.0,
+        "lineHeight": 18.75,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        21.81,
+        18.75
+      ],
+      "baseline": 766.38,
+      "inkBounds": [
+        1071.09,
+        752.38,
+        21.81,
+        18.75
+      ]
+    }
+  ],
+  "warnings": [],
+  "title": "Tempo",
+  "accessibility": {
+    "bounds": [
+      0.0,
+      0.0,
+      1920.0,
+      1080.0
+    ],
+    "children": [
+      {
+        "actions": [
+          "scroll-up",
+          "scroll-down",
+          "set-scroll-offset"
+        ],
+        "bounds": [
+          0.0,
+          0.0,
+          1920.0,
+          1080.0
+        ],
+        "children": [
+          {
+            "actions": [
+              "scroll-into-view"
+            ],
+            "bounds": [
+              814.0,
+              300.3,
+              292.0,
+              17.5
+            ],
+            "name": "Select time",
+            "role": "label"
+          },
+          {
+            "actions": [
+              "click",
+              "focus",
+              "scroll-into-view"
+            ],
+            "bounds": [
+              825.3,
+              341.8,
+              94.0,
+              80.0
+            ],
+            "children": [
+              {
+                "actions": [
+                  "scroll-into-view"
+                ],
+                "bounds": [
+                  838.0,
+                  348.6,
+                  68.8,
+                  66.3
+                ],
+                "name": "06",
+                "role": "label"
+              }
+            ],
+            "key": "hours",
+            "name": "Hour",
+            "role": "button"
+          },
+          {
+            "actions": [
+              "scroll-into-view"
+            ],
+            "bounds": [
+              926.3,
+              353.0,
+              12.4,
+              57.5
+            ],
+            "name": ":",
+            "role": "label"
+          },
+          {
+            "actions": [
+              "click",
+              "focus",
+              "scroll-into-view"
+            ],
+            "bounds": [
+              945.7,
+              341.8,
+              94.0,
+              80.0
+            ],
+            "children": [
+              {
+                "actions": [
+                  "scroll-into-view"
+                ],
+                "bounds": [
+                  958.3,
+                  348.6,
+                  68.8,
+                  66.3
+                ],
+                "name": "00",
+                "role": "label"
+              }
+            ],
+            "key": "minutes",
+            "name": "Minute",
+            "role": "button"
+          },
+          {
+            "actions": [
+              "click",
+              "focus",
+              "scroll-into-view"
+            ],
+            "bounds": [
+              1046.7,
+              341.8,
+              48.0,
+              39.0
+            ],
+            "key": "AM",
+            "name": "AM",
+            "role": "button"
+          },
+          {
+            "actions": [
+              "click",
+              "focus",
+              "scroll-into-view"
+            ],
+            "bounds": [
+              1046.7,
+              382.8,
+              48.0,
+              39.0
+            ],
+            "key": "PM",
+            "name": "PM",
+            "role": "button"
+          },
+          {
+            "actions": [
+              "scroll-into-view"
+            ],
+            "bounds": [
+              832.0,
+              457.8,
+              256.0,
+              256.0
+            ],
+            "children": [
+              {
+                "actions": [
+                  "scroll-into-view"
+                ],
+                "bounds": [
+                  832.0,
+                  457.8,
+                  256.0,
+                  256.0
+                ],
+                "role": "image"
+              },
+              {
+                "actions": [
+                  "scroll-into-view"
+                ],
+                "bounds": [
+                  952.3,
+                  476.4,
+                  15.5,
+                  18.8
+                ],
+                "name": "12",
+                "role": "label"
+              },
+              {
+                "actions": [
+                  "scroll-into-view"
+                ],
+                "bounds": [
+                  1006.9,
+                  489.8,
+                  6.3,
+                  18.8
+                ],
+                "name": "1",
+                "role": "label"
+              },
+              {
+                "actions": [
+                  "scroll-into-view"
+                ],
+                "bounds": [
+                  1042.0,
+                  526.4,
+                  9.3,
+                  18.8
+                ],
+                "name": "2",
+                "role": "label"
+              },
+              {
+                "actions": [
+                  "scroll-into-view"
+                ],
+                "bounds": [
+                  1055.3,
+                  576.4,
+                  9.4,
+                  18.8
+                ],
+                "name": "3",
+                "role": "label"
+              },
+              {
+                "actions": [
+                  "scroll-into-view"
+                ],
+                "bounds": [
+                  1041.7,
+                  626.4,
+                  9.8,
+                  18.8
+                ],
+                "name": "4",
+                "role": "label"
+              },
+              {
+                "actions": [
+                  "scroll-into-view"
+                ],
+                "bounds": [
+                  1005.5,
+                  663.0,
+                  9.1,
+                  18.8
+                ],
+                "name": "5",
+                "role": "label"
+              },
+              {
+                "actions": [
+                  "scroll-into-view"
+                ],
+                "bounds": [
+                  955.3,
+                  676.4,
+                  9.5,
+                  18.8
+                ],
+                "name": "6",
+                "role": "label"
+              },
+              {
+                "actions": [
+                  "scroll-into-view"
+                ],
+                "bounds": [
+                  905.7,
+                  663.0,
+                  8.6,
+                  18.8
+                ],
+                "name": "7",
+                "role": "label"
+              },
+              {
+                "actions": [
+                  "scroll-into-view"
+                ],
+                "bounds": [
+                  868.7,
+                  626.4,
+                  9.5,
+                  18.8
+                ],
+                "name": "8",
+                "role": "label"
+              },
+              {
+                "actions": [
+                  "scroll-into-view"
+                ],
+                "bounds": [
+                  855.3,
+                  576.4,
+                  9.5,
+                  18.8
+                ],
+                "name": "9",
+                "role": "label"
+              },
+              {
+                "actions": [
+                  "scroll-into-view"
+                ],
+                "bounds": [
+                  865.4,
+                  526.4,
+                  15.9,
+                  18.8
+                ],
+                "name": "10",
+                "role": "label"
+              },
+              {
+                "actions": [
+                  "scroll-into-view"
+                ],
+                "bounds": [
+                  903.8,
+                  489.8,
+                  12.5,
+                  18.8
+                ],
+                "name": "11",
+                "role": "label"
+              }
+            ],
+            "key": "dial",
+            "name": "Select time",
+            "role": "group"
+          },
+          {
+            "actions": [
+              "click",
+              "focus",
+              "scroll-into-view"
+            ],
+            "bounds": [
+              814.0,
+              737.8,
+              48.0,
+              48.0
+            ],
+            "key": "manual",
+            "name": "Enter time and details",
+            "role": "button"
+          },
+          {
+            "actions": [
+              "click",
+              "focus",
+              "scroll-into-view"
+            ],
+            "bounds": [
+              975.0,
+              737.8,
+              77.0,
+              48.0
+            ],
+            "key": "cancel",
+            "name": "Cancel",
+            "role": "button"
+          },
+          {
+            "actions": [
+              "click",
+              "focus",
+              "scroll-into-view"
+            ],
+            "bounds": [
+              1058.0,
+              737.8,
+              48.0,
+              48.0
+            ],
+            "key": "save",
+            "name": "OK",
+            "role": "button"
+          }
+        ],
+        "key": "alarm-dialog",
+        "role": "scroll-view",
+        "scroll": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "states": [
+          "clips"
+        ]
+      },
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "role": "status",
+        "states": [
+          "live-polite"
+        ]
+      }
+    ],
+    "name": "Tempo",
+    "role": "window"
+  }
+}

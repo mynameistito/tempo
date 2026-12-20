@@ -253,9 +253,9 @@ pub struct Preferences {
 impl Default for Preferences {
     fn default() -> Self {
         Self {
-            seconds: true,
-            twelve: false,
-            zones: vec!["Europe/London".into(), "America/New_York".into()],
+            seconds: false,
+            twelve: true,
+            zones: vec![],
             sound: Sound::default(),
             all: false,
             presets: vec![],

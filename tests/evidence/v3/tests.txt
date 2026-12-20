@@ -1,0 +1,25 @@
+test workerd_clients::workerd_clients ... ignored, requires tests/workerd.mjs to create isolated workerd storage
+test tests::snooze_and_dismiss_only_one_occurrence ... ok
+test tests::scheduling_requires_a_current_acknowledgement ... ok
+test tests::https_rejects_untrusted_endpoint_without_panicking ... ok
+test tests::render_long_labels_and_many_timers ... ok
+test tests::reference_touch_paths_save_correct_time_and_duration ... ok
+test tests::real_rune_navigation_and_validation ... ok
+test result: ok. 7 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 2.66s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test expired_once_is_never_the_next_alarm ... ok
+test reject_network_outlier ... ok
+test fold_gap_fixed_travel_skip_and_date ... ok
+test suspend_clock_jump_reboot_laps_and_multiple_timers ... ok
+test yearly ... ok
+test non_negative_elapsed ... ok
+test offline_queue_survives_restarts_and_fences_stale_writes ... ok
+test two_devices_faults_and_compaction ... ok
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.67s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test workerd_clients::workerd_clients ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.37s
+test workerd_clients::workerd_clients ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 4.27s

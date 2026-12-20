@@ -31,7 +31,7 @@
       "focusVisible": false,
       "inert": false,
       "loopPhase": null,
-      "fill": "#111117ff",
+      "fill": "#1b1c21ff",
       "baseline": 124.25
     },
     {
@@ -56,7 +56,7 @@
       "loopPhase": null,
       "fill": "#00000000",
       "text": "Morning",
-      "color": "#f4f4feff",
+      "color": "#e3e2eaff",
       "textStyle": {
         "size": 28.0,
         "weight": 460.0,
@@ -81,9 +81,9 @@
       "path": "#0/#1",
       "role": "text",
       "rect": [
-        284.88,
+        254.67,
         148.25,
-        230.25,
+        290.67,
         65.0
       ],
       "opacity": 1.0,
@@ -98,8 +98,8 @@
       "inert": false,
       "loopPhase": null,
       "fill": "#00000000",
-      "text": "16:06:40",
-      "color": "#d0c2ffff",
+      "text": "5:00:47 PM",
+      "color": "#b3c6ffff",
       "textStyle": {
         "size": 52.0,
         "weight": 390.0,
@@ -109,14 +109,14 @@
         "family": "Inter"
       },
       "textSize": [
-        230.25,
+        290.67,
         65.0
       ],
       "baseline": 199.25,
       "inkBounds": [
-        284.88,
+        254.67,
         148.25,
-        230.24,
+        290.67,
         65.0
       ]
     },
@@ -124,9 +124,9 @@
       "path": "#0/#2",
       "role": "text",
       "rect": [
-        332.91,
+        323.67,
         229.25,
-        134.19,
+        152.67,
         17.5
       ],
       "opacity": 1.0,
@@ -141,8 +141,8 @@
       "inert": false,
       "loopPhase": null,
       "fill": "#00000000",
-      "text": "Scheduled 16:06:40",
-      "color": "#aaaab3ff",
+      "text": "Scheduled 5:00:47 PM",
+      "color": "#c4c5d0ff",
       "textStyle": {
         "size": 14.0,
         "weight": 460.0,
@@ -152,14 +152,14 @@
         "family": "Inter"
       },
       "textSize": [
-        134.19,
+        152.67,
         17.5
       ],
       "baseline": 243.25,
       "inkBounds": [
-        332.91,
+        323.67,
         229.25,
-        134.18,
+        152.67,
         17.5
       ]
     },
@@ -183,7 +183,7 @@
       "focusVisible": false,
       "inert": false,
       "loopPhase": null,
-      "fill": "#d0c2ffff",
+      "fill": "#b3c6ffff",
       "label": "Snooze",
       "baseline": 291.38
     },
@@ -209,7 +209,7 @@
       "loopPhase": null,
       "fill": "#00000000",
       "text": "Snooze",
-      "color": "#111117ff",
+      "color": "#1b1c21ff",
       "textStyle": {
         "size": 15.0,
         "weight": 460.0,
@@ -250,7 +250,7 @@
       "focusVisible": false,
       "inert": false,
       "loopPhase": null,
-      "fill": "#323239ff",
+      "fill": "#44464fff",
       "label": "Dismiss",
       "baseline": 355.38
     },
@@ -276,7 +276,7 @@
       "loopPhase": null,
       "fill": "#00000000",
       "text": "Dismiss",
-      "color": "#f4f4feff",
+      "color": "#e3e2eaff",
       "textStyle": {
         "size": 15.0,
         "weight": 460.0,
@@ -317,7 +317,7 @@
       "focusVisible": false,
       "inert": false,
       "loopPhase": null,
-      "fill": "#d0c2ffff",
+      "fill": "#b3c6ffff",
       "label": "Snooze everywhere",
       "baseline": 419.38
     },
@@ -343,7 +343,7 @@
       "loopPhase": null,
       "fill": "#00000000",
       "text": "Snooze everywhere",
-      "color": "#111117ff",
+      "color": "#1b1c21ff",
       "textStyle": {
         "size": 15.0,
         "weight": 460.0,
@@ -384,7 +384,7 @@
       "focusVisible": false,
       "inert": false,
       "loopPhase": null,
-      "fill": "#323239ff",
+      "fill": "#44464fff",
       "label": "Dismiss everywhere",
       "baseline": 483.38
     },
@@ -410,7 +410,7 @@
       "loopPhase": null,
       "fill": "#00000000",
       "text": "Dismiss everywhere",
-      "color": "#f4f4feff",
+      "color": "#e3e2eaff",
       "textStyle": {
         "size": 15.0,
         "weight": 460.0,
@@ -454,22 +454,22 @@
       },
       {
         "bounds": [
-          284.9,
+          254.7,
           148.3,
-          230.3,
+          290.7,
           65.0
         ],
-        "name": "16:06:40",
+        "name": "5:00:47 PM",
         "role": "label"
       },
       {
         "bounds": [
-          332.9,
+          323.7,
           229.3,
-          134.2,
+          152.7,
           17.5
         ],
-        "name": "Scheduled 16:06:40",
+        "name": "Scheduled 5:00:47 PM",
         "role": "label"
       },
       {

@@ -1,0 +1,1564 @@
+{
+  "t": 0.0,
+  "anim_t": 0.0,
+  "viewport": [
+    360.0,
+    800.0
+  ],
+  "scale": 1.0,
+  "dark_system": true,
+  "reduced_motion": false,
+  "time_scale": 1.0,
+  "animating": false,
+  "elements": [
+    {
+      "path": "#0",
+      "role": "group",
+      "rect": [
+        0.0,
+        0.0,
+        360.0,
+        800.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#262932ff",
+      "baseline": 39.25
+    },
+    {
+      "path": "#0/main-content",
+      "role": "group",
+      "rect": [
+        0.0,
+        0.0,
+        360.0,
+        720.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#1b1c21ff",
+      "key": "main-content",
+      "baseline": 39.25
+    },
+    {
+      "path": "#0/main-content/#0",
+      "role": "group",
+      "rect": [
+        0.0,
+        0.0,
+        360.0,
+        64.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "baseline": 39.25
+    },
+    {
+      "path": "#0/main-content/#0/#0",
+      "role": "text",
+      "rect": [
+        24.0,
+        18.25,
+        288.0,
+        27.5
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "Bedtime",
+      "color": "#e3e2eaff",
+      "textStyle": {
+        "size": 22.0,
+        "weight": 460.0,
+        "lineHeight": 27.5,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        86.8,
+        27.5
+      ],
+      "baseline": 39.25,
+      "inkBounds": [
+        24.0,
+        18.25,
+        86.79,
+        27.5
+      ]
+    },
+    {
+      "path": "#0/main-content/#0/menu",
+      "role": "button",
+      "rect": [
+        312.0,
+        8.0,
+        48.0,
+        48.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": true,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "key": "menu",
+      "label": "More options",
+      "baseline": 28.0
+    },
+    {
+      "path": "#0/main-content/#0/menu/#0",
+      "role": "group",
+      "rect": [
+        334.0,
+        24.0,
+        4.0,
+        16.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "baseline": 28.0
+    },
+    {
+      "path": "#0/main-content/#0/menu/#0/#0",
+      "role": "group",
+      "rect": [
+        334.0,
+        24.0,
+        4.0,
+        4.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 2.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#c4c5d0ff"
+    },
+    {
+      "path": "#0/main-content/#0/menu/#0/#1",
+      "role": "group",
+      "rect": [
+        334.0,
+        30.0,
+        4.0,
+        4.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 2.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#c4c5d0ff"
+    },
+    {
+      "path": "#0/main-content/#0/menu/#0/#2",
+      "role": "group",
+      "rect": [
+        334.0,
+        36.0,
+        4.0,
+        4.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 2.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#c4c5d0ff"
+    },
+    {
+      "path": "#0/main-content/page5-false-false-false-",
+      "role": "group",
+      "rect": [
+        0.0,
+        64.0,
+        360.0,
+        656.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "key": "page5-false-false-false-",
+      "baseline": 139.0,
+      "clips": true
+    },
+    {
+      "path": "#0/main-content/page5-false-false-false-/#0",
+      "role": "group",
+      "rect": [
+        16.0,
+        72.0,
+        328.0,
+        481.5
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "baseline": 139.0
+    },
+    {
+      "path": "#0/main-content/page5-false-false-false-/#0/#0",
+      "role": "group",
+      "rect": [
+        93.44,
+        116.0,
+        173.14,
+        60.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "baseline": 139.0
+    },
+    {
+      "path": "#0/main-content/page5-false-false-false-/#0/#0/#0",
+      "role": "text",
+      "rect": [
+        96.91,
+        116.0,
+        166.2,
+        30.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "Keep a regular",
+      "color": "#e3e2eaff",
+      "textStyle": {
+        "size": 24.0,
+        "weight": 460.0,
+        "lineHeight": 30.0,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        166.2,
+        30.0
+      ],
+      "baseline": 139.0,
+      "inkBounds": [
+        96.91,
+        116.0,
+        166.2,
+        30.0
+      ]
+    },
+    {
+      "path": "#0/main-content/page5-false-false-false-/#0/#0/#1",
+      "role": "text",
+      "rect": [
+        93.44,
+        146.0,
+        173.14,
+        30.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "sleep schedule",
+      "color": "#e3e2eaff",
+      "textStyle": {
+        "size": 24.0,
+        "weight": 460.0,
+        "lineHeight": 30.0,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        173.14,
+        30.0
+      ],
+      "baseline": 169.0,
+      "inkBounds": [
+        93.44,
+        146.0,
+        173.13,
+        30.0
+      ]
+    },
+    {
+      "path": "#0/main-content/page5-false-false-false-/#0/#1",
+      "role": "text",
+      "rect": [
+        25.53,
+        201.0,
+        308.94,
+        52.5
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "Choose a wake-up alarm, then add a reminder for bedtime. Both follow your ringing device settings.",
+      "color": "#c4c5d0ff",
+      "textStyle": {
+        "size": 14.0,
+        "weight": 460.0,
+        "lineHeight": 17.5,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        308.94,
+        52.5
+      ],
+      "baseline": 215.0,
+      "inkBounds": [
+        25.53,
+        201.0,
+        308.94,
+        52.5
+      ]
+    },
+    {
+      "path": "#0/main-content/page5-false-false-false-/#0/#2",
+      "role": "group",
+      "rect": [
+        46.0,
+        278.5,
+        268.0,
+        202.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000"
+    },
+    {
+      "path": "#0/main-content/page5-false-false-false-/#0/#2/#0",
+      "role": "group",
+      "rect": [
+        243.0,
+        293.5,
+        48.0,
+        48.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 24.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#b3c6ffff"
+    },
+    {
+      "path": "#0/main-content/page5-false-false-false-/#0/#2/#1",
+      "role": "group",
+      "rect": [
+        233.0,
+        288.5,
+        42.0,
+        42.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 21.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#1b1c21ff"
+    },
+    {
+      "path": "#0/main-content/page5-false-false-false-/#0/#2/#2",
+      "role": "icon",
+      "rect": [
+        111.0,
+        335.5,
+        138.0,
+        138.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "color": "#c4c5d0ff"
+    },
+    {
+      "path": "#0/main-content/page5-false-false-false-/#0/#2/#3",
+      "role": "group",
+      "rect": [
+        63.0,
+        378.5,
+        4.0,
+        4.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 2.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#e3e2eaff"
+    },
+    {
+      "path": "#0/main-content/page5-false-false-false-/#0/#2/#4",
+      "role": "group",
+      "rect": [
+        91.0,
+        301.5,
+        4.0,
+        4.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 2.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#e3e2eaff"
+    },
+    {
+      "path": "#0/main-content/page5-false-false-false-/#0/#2/#5",
+      "role": "group",
+      "rect": [
+        134.0,
+        327.5,
+        4.0,
+        4.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 2.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#e3e2eaff"
+    },
+    {
+      "path": "#0/main-content/page5-false-false-false-/#0/#2/#6",
+      "role": "group",
+      "rect": [
+        196.0,
+        290.5,
+        4.0,
+        4.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 2.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#e3e2eaff"
+    },
+    {
+      "path": "#0/main-content/page5-false-false-false-/#0/#2/#7",
+      "role": "group",
+      "rect": [
+        283.0,
+        397.5,
+        4.0,
+        4.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 2.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#e3e2eaff"
+    },
+    {
+      "path": "#0/main-content/page5-false-false-false-/#0/#2/#8",
+      "role": "group",
+      "rect": [
+        232.0,
+        347.5,
+        4.0,
+        4.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 2.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#e3e2eaff"
+    },
+    {
+      "path": "#0/main-content/page5-false-false-false-/#0/#2/#9",
+      "role": "group",
+      "rect": [
+        73.0,
+        342.5,
+        4.0,
+        4.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 2.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#e3e2eaff"
+    },
+    {
+      "path": "#0/main-content/page5-false-false-false-/#0/bed-start",
+      "role": "button",
+      "rect": [
+        114.0,
+        505.5,
+        132.0,
+        48.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 24.0,
+      "focusable": true,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#b3c6ffff",
+      "key": "bed-start",
+      "label": "Get started",
+      "baseline": 534.38
+    },
+    {
+      "path": "#0/main-content/page5-false-false-false-/#0/bed-start/#0",
+      "role": "text",
+      "rect": [
+        145.33,
+        521.38,
+        69.34,
+        16.25
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "Get started",
+      "color": "#1b1c21ff",
+      "textStyle": {
+        "size": 13.0,
+        "weight": 460.0,
+        "lineHeight": 16.25,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        69.34,
+        16.25
+      ],
+      "baseline": 534.38,
+      "inkBounds": [
+        145.33,
+        521.38,
+        69.34,
+        16.25
+      ]
+    },
+    {
+      "path": "#0/#1",
+      "role": "group",
+      "rect": [
+        0.0,
+        720.0,
+        360.0,
+        80.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#262932ff",
+      "baseline": 761.06
+    },
+    {
+      "path": "#0/#1/tab1",
+      "role": "button",
+      "rect": [
+        0.0,
+        726.0,
+        72.0,
+        68.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": true,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "key": "tab1",
+      "label": "Alarm",
+      "baseline": 761.06
+    },
+    {
+      "path": "#0/#1/tab1/#0",
+      "role": "group",
+      "rect": [
+        4.0,
+        733.06,
+        64.0,
+        32.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 16.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#262932ff",
+      "baseline": 761.06
+    },
+    {
+      "path": "#0/#1/tab1/#0/#0",
+      "role": "icon",
+      "rect": [
+        24.0,
+        737.06,
+        24.0,
+        24.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "color": "#c4c5d0ff"
+    },
+    {
+      "path": "#0/#1/tab1/#1",
+      "role": "text",
+      "rect": [
+        16.98,
+        770.06,
+        38.03,
+        16.88
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "Alarm",
+      "color": "#c4c5d0ff",
+      "textStyle": {
+        "size": 13.5,
+        "weight": 460.0,
+        "lineHeight": 16.88,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        38.03,
+        16.88
+      ],
+      "baseline": 783.06,
+      "inkBounds": [
+        16.98,
+        770.06,
+        38.02,
+        16.88
+      ]
+    },
+    {
+      "path": "#0/#1/tab0",
+      "role": "button",
+      "rect": [
+        72.0,
+        726.0,
+        72.0,
+        68.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": true,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "key": "tab0",
+      "label": "Clock",
+      "baseline": 761.06
+    },
+    {
+      "path": "#0/#1/tab0/#0",
+      "role": "group",
+      "rect": [
+        76.0,
+        733.06,
+        64.0,
+        32.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 16.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#262932ff",
+      "baseline": 761.06
+    },
+    {
+      "path": "#0/#1/tab0/#0/#0",
+      "role": "icon",
+      "rect": [
+        96.0,
+        737.06,
+        24.0,
+        24.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "color": "#c4c5d0ff"
+    },
+    {
+      "path": "#0/#1/tab0/#1",
+      "role": "text",
+      "rect": [
+        89.61,
+        770.06,
+        36.8,
+        16.88
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "Clock",
+      "color": "#c4c5d0ff",
+      "textStyle": {
+        "size": 13.5,
+        "weight": 460.0,
+        "lineHeight": 16.88,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        36.8,
+        16.88
+      ],
+      "baseline": 783.06,
+      "inkBounds": [
+        89.61,
+        770.06,
+        36.8,
+        16.88
+      ]
+    },
+    {
+      "path": "#0/#1/tab2",
+      "role": "button",
+      "rect": [
+        144.0,
+        726.0,
+        72.0,
+        68.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": true,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "key": "tab2",
+      "label": "Timer",
+      "baseline": 761.06
+    },
+    {
+      "path": "#0/#1/tab2/#0",
+      "role": "group",
+      "rect": [
+        148.0,
+        733.06,
+        64.0,
+        32.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 16.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#262932ff",
+      "baseline": 761.06
+    },
+    {
+      "path": "#0/#1/tab2/#0/#0",
+      "role": "icon",
+      "rect": [
+        168.0,
+        737.06,
+        24.0,
+        24.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "color": "#c4c5d0ff"
+    },
+    {
+      "path": "#0/#1/tab2/#1",
+      "role": "text",
+      "rect": [
+        161.33,
+        770.06,
+        37.36,
+        16.88
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "Timer",
+      "color": "#c4c5d0ff",
+      "textStyle": {
+        "size": 13.5,
+        "weight": 460.0,
+        "lineHeight": 16.88,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        37.36,
+        16.88
+      ],
+      "baseline": 783.06,
+      "inkBounds": [
+        161.33,
+        770.06,
+        37.36,
+        16.88
+      ]
+    },
+    {
+      "path": "#0/#1/tab3",
+      "role": "button",
+      "rect": [
+        216.0,
+        726.0,
+        72.0,
+        68.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": true,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "key": "tab3",
+      "label": "Stopwatch",
+      "baseline": 761.06
+    },
+    {
+      "path": "#0/#1/tab3/#0",
+      "role": "group",
+      "rect": [
+        220.0,
+        733.06,
+        64.0,
+        32.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 16.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#262932ff",
+      "baseline": 761.06
+    },
+    {
+      "path": "#0/#1/tab3/#0/#0",
+      "role": "icon",
+      "rect": [
+        240.0,
+        737.06,
+        24.0,
+        24.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "color": "#c4c5d0ff"
+    },
+    {
+      "path": "#0/#1/tab3/#1",
+      "role": "text",
+      "rect": [
+        217.66,
+        770.06,
+        68.69,
+        16.88
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "Stopwatch",
+      "color": "#c4c5d0ff",
+      "textStyle": {
+        "size": 13.5,
+        "weight": 460.0,
+        "lineHeight": 16.88,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        68.69,
+        16.88
+      ],
+      "baseline": 783.06,
+      "inkBounds": [
+        217.66,
+        770.06,
+        68.68,
+        16.88
+      ]
+    },
+    {
+      "path": "#0/#1/tab5",
+      "role": "button",
+      "rect": [
+        288.0,
+        726.0,
+        72.0,
+        68.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": true,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "key": "tab5",
+      "label": "Bedtime",
+      "baseline": 761.06
+    },
+    {
+      "path": "#0/#1/tab5/#0",
+      "role": "group",
+      "rect": [
+        292.0,
+        733.06,
+        64.0,
+        32.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 16.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#414659ff",
+      "baseline": 761.06
+    },
+    {
+      "path": "#0/#1/tab5/#0/#0",
+      "role": "icon",
+      "rect": [
+        312.0,
+        737.06,
+        24.0,
+        24.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "color": "#e3e2eaff"
+    },
+    {
+      "path": "#0/#1/tab5/#1",
+      "role": "text",
+      "rect": [
+        297.38,
+        770.06,
+        53.27,
+        16.88
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "Bedtime",
+      "color": "#e3e2eaff",
+      "textStyle": {
+        "size": 13.5,
+        "weight": 460.0,
+        "lineHeight": 16.88,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        53.27,
+        16.88
+      ],
+      "baseline": 783.06,
+      "inkBounds": [
+        297.38,
+        770.06,
+        53.26,
+        16.88
+      ]
+    }
+  ],
+  "warnings": [],
+  "title": "Tempo",
+  "accessibility": {
+    "bounds": [
+      0.0,
+      0.0,
+      360.0,
+      800.0
+    ],
+    "children": [
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          360.0,
+          720.0
+        ],
+        "children": [
+          {
+            "bounds": [
+              24.0,
+              18.3,
+              288.0,
+              27.5
+            ],
+            "name": "Bedtime",
+            "role": "label"
+          },
+          {
+            "actions": [
+              "click",
+              "focus"
+            ],
+            "bounds": [
+              312.0,
+              8.0,
+              48.0,
+              48.0
+            ],
+            "key": "menu",
+            "name": "More options",
+            "role": "button"
+          },
+          {
+            "actions": [
+              "scroll-up",
+              "scroll-down",
+              "set-scroll-offset"
+            ],
+            "bounds": [
+              0.0,
+              64.0,
+              360.0,
+              656.0
+            ],
+            "children": [
+              {
+                "actions": [
+                  "scroll-into-view"
+                ],
+                "bounds": [
+                  96.9,
+                  116.0,
+                  166.2,
+                  30.0
+                ],
+                "name": "Keep a regular",
+                "role": "label"
+              },
+              {
+                "actions": [
+                  "scroll-into-view"
+                ],
+                "bounds": [
+                  93.4,
+                  146.0,
+                  173.2,
+                  30.0
+                ],
+                "name": "sleep schedule",
+                "role": "label"
+              },
+              {
+                "actions": [
+                  "scroll-into-view"
+                ],
+                "bounds": [
+                  25.5,
+                  201.0,
+                  308.9,
+                  52.5
+                ],
+                "name": "Choose a wake-up alarm, then add a reminder for bedtime. Both follow your ringing device settings.",
+                "role": "label"
+              },
+              {
+                "actions": [
+                  "click",
+                  "focus",
+                  "scroll-into-view"
+                ],
+                "bounds": [
+                  114.0,
+                  505.5,
+                  132.0,
+                  48.0
+                ],
+                "key": "bed-start",
+                "name": "Get started",
+                "role": "button"
+              }
+            ],
+            "key": "page5-false-false-false-",
+            "role": "scroll-view",
+            "scroll": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "states": [
+              "clips"
+            ]
+          }
+        ],
+        "key": "main-content",
+        "role": "group"
+      },
+      {
+        "actions": [
+          "click",
+          "focus"
+        ],
+        "bounds": [
+          0.0,
+          726.0,
+          72.0,
+          68.0
+        ],
+        "key": "tab1",
+        "name": "Alarm",
+        "role": "button"
+      },
+      {
+        "actions": [
+          "click",
+          "focus"
+        ],
+        "bounds": [
+          72.0,
+          726.0,
+          72.0,
+          68.0
+        ],
+        "key": "tab0",
+        "name": "Clock",
+        "role": "button"
+      },
+      {
+        "actions": [
+          "click",
+          "focus"
+        ],
+        "bounds": [
+          144.0,
+          726.0,
+          72.0,
+          68.0
+        ],
+        "key": "tab2",
+        "name": "Timer",
+        "role": "button"
+      },
+      {
+        "actions": [
+          "click",
+          "focus"
+        ],
+        "bounds": [
+          216.0,
+          726.0,
+          72.0,
+          68.0
+        ],
+        "key": "tab3",
+        "name": "Stopwatch",
+        "role": "button"
+      },
+      {
+        "actions": [
+          "click",
+          "focus"
+        ],
+        "bounds": [
+          288.0,
+          726.0,
+          72.0,
+          68.0
+        ],
+        "key": "tab5",
+        "name": "Bedtime",
+        "role": "button"
+      },
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "role": "status",
+        "states": [
+          "live-polite"
+        ]
+      }
+    ],
+    "name": "Tempo",
+    "role": "window"
+  }
+}

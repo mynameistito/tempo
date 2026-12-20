@@ -1,6 +1,15 @@
 use super::*;
 use rune::{Key, KeyEvent, ScrollSpec};
-const TABS: [&str; 5] = ["Clock", "Alarms", "Timers", "Stopwatch", "Settings"];
+mod clock_app;
+pub use clock_app::Layout;
+const TABS: [&str; 6] = [
+    "Clock",
+    "Alarm",
+    "Timer",
+    "Stopwatch",
+    "Settings",
+    "Bedtime",
+];
 type Scene = (&'static str, fn(&mut State));
 pub const SCENES: &[Scene] = &[
     ("alarms", |s| {
@@ -19,6 +28,13 @@ pub const SCENES: &[Scene] = &[
         s.edit(None);
         s.submit(None).unwrap()
     }),
+    ("keypad", |s| s.page = 2),
+    ("bedtime", |s| s.page = 5),
+    ("picker", |s| {
+        s.page = 1;
+        s.open_alarm(None)
+    }),
+    ("idle", |s| s.page = 3),
     ("settings", |s| s.page = 4),
     ("edit", |s| {
         s.page = 1;
@@ -43,10 +59,9 @@ pub fn key(s: &mut State, e: &KeyEvent, _: &mut Tx) -> bool {
         return false;
     }
     match &e.key {
-        Key::Escape if s.form.is_some() => s.form = None,
+        Key::Escape => return s.go_back(),
         Key::Text(t) if e.mods.alt && ["1", "2", "3", "4", "5"].contains(&t.as_str()) => {
-            s.page = t.parse::<usize>().unwrap() - 1;
-            s.form = None
+            s.navigate(t.parse::<usize>().unwrap() - 1)
         }
         _ => return false,
     }
@@ -87,6 +102,13 @@ struct Paint {
     accent: Color,
     button: Color,
     small: bool,
+    bar: Color,
+    muted: Color,
+    selected: Color,
+    secondary: Color,
+    contrast: Color,
+    width: f32,
+    height: f32,
 }
 fn line(label: impl Into<String>, size: f32, c: Color) -> El {
     text(label.into()).font(TextStyle::new(size, 460.)).color(c)
@@ -326,7 +348,7 @@ impl Paint {
             let key = key.clone();
             move |s: &mut State| s.expanded = if open { String::new() } else { key.clone() }
         };
-        let mut c = self.card().padding(20.);
+        let mut c = self.card().padding(16.).gap(8.).radius(28.);
         let mut foot = group();
         match &v.item {
             Item::Alarm(a) => {
@@ -341,8 +363,8 @@ impl Paint {
                                 .to_string()
                         })
                         .unwrap_or_else(|| "Once".into()),
-                    31 => "Mon to Fri".into(),
-                    96 => "Sat, Sun".into(),
+                    31 => "Mon, Tue, Wed, Thu, Fri".into(),
+                    96 => "Sun, Sat".into(),
                     127 => "Every day".into(),
                     _ => ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"]
                         .into_iter()
@@ -357,55 +379,109 @@ impl Paint {
                     format!("{:02}:{:02}", a.minute / 60, a.minute % 60)
                 };
                 let active = a.enabled && next.is_some();
-                let ink = if active { self.accent } else { self.dim };
+                let ink = if active { self.fg } else { self.muted };
                 let k = key.clone();
                 let toggle = el()
+                    .key(format!("toggle{k}"))
                     .role("switch")
                     .label("Alarm enabled")
                     .checked(active)
                     .focusable(true)
-                    .size(54., 48.)
+                    .size(56., 42.)
                     .center()
                     .child(
-                        el().size(54., 32.)
+                        el().size(56., 28.)
                             .radius(16.)
                             .fill(if active { self.accent } else { self.button })
                             .child(
                                 el().key(format!("knob{k}"))
                                     .motion(rune::tok::motion::SNAPPY)
-                                    .size(24., 24.)
-                                    .radius(12.)
-                                    .fill(if active { self.bg } else { self.dim })
-                                    .absolute(if active { 26. } else { 4. }, 4.),
+                                    .size(20., 20.)
+                                    .radius(10.)
+                                    .fill(if active { self.contrast } else { self.fg })
+                                    .absolute(if active { 32. } else { 4. }, 4.),
                             ),
                     )
                     .on_press(move |s: &mut State| s.run(|s| s.command(&k, "Toggle")));
                 let edit = e.clone();
                 let mut face = row()
-                    .gap(4.)
+                    .gap(6.)
                     .center_y()
                     .grow(1.)
                     .role("button")
                     .label("Edit alarm")
                     .focusable(true)
-                    .on_press(move |s: &mut State| s.edit(Some(&edit)))
-                    .child(digits(time, 52., ink));
+                    .on_press(move |s: &mut State| s.open_alarm(Some(&edit)))
+                    .child(digits(time, 48., ink));
                 if s.prefs.twelve {
-                    face = face.child(line(if a.minute < 720 { "AM" } else { "PM" }, 17., ink))
+                    face =
+                        face.child(line(if a.minute < 720 { "AM" } else { "PM" }, 16., ink).pt(22.))
                 }
-                c = c.child(group().child(face).child(toggle)).child(
+                let details = el()
+                    .size(44., 52.)
+                    .center()
+                    .role("button")
+                    .label("Alarm details")
+                    .focusable(true)
+                    .on_press(expand())
+                    .child(
+                        el().size(20., 20.)
+                            .radius(10.)
+                            .center()
+                            .fill(self.button)
+                            .child(glyph(if open { 7 } else { 6 }, 17., self.fg)),
+                    );
+                c = c.child(group().child(face).child(details));
+                if v.label != "Alarm" {
+                    c = c.child(line(&v.label, 16., ink).truncate())
+                }
+                c = c.child(
                     group()
-                        .role("button")
-                        .label("Alarm details")
-                        .focusable(true)
-                        .on_press(expand())
                         .child(
-                            line(format!("{label}  ·  {}", v.label), 15., self.fg)
+                            line(label, 14., if active { self.dim } else { self.muted })
                                 .grow(1.)
-                                .truncate(),
+                                .truncate()
+                                .on_press(expand()),
                         )
-                        .child(glyph(if open { 7 } else { 6 }, 22., self.dim)),
+                        .child(toggle),
                 );
+                if open {
+                    let edit = e.clone();
+                    c = c.child(
+                        self.btn("Edit label, repeat and sound", false, move |s| {
+                            s.page = 1;
+                            s.edit(Some(&edit))
+                        })
+                        .key("alarm-details"),
+                    );
+                    let mut days = group();
+                    for (index, name) in [
+                        (6, "S"),
+                        (0, "M"),
+                        (1, "T"),
+                        (2, "W"),
+                        (3, "T"),
+                        (4, "F"),
+                        (5, "S"),
+                    ] {
+                        let e = e.clone();
+                        days = days.child(self.btn(name, a.days & (1 << index) != 0, move |s| {
+                            s.run(|s| {
+                                if !s.items.iter().any(|i| i.id == e.id) {
+                                    anyhow::bail!("Alarm changed. Reopen details.")
+                                }
+                                let mut copy = e.value.clone().unwrap();
+                                if let Item::Alarm(alarm) = &mut copy.item {
+                                    alarm.date = None;
+                                    alarm.days ^= 1 << index;
+                                    alarm.after = s.now.utc;
+                                }
+                                s.save(e.key.clone(), e.id.clone(), Some(copy))
+                            })
+                        }))
+                    }
+                    c = c.child(days);
+                }
                 if let Some(at) = next {
                     if open
                         || !v.targets.is_empty()
@@ -438,96 +514,146 @@ impl Paint {
                 }
             }
             Item::Session(t) => {
-                let remaining = t.remaining(&s.now);
-                let done = remaining.is_some_and(|m| m <= 0);
-                let shown = remaining
-                    .map(|m| if s.prefs.overtime { m } else { m.max(0) })
-                    .unwrap_or_else(|| t.total(&s.now));
+                let Some(ms) = t.remaining(&s.now) else {
+                    return c;
+                };
+                let done = ms <= 0;
+                let shown = if s.prefs.overtime { ms } else { ms.max(0) };
                 let running = t.running() && !done;
+                let duration = t.duration.unwrap_or(0);
+                let label = if v.label == "Timer" {
+                    let unit = if duration % 3600000 == 0 {
+                        format!("{}h", duration / 3600000)
+                    } else if duration % 60000 == 0 {
+                        format!("{}m", duration / 60000)
+                    } else {
+                        format!("{}s", duration / 1000)
+                    };
+                    format!("{unit} Timer")
+                } else {
+                    v.label.clone()
+                };
                 c = c.child(
                     group()
-                        .role("button")
-                        .label("Session actions")
-                        .focusable(true)
-                        .on_press(expand())
-                        .child(line(&v.label, 18., self.fg).truncate().grow(1.))
-                        .child(glyph(if open { 7 } else { 6 }, 22., self.dim)),
-                );
-                let mut controls = row().w_full().center().gap(16.);
-                if let Some(ms) = remaining {
-                    let display = fmt(shown, false);
-                    let display = display.strip_prefix("00:").unwrap_or(&display);
-                    let mut center = col().center().gap(6.).child(digits(
-                        display,
-                        if display.len() > 6 { 36. } else { 53. },
-                        self.fg,
-                    ));
-                    if running {
-                        center = center.child(
-                            self.note(format!("Ends {}", clock(s, s.now.utc + ms, s.zone, true))),
+                        .child(
+                            line(label, 27., self.fg)
+                                .truncate()
+                                .grow(1.)
+                                .role("button")
+                                .label("Timer details")
+                                .focusable(true)
+                                .on_press(expand()),
                         )
-                    }
-                    c = c.child(row().w_full().center().child(dial(
-                        if self.small { 214. } else { 260. },
-                        (ms as f32 / t.duration.unwrap().max(1) as f32).clamp(0., 1.),
-                        self,
-                        center,
-                    )));
-                    if running {
-                        c = c.child(self.receipt(s, e, v, s.now.utc + ms))
-                    }
-                    if !done {
-                        controls = controls.child(button("+1m", false).grow(0.).min_w(72.))
-                    }
+                        .child(
+                            el().size(44., 44.)
+                                .center()
+                                .role("button")
+                                .label("Delete timer")
+                                .focusable(true)
+                                .child(
+                                    el().size(24., 24.)
+                                        .center()
+                                        .fill(self.selected)
+                                        .radius(12.)
+                                        .child(glyph(13, 14., self.fg)),
+                                )
+                                .on_press(clock_app::control(&key, "Delete")),
+                        ),
+                );
+                let time = fmt(
+                    if shown > 0 {
+                        shown.saturating_add(999)
+                    } else {
+                        shown
+                    },
+                    false,
+                );
+                let display = if let Some(short) = time.strip_prefix("00:") {
+                    short.strip_prefix('0').unwrap_or(short)
                 } else {
-                    c = c.child(row().w_full().h(160.).center().child(digits(
-                        fmt(shown, true),
-                        if self.small { 36. } else { 68. },
+                    &time
+                };
+                let center = col()
+                    .center()
+                    .gap(10.)
+                    .child(digits(
+                        display,
+                        match display.len() {
+                            0..=4 => 68.,
+                            5 => 57.,
+                            _ => 35.,
+                        },
                         self.fg,
-                    )));
-                    if running {
-                        controls = controls.child(button("Lap", false).grow(0.).min_w(72.))
-                    }
-                    if !t.laps.is_empty() {
-                        let splits = t.splits();
-                        c = c.child(self.note(format!(
-                            "Best {}   Slowest {}   Mean {}",
-                            fmt(*splits.iter().min().unwrap(), true),
-                            fmt(*splits.iter().max().unwrap(), true),
-                            fmt(splits.iter().sum::<i64>() / splits.len() as i64, true)
-                        )));
-                        for (i, d) in splits.iter().enumerate().rev() {
-                            c = c.child(self.note(format!(
-                                "#{}   {}   Σ {}   {:+} ms",
-                                i + 1,
-                                fmt(*d, true),
-                                fmt(t.laps[i], true),
-                                if i == 0 { 0 } else { d - splits[i - 1] }
-                            )))
-                        }
-                        foot = foot.child(button("CSV", false))
-                    }
-                }
-                let a = if done {
+                    ))
+                    .child(
+                        el().size(48., 48.)
+                            .center()
+                            .role("button")
+                            .label("Reset")
+                            .focusable(true)
+                            .child(glyph(12, 34., self.accent))
+                            .on_press(clock_app::control(&key, "Reset")),
+                    );
+                let size = (self.width - 74.)
+                    .min(294.)
+                    .min((self.height - if self.small { 550. } else { 470. }).max(205.));
+                c = c.child(row().w_full().center().h(size + 40.).child(dial(
+                    size,
+                    (ms as f32 / duration.max(1) as f32).clamp(0., 1.),
+                    self,
+                    center,
+                )));
+                let cmd = if done {
                     "Restart"
                 } else if running {
                     "Pause"
                 } else {
                     "Start"
                 };
-                let k = key.clone();
+                let mut controls = row().w_full().center().gap(8.).pb(16.);
+                if !done {
+                    controls = controls.child(
+                        el().size((self.width * 0.36).min(134.), 82.)
+                            .center()
+                            .role("button")
+                            .label("Add one minute")
+                            .focusable(true)
+                            .fill(self.selected)
+                            .radius(42.)
+                            .child(line("+1:00", 24., self.fg))
+                            .on_press(clock_app::control(&key, "+1m")),
+                    );
+                }
                 controls = controls.child(
-                    el().size(74., 74.)
-                        .radius(if running { 24. } else { 37. })
+                    el().key(format!("play{key}"))
+                        .size((self.width * 0.36).min(134.), 82.)
                         .center()
                         .role("button")
-                        .label(a)
+                        .label(cmd)
                         .focusable(true)
-                        .fill(self.accent)
-                        .child(glyph(if running { 9 } else { 8 }, 36., self.bg))
-                        .on_press(move |s: &mut State| s.run(|s| s.command(&k, a))),
+                        .fill(if running { self.secondary } else { self.accent })
+                        .radius(42.)
+                        .child(glyph(if running { 9 } else { 8 }, 24., self.bg))
+                        .on_press(clock_app::control(&key, cmd)),
                 );
-                c = c.child(controls.child(button("Reset", false).grow(0.).min_w(72.)));
+                c = c.child(controls);
+                if running
+                    && (open
+                        || !v.targets.is_empty()
+                        || s.ack.get(&e.id).is_none_or(|at| *at <= s.now.utc)
+                        || s.devices.iter().any(|d| {
+                            d.revoked == 0
+                                && d.id != s.now.device
+                                && d.ack.get(&e.id).is_none_or(|at| *at <= s.now.utc)
+                        }))
+                {
+                    c = c.child(self.receipt(s, e, v, s.now.utc + ms))
+                }
+                if open && running {
+                    c = c.child(
+                        self.note(format!("Ends {}", clock(s, s.now.utc + ms, s.zone, true))),
+                    )
+                }
                 if !open {
                     return c;
                 }
@@ -545,7 +671,7 @@ impl Paint {
                         },
                     ));
                 }
-                if remaining.is_some() && !done {
+                if !done {
                     c = c.child(
                         group()
                             .child(button("-30s", false))
@@ -589,28 +715,41 @@ impl Paint {
                 }
             }
         }
-        let mut face = col()
-            .w_full()
-            .center()
-            .pt(if self.small { 22. } else { 40. })
-            .pb(20.)
-            .gap(8.)
-            .child(if s.prefs.analogue {
-                analog(s, self)
-            } else {
-                digits(
-                    clock(s, s.now.utc, s.zone, s.prefs.seconds),
-                    if self.small {
-                        if s.prefs.twelve { 42. } else { 61. }
-                    } else if s.prefs.twelve {
-                        76.
+        let mut face = col().w_full().px(8.).pt(12.).pb(22.).gap(8.);
+        if s.prefs.analogue {
+            face = face.child(analog(s, self))
+        } else {
+            let pattern = match (s.prefs.twelve, s.prefs.seconds) {
+                (true, true) => "%-I:%M:%S",
+                (true, false) => "%-I:%M",
+                (false, true) => "%H:%M:%S",
+                _ => "%H:%M",
+            };
+            let mut time = row().gap(9.).center_y().child(digits(
+                local.format(pattern).to_string(),
+                if self.small {
+                    if s.prefs.seconds {
+                        if s.prefs.twelve { 49. } else { 59. }
                     } else {
-                        98.
-                    },
-                    self.fg,
+                        72.
+                    }
+                } else {
+                    96.
+                },
+                self.fg,
+            ));
+            if s.prefs.twelve {
+                time = time.child(
+                    line(local.format("%p").to_string(), 24., self.fg).pt(if s.prefs.seconds {
+                        19.
+                    } else {
+                        31.
+                    }),
                 )
-            })
-            .child(line(local.format("%a, %-d %B").to_string(), 18., self.fg));
+            }
+            face = face.child(time)
+        }
+        face = face.child(line(local.format("%a, %-d %b").to_string(), 18., self.fg));
         if let Some((at, label)) = alarms.into_iter().min() {
             face = face.child(
                 row()
@@ -893,21 +1032,34 @@ impl Paint {
 pub fn view(s: &State, cx: &mut Cx<State>) -> El {
     let dark = s.prefs.theme == 0 || s.prefs.theme == 2 && cx.system_dark();
     let small = cx.window_size().0 < 720.;
-    let tone = |a, b| oklch(if dark { a } else { b }, 0.013, 285.);
-    let p = Paint {
-        bg: tone(0.18, 0.985),
-        panel: tone(0.24, 0.95),
-        fg: tone(0.97, 0.17),
-        dim: tone(0.74, 0.44),
-        button: tone(0.32, 0.9),
-        accent: oklch(
-            if dark { 0.85 } else { 0.47 },
-            0.10,
-            [293., 165., 48., 238.][s.prefs.accent % 4],
-        ),
-        small,
-    };
     let [top, right, bottom, left] = cx.safe_area();
+    let width = cx.window_size().0 - left - right;
+    let height = cx.window_size().1 - top - bottom.max(cx.keyboard_inset());
+    let tone = |a, b| Color::srgb(if dark { a } else { b });
+    let p = Paint {
+        bg: tone(0x1b1c21, 0xfaf8ff),
+        panel: tone(0x22242d, 0xefedf6),
+        bar: tone(0x262932, 0xe8e9f4),
+        fg: tone(0xe3e2ea, 0x1b1c21),
+        dim: tone(0xc4c5d0, 0x454751),
+        button: tone(0x44464f, 0xdfe1ed),
+        muted: tone(0x939397, 0x696a73),
+        selected: tone(0x414659, 0xdce2fc),
+        secondary: tone(0xe3bcdd, 0x78516f),
+        contrast: tone(0x192e5e, 0xffffff),
+        accent: if s.prefs.accent == 0 {
+            tone(0xb3c6ff, 0x465e97)
+        } else {
+            oklch(
+                if dark { 0.85 } else { 0.47 },
+                0.10,
+                [261., 165., 48., 238.][s.prefs.accent % 4],
+            )
+        },
+        small,
+        width,
+        height,
+    };
     let root = col()
         .w_full()
         .h_full()
@@ -957,229 +1109,7 @@ pub fn view(s: &State, cx: &mut Cx<State>) -> El {
         }
         return c;
     }
-    let mut nav = if small {
-        row().w_full().h(80.).center_y().fill(p.panel)
-    } else {
-        col().w(110.).h_full().center().gap(18.).fill(p.panel)
-    };
-    for (i, name) in TABS.iter().enumerate() {
-        let selected = s.page == i;
-        let label = if small {
-            ["Clock", "Alarm", "Timer", "Stopwatch", "Settings"][i]
-        } else {
-            name
-        };
-        let mut b = col()
-            .role("button")
-            .focusable(true)
-            .label(*name)
-            .key(format!("tab{i}"))
-            .center()
-            .gap(5.)
-            .h(66.)
-            .child(
-                el().size(if small { 54. } else { 64. }, 32.)
-                    .radius(18.)
-                    .center()
-                    .fill(if selected {
-                        oklch(if dark { 0.39 } else { 0.88 }, 0.065, 293.)
-                    } else {
-                        p.panel
-                    })
-                    .child(glyph(i, 23., if selected { p.fg } else { p.dim })),
-            )
-            .child(line(
-                label,
-                if small { 11. } else { 13. },
-                if selected { p.fg } else { p.dim },
-            ))
-            .on_press(move |s: &mut State| {
-                s.page = i;
-                s.form = None;
-                s.expanded.clear();
-                s.message.clear();
-                s.fields[0].clear();
-                s.fields[2].clear()
-            });
-        b = if small {
-            b.w(((cx.window_size().0 - left - right) / 5.).floor())
-        } else {
-            b.w_full()
-        };
-        nav = nav.child(b)
-    }
-    let pad = if small {
-        16.
-    } else {
-        ((cx.window_size().0 - 110. - 760.) / 2.).max(38.)
-    };
-    let mut c = col()
-        .key(format!("page{}{}", s.page, s.form.is_some()))
-        .w_full()
-        .min_h(0.)
-        .grow(1.)
-        .scroll(ScrollSpec::default())
-        .px(pad)
-        .pt(16.)
-        .pb(18.)
-        .gap(12.);
-    if s.undo.is_some() {
-        c = c.child(
-            p.btn("Undo delete", false, |s| {
-                s.run(|s| {
-                    let v = s.undo.take().unwrap();
-                    s.save(id(), String::new(), Some(v))
-                })
-            })
-            .grow(0.),
-        )
-    }
-    if !s.message.is_empty() {
-        c = c.child(line(&s.message, 15., p.accent).wrap_anywhere())
-    }
-    if let Some(f) = &s.form {
-        c = c.child(p.form(s, f))
-    } else if s.page == 0 {
-        c = c.child(p.home(s))
-    } else if s.page == 4 {
-        c = c.child(p.settings(s))
-    } else {
-        let mut empty = true;
-        for e in &s.items {
-            if let Some(v) = &e.value {
-                let page = match &v.item {
-                    Item::Alarm(_) => 1,
-                    Item::Session(t) if t.duration.is_some() => 2,
-                    Item::Session(_) => 3,
-                    _ => 0,
-                };
-                if page == s.page {
-                    empty = false;
-                    c = c.child(p.item(s, e, v).key(&e.key))
-                }
-            }
-        }
-        if empty {
-            let mut blank = col().w_full().center().gap(20.).pt(55.).pb(30.);
-            if s.page == 1 {
-                blank = blank
-                    .child(glyph(1, 100., p.accent))
-                    .child(line("No alarms", 24., p.fg))
-            } else if s.page == 2 {
-                blank = blank
-                    .child(digits("00:00:00", if small { 54. } else { 84. }, p.fg))
-                    .child(p.note("Hours        Minutes        Seconds"))
-            } else {
-                blank = blank.child(dial(
-                    if small { 254. } else { 320. },
-                    1.,
-                    p,
-                    col().center().gap(8.).child(digits("00:00.00", 48., p.fg)),
-                ))
-            }
-            c = c.child(blank);
-        }
-        if s.page == 2 {
-            for presets in [[30, 60, 180, 300], [600, 900, 1800, 3600]] {
-                let mut g = group();
-                for sec in presets {
-                    g = g.child(
-                        p.btn(
-                            if sec < 60 {
-                                "30 s".into()
-                            } else {
-                                format!("{} min", sec / 60)
-                            },
-                            false,
-                            move |s| {
-                                s.run(|s| {
-                                    s.edit(None);
-                                    s.submit(Some(sec * 1000))
-                                })
-                            },
-                        )
-                        .key(format!("preset{sec}")),
-                    )
-                }
-                c = c.child(g)
-            }
-            for (label, durations) in [("Saved", &s.prefs.presets), ("Recent", &s.prefs.recent)] {
-                if !durations.is_empty() {
-                    c = c.child(p.note(label));
-                }
-                for part in durations.chunks(3) {
-                    let mut g = group();
-                    for &ms in part {
-                        g = g.child(p.btn(fmt(ms, false), false, move |s| {
-                            s.run(|s| {
-                                s.edit(None);
-                                s.submit(Some(ms))
-                            })
-                        }))
-                    }
-                    c = c.child(g)
-                }
-            }
-        }
-    }
-    let title = if s.form.is_some() {
-        ["", "Set alarm", "Set timer", "New stopwatch"][s.page]
-    } else {
-        TABS[s.page]
-    };
-    let mut main = col()
-        .grow(1.)
-        .min_h(0.)
-        .min_w(0.)
-        .child(
-            row()
-                .w_full()
-                .px(pad + 4.)
-                .pt(14.)
-                .pb(4.)
-                .center_y()
-                .child(line(title, 25., p.fg).grow(1.))
-                .child(line(&s.network.status, 13., p.dim).truncate()),
-        )
-        .child(c);
-    if s.form.is_none() && s.page != 4 {
-        let watch = s.page == 3
-            && !s.items.iter().any(
-                |e| matches!(&e.value,Some(Entry{item:Item::Session(t),..})if t.duration.is_none()),
-            );
-        main = main.child(
-            row().w_full().h(94.).center().child(
-                el().key("new")
-                    .role("button")
-                    .label(["Add city", "New alarm", "New timer", "New stopwatch"][s.page])
-                    .focusable(true)
-                    .size(70., 70.)
-                    .radius(24.)
-                    .center()
-                    .fill(p.accent)
-                    .child(glyph(if watch { 8 } else { 5 }, 34., p.bg))
-                    .on_press(move |s: &mut State| {
-                        if s.page == 0 {
-                            s.expanded = if s.expanded == "zones" {
-                                String::new()
-                            } else {
-                                "zones".into()
-                            }
-                        } else {
-                            s.edit(None);
-                            if watch {
-                                s.run(|s| s.submit(None))
-                            }
-                        }
-                    }),
-            ),
-        )
-    }
-    if small {
-        root.child(main.w_full()).child(nav)
-    } else {
-        root.child(row().w_full().h_full().child(nav).child(main.h_full()))
-    }
+    p.layout(s, root)
 }
 fn dial(size: f32, fraction: f32, p: Paint, center: El) -> El {
     let arc = |amount: f32, color: Color| {
@@ -1202,7 +1132,7 @@ fn dial(size: f32, fraction: f32, p: Paint, center: El) -> El {
 }
 fn glyph(i: usize, size: f32, c: Color) -> El {
     use rune::Icon;
-    static ICONS: [Icon; 10] = [
+    static ICONS: [Icon; 15] = [
         Icon {
             name: "tempo-0",
             view: 24.,
@@ -1216,12 +1146,12 @@ fn glyph(i: usize, size: f32, c: Color) -> El {
         Icon {
             name: "tempo-2",
             view: 24.,
-            body: r#"<path d="M5 3h14M5 21h14M7 3v4l5 5 -5 5v4M17 3v4l-5 5 5 5v4M9 7h6" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>"#,
+            body: r#"<path d="M5 4h14L5 20h14z" stroke="currentColor" fill="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>"#,
         },
         Icon {
             name: "tempo-3",
             view: 24.,
-            body: r#"<path d="M12 6a8 8 0 1 1 0 16a8 8 0 1 1 0 -16M10 2h4M12 2v4M18 8l2 -2M12 14l3 -4" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>"#,
+            body: r#"<path d="M12 6a8 8 0 1 1 0 16a8 8 0 1 1 0 -16M10 2h4M12 2v4M18 8l2 -2M12 14v-5" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>"#,
         },
         Icon {
             name: "tempo-4",
@@ -1252,6 +1182,31 @@ fn glyph(i: usize, size: f32, c: Color) -> El {
             name: "tempo-9",
             view: 24.,
             body: r#"<path d="M7 5h3v14h-3zM14 5h3v14h-3z" stroke="currentColor" fill="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>"#,
+        },
+        Icon {
+            name: "bed",
+            view: 24.,
+            body: r#"<path d="M1 4h2v10h8V6h8q4 0 4 4v10h-2v-3H3v3H1zM7 6a3.4 3.4 0 1 1 0 6.8A3.4 3.4 0 0 1 7 6" fill="currentColor"/>"#,
+        },
+        Icon {
+            name: "erase",
+            view: 24.,
+            body: r#"<path d="M2 12l6-7h14v14H8zM11 8l8 8m0-8l-8 8" stroke="currentColor" stroke-width="1.7" fill="none"/>"#,
+        },
+        Icon {
+            name: "reset",
+            view: 24.,
+            body: r#"<path d="M12 4a8 8 0 1 1-5.6 2.3M16 1l-4 3 4 4" stroke="currentColor" stroke-width="2.1" fill="none"/>"#,
+        },
+        Icon {
+            name: "close",
+            view: 24.,
+            body: r#"<path d="M5 5l14 14M5 19L19 5" stroke="currentColor" stroke-width="2" fill="none"/>"#,
+        },
+        Icon {
+            name: "keypad",
+            view: 24.,
+            body: r#"<path d="M1 5h22v14H1zM4 9h2m2 0h2m2 0h2m2 0h2M4 12h2m2 0h2m2 0h2m2 0h2M7 15h10" stroke="currentColor" stroke-width="1.6" fill="none"/>"#,
         },
     ];
     rune::icon(&ICONS[i], size).color(c)

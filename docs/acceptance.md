@@ -27,3 +27,10 @@ Use disposable test alarms, keep a separate trusted alarm and record OS version,
 - [ ] Exercise cross-device pause, resume, resets, laps, offline edits, competing actions and deletes. Restart both devices and the deployed object. Check convergence including preferences.
 - [ ] Check FCM while the phone is backgrounded, delayed and offline. Verify subsequent catch-up without a hint. Measure elapsed-time agreement and command latency on the actual network.
 - [ ] Keep the fallback alarm in service until all critical delivery, permission and recovery scenarios pass on the intended hardware.
+
+## Google Clock interaction checks
+
+- [ ] Install over the previous signed Tempo APK. Verify existing preferences, pairing and schedules survive. Confirm the three-dot menu opens Settings.
+- [ ] With a backup alarm in place, compare the AM/PM picker and the inner and outer 24-hour rings. Drag through individual minutes and verify the stored time matches the display. Cancel with Android Back and confirm no alarm was created.
+- [ ] Confirm the repeat days and target devices on each new alarm. Check Bedtime and Wake up separately with the phone locked. Bedtime is an audible alarm.
+- [ ] On Timer enter 1 and 00, start, pause, add one minute, resume and reset. Check the presets under the three-dot menu. On Stopwatch start, lap, pause, reset and switch sessions from the menu.

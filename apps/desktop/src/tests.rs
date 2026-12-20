@@ -31,6 +31,7 @@ fn real_rune_navigation_and_validation() {
         tap(&mut rt, "save");
         assert_eq!(rt.state.items.len(), 1);
         tap(&mut rt, "tab2");
+        tap(&mut rt, "menu");
         tap(&mut rt, "preset30");
         assert_eq!(rt.state.items.len(), 3);
         rt.key(KeyEvent {
@@ -44,7 +45,8 @@ fn real_rune_navigation_and_validation() {
         assert_eq!(rt.state.page, 3);
         tap(&mut rt, "new");
         assert_eq!(rt.state.items.len(), 4);
-        tap(&mut rt, "tab4");
+        tap(&mut rt, "menu");
+        tap(&mut rt, "settings");
         assert_eq!(rt.state.page, 4);
     }
 }
@@ -81,7 +83,7 @@ fn render_long_labels_and_many_timers() {
     }
     let mut rt = Runtime::new(s, ui::view, (360., 800.), Env::new(false, 1.5));
     rt.frame(0.);
-    assert!(rt.find("tab4").is_some());
+    assert!(rt.find("tab5").is_some());
     assert_eq!(rt.state.items.len(), 21);
 }
 
@@ -135,4 +137,46 @@ fn https_rejects_untrusted_endpoint_without_panicking() {
     });
     assert!(sync::send(&format!("https://{addr}"), "", serde_json::json!({})).is_err());
     handle.join().unwrap();
+}
+
+#[test]
+fn reference_touch_paths_save_correct_time_and_duration() {
+    let mut rt = Runtime::new(init(), ui::view, (360., 852.), Env::new(true, 2.));
+    rt.frame(0.);
+    tap(&mut rt, "tab1");
+    tap(&mut rt, "new");
+    for _ in 0..45 {
+        rt.frame(1. / 60.);
+    }
+    let (x, y) = rt.find("dial").unwrap();
+    assert!(
+        (x - 180.).abs() < 1. && (y - 472.).abs() < 3.,
+        "dial centre {x} {y}"
+    );
+    // The lab framebuffer has a 48 px status bar at 2x density.
+    for (px, py) in [(260., 1165.), (560., 990.), (590., 545.)] {
+        let (x, y) = (px / 2., (py - 48.) / 2.);
+        rt.pointer_down(x, y);
+        rt.pointer_up(x, y);
+        for _ in 0..12 {
+            rt.frame(1. / 60.);
+        }
+    }
+    assert_eq!(rt.state.fields[1].text, "07:15");
+    tap(&mut rt, "save");
+    assert!(
+        rt.state
+            .items
+            .iter()
+            .any(|e| matches!(&e.value,Some(Entry{item:Item::Alarm(a),..}) if a.minute==435))
+    );
+    tap(&mut rt, "tab2");
+    for k in ["digit1", "digit00", "digiterase", "digit0", "start-timer"] {
+        tap(&mut rt, k)
+    }
+    assert!(rt.state.items.iter().any(|e|matches!(&e.value,Some(Entry{item:Item::Session(t),..}) if t.duration==Some(60000)&&t.running())));
+    tap(&mut rt, "tab5");
+    tap(&mut rt, "bed-start");
+    tap(&mut rt, "save");
+    assert!(rt.state.items.iter().any(|e|e.key.starts_with("sleep-wake-")&&matches!(&e.value,Some(Entry{item:Item::Alarm(a),..})if a.days==127&&a.minute==420)));
 }

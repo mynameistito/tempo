@@ -4,11 +4,13 @@ A private, local-first clock for Windows 11 and Android 8+. The primary interfac
 
 **Keep an independent alarm until your phone has passed the [acceptance tests](docs/acceptance.md).** The private Worker is deployed and protected by a dedicated Cloudflare Access service policy. Windows is enrolled. No phone has been enrolled automatically.
 
+See the [Google Clock comparison and 0.3 test results](docs/clock-comparison.md).
+
 ## Start on your phone
 
 1. Install the signed **Tempo.apk** from the private repository's Releases page or from the local dist folder. The debug APK has a different signing identity. Export any data before removing a debug build. Future updates must use the same release signing key.
 2. On Windows open Tempo from Start. In Settings → Devices choose **Pair another**. The code is single-use and expires in five minutes.
-3. On the phone open Settings → Devices. Leave the prefilled Worker address intact. From 1Password's **github-actions** vault, paste **Tempo Access Gateway** into the first masked field. Enter the Windows invitation in the second field, then select **Pair device**. The QR represents the invitation only. Both devices should show the other under Devices.
+3. On the phone tap the three dots at top right, then **Settings → Devices**. Leave the prefilled Worker address intact. From 1Password's **github-actions** vault, paste **Tempo Access Gateway** into the first masked field. Enter the Windows invitation in the second field, then select **Pair device**. The QR represents the invitation only. Both devices should show the other under Devices.
 4. Check Alarm reliability, notification settings, full-screen access and volume. Keep the phone online for its first sync. Create a disposable timer and confirm receipt on both devices before scheduling a real alarm. The [acceptance checklist](docs/acceptance.md) covers offline and locked-screen delivery.
 
 
@@ -28,7 +30,7 @@ OS permissions, imported audio files, login and window behaviour, device credent
 
 Use the navigation rail or bottom tabs. The plus button adds a world city, alarm, timer or stopwatch. Select an alarm's time to edit it. Expand a row to skip, duplicate, save a preset, export laps or delete. Empty target lists mean all paired devices. Check the schedule status for each target. Pending changes remain in SQLite until accepted. If an alarm is important, check the phone directly while it is offline.
 
-Enter times with a 24-hour clock in the alarm editor. The 12-hour setting changes display. Enter an IANA zone such as Pacific/Auckland or leave it blank to follow the device. Enter a date or select weekdays. The weekday buttons start with Monday. Tap a world city to remove it. Use Alt+1 through Alt+5 or Escape on desktop.
+Tap **Alarm → +**, select the hour and minute, check AM or PM and choose OK. Tap the keyboard icon for the full editor, which takes 24-hour input. Expand an alarm to change its repeat, sound or targets. Bedtime uses separately confirmed recurring wake and reminder alarms. For timers, enter digits from right to left and tap play. The three-dot menu contains presets, timer options, stopwatch sessions and Settings. Enter an IANA zone such as Pacific/Auckland or leave it blank to follow the device. Enter a date or select weekdays. The full editor starts the week on Monday. Expanded rows start on Sunday. Tap a world city to remove it. Use Alt+1 through Alt+5 or Escape on desktop.
 
 ## Build and verify
 

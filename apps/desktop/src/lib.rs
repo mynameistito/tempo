@@ -64,6 +64,7 @@ struct State {
     zone: Tz,
     prefs: Preferences,
     expanded: String,
+    layout: ui::Layout,
     page: usize,
     undo: Option<Entry>,
     fields: [TextEdit; 7],
@@ -108,7 +109,13 @@ fn init() -> State {
         zone: native::zone(),
         prefs: Preferences::default(),
         expanded: String::new(),
-        page: 0,
+        layout: ui::Layout::default(),
+        page: db
+            .get("lastPage")
+            .ok()
+            .and_then(|x| x.parse().ok())
+            .filter(|&i| matches!(i, 0..=3 | 5))
+            .unwrap_or(0),
         undo: None,
         chrome: None,
         fields: std::array::from_fn(|_| TextEdit::new("")),
@@ -247,6 +254,7 @@ impl State {
                 self.fields[4] = TextEdit::new(&a.zone);
             }
         }
+        self.layout.picker = false;
         self.form = Some(f);
     }
     fn submit(&mut self, preset: Option<Ms>) -> anyhow::Result<()> {
@@ -310,12 +318,16 @@ impl State {
         } else {
             label
         };
+        let key = if f.key.is_empty() {
+            id()
+        } else {
+            f.key.clone()
+        };
+        if self.page == 3 {
+            self.layout.selected_watch = key.clone();
+        }
         self.save(
-            if f.key.is_empty() {
-                id()
-            } else {
-                f.key.clone()
-            },
+            key,
             f.parent.clone(),
             Some(Entry {
                 label: label.chars().take(120).collect(),

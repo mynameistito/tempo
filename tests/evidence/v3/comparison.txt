@@ -1,0 +1,9 @@
+clock          1.91% pixels above threshold
+timer          3.53% pixels above threshold
+one-minute     3.48% pixels above threshold
+stopwatch      3.10% pixels above threshold
+bedtime        12.81% pixels above threshold
+alarm          3.70% pixels above threshold
+picker         8.76% pixels above threshold
+07-15          6.55% pixels above threshold
+back           3.70% pixels above threshold

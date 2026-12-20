@@ -31,11 +31,11 @@
       "focusVisible": false,
       "inert": false,
       "loopPhase": null,
-      "fill": "#111117ff",
-      "baseline": 38.0
+      "fill": "#262932ff",
+      "baseline": 39.25
     },
     {
-      "path": "#0/#0",
+      "path": "#0/main-content",
       "role": "group",
       "rect": [
         0.0,
@@ -54,17 +54,18 @@
       "focusVisible": false,
       "inert": false,
       "loopPhase": null,
-      "fill": "#00000000",
-      "baseline": 38.0
+      "fill": "#1b1c21ff",
+      "key": "main-content",
+      "baseline": 39.25
     },
     {
-      "path": "#0/#0/#0",
+      "path": "#0/main-content/#0",
       "role": "group",
       "rect": [
         0.0,
         0.0,
         360.0,
-        49.25
+        64.0
       ],
       "opacity": 1.0,
       "layerOpacity": 1.0,
@@ -78,16 +79,16 @@
       "inert": false,
       "loopPhase": null,
       "fill": "#00000000",
-      "baseline": 38.0
+      "baseline": 39.25
     },
     {
-      "path": "#0/#0/#0/#0",
+      "path": "#0/main-content/#0/#0",
       "role": "text",
       "rect": [
-        20.0,
-        14.0,
-        256.52,
-        31.25
+        24.0,
+        18.25,
+        288.0,
+        27.5
       ],
       "opacity": 1.0,
       "layerOpacity": 1.0,
@@ -101,218 +102,35 @@
       "inert": false,
       "loopPhase": null,
       "fill": "#00000000",
-      "text": "Alarms",
-      "color": "#f4f4feff",
+      "text": "Alarm",
+      "color": "#e3e2eaff",
       "textStyle": {
-        "size": 25.0,
+        "size": 22.0,
         "weight": 460.0,
-        "lineHeight": 31.25,
+        "lineHeight": 27.5,
         "tracking": 0.0,
         "italic": false,
         "family": "Inter"
       },
       "textSize": [
-        83.88,
-        31.25
+        61.97,
+        27.5
       ],
-      "baseline": 38.0,
+      "baseline": 39.25,
       "inkBounds": [
-        20.0,
-        14.0,
-        83.87,
-        31.25
+        24.0,
+        18.25,
+        61.96,
+        27.5
       ]
     },
     {
-      "path": "#0/#0/#0/#1",
-      "role": "text",
-      "rect": [
-        276.52,
-        21.5,
-        63.48,
-        16.25
-      ],
-      "opacity": 1.0,
-      "layerOpacity": 1.0,
-      "scale": 1.0,
-      "blur": 0.0,
-      "backdropBlur": 0.0,
-      "radius": 0.0,
-      "focusable": false,
-      "focused": false,
-      "focusVisible": false,
-      "inert": false,
-      "loopPhase": null,
-      "fill": "#00000000",
-      "text": "Local only",
-      "color": "#aaaab3ff",
-      "textStyle": {
-        "size": 13.0,
-        "weight": 460.0,
-        "lineHeight": 16.25,
-        "tracking": 0.0,
-        "italic": false,
-        "family": "Inter"
-      },
-      "textSize": [
-        63.48,
-        16.25
-      ],
-      "baseline": 34.5,
-      "inkBounds": [
-        276.52,
-        21.5,
-        63.47,
-        16.25
-      ],
-      "truncate": true
-    },
-    {
-      "path": "#0/#0/page1false",
-      "role": "group",
-      "rect": [
-        0.0,
-        49.25,
-        360.0,
-        576.75
-      ],
-      "opacity": 1.0,
-      "layerOpacity": 1.0,
-      "scale": 1.0,
-      "blur": 0.0,
-      "backdropBlur": 0.0,
-      "radius": 0.0,
-      "focusable": false,
-      "focused": false,
-      "focusVisible": false,
-      "inert": false,
-      "loopPhase": null,
-      "fill": "#00000000",
-      "key": "page1false",
-      "baseline": 136.25,
-      "clips": true
-    },
-    {
-      "path": "#0/#0/page1false/a6a1e810-c7dd-48b5-9cb6-8f5004b620ff",
-      "role": "group",
-      "rect": [
-        16.0,
-        65.25,
-        328.0,
-        166.5
-      ],
-      "opacity": 1.0,
-      "layerOpacity": 1.0,
-      "scale": 1.0,
-      "blur": 0.0,
-      "backdropBlur": 0.0,
-      "radius": 26.0,
-      "focusable": false,
-      "focused": false,
-      "focusVisible": false,
-      "inert": false,
-      "loopPhase": null,
-      "fill": "#1e1e25ff",
-      "key": "a6a1e810-c7dd-48b5-9cb6-8f5004b620ff",
-      "baseline": 136.25
-    },
-    {
-      "path": "#0/#0/page1false/a6a1e810-c7dd-48b5-9cb6-8f5004b620ff/#0",
-      "role": "group",
-      "rect": [
-        36.0,
-        85.25,
-        288.0,
-        65.0
-      ],
-      "opacity": 1.0,
-      "layerOpacity": 1.0,
-      "scale": 1.0,
-      "blur": 0.0,
-      "backdropBlur": 0.0,
-      "radius": 0.0,
-      "focusable": false,
-      "focused": false,
-      "focusVisible": false,
-      "inert": false,
-      "loopPhase": null,
-      "fill": "#00000000",
-      "baseline": 136.25
-    },
-    {
-      "path": "#0/#0/page1false/a6a1e810-c7dd-48b5-9cb6-8f5004b620ff/#0/#0",
+      "path": "#0/main-content/#0/menu",
       "role": "button",
       "rect": [
-        36.0,
-        85.25,
-        228.0,
-        65.0
-      ],
-      "opacity": 1.0,
-      "layerOpacity": 1.0,
-      "scale": 1.0,
-      "blur": 0.0,
-      "backdropBlur": 0.0,
-      "radius": 0.0,
-      "focusable": true,
-      "focused": false,
-      "focusVisible": false,
-      "inert": false,
-      "loopPhase": null,
-      "fill": "#00000000",
-      "label": "Edit alarm",
-      "baseline": 136.25
-    },
-    {
-      "path": "#0/#0/page1false/a6a1e810-c7dd-48b5-9cb6-8f5004b620ff/#0/#0/#0",
-      "role": "text",
-      "rect": [
-        36.0,
-        85.25,
-        148.84,
-        65.0
-      ],
-      "opacity": 1.0,
-      "layerOpacity": 1.0,
-      "scale": 1.0,
-      "blur": 0.0,
-      "backdropBlur": 0.0,
-      "radius": 0.0,
-      "focusable": false,
-      "focused": false,
-      "focusVisible": false,
-      "inert": false,
-      "loopPhase": null,
-      "fill": "#00000000",
-      "text": "07:00",
-      "color": "#d0c2ffff",
-      "textStyle": {
-        "size": 52.0,
-        "weight": 390.0,
-        "lineHeight": 65.0,
-        "tracking": 0.0,
-        "italic": false,
-        "family": "Inter"
-      },
-      "textSize": [
-        148.84,
-        65.0
-      ],
-      "baseline": 136.25,
-      "inkBounds": [
-        36.0,
-        85.25,
-        148.84,
-        65.0
-      ]
-    },
-    {
-      "path": "#0/#0/page1false/a6a1e810-c7dd-48b5-9cb6-8f5004b620ff/#0/#1",
-      "role": "switch",
-      "rect": [
-        270.0,
-        93.75,
-        54.0,
+        312.0,
+        8.0,
+        48.0,
         48.0
       ],
       "opacity": 1.0,
@@ -327,62 +145,289 @@
       "inert": false,
       "loopPhase": null,
       "fill": "#00000000",
-      "label": "Alarm enabled",
-      "baseline": 133.75
+      "key": "menu",
+      "label": "More options",
+      "baseline": 28.0
     },
     {
-      "path": "#0/#0/page1false/a6a1e810-c7dd-48b5-9cb6-8f5004b620ff/#0/#1/#0",
+      "path": "#0/main-content/#0/menu/#0",
       "role": "group",
       "rect": [
-        270.0,
-        101.75,
-        54.0,
-        32.0
-      ],
-      "opacity": 1.0,
-      "layerOpacity": 1.0,
-      "scale": 1.0,
-      "blur": 0.0,
-      "backdropBlur": 0.0,
-      "radius": 16.0,
-      "focusable": false,
-      "focused": false,
-      "focusVisible": false,
-      "inert": false,
-      "loopPhase": null,
-      "fill": "#d0c2ffff"
-    },
-    {
-      "path": "#0/#0/page1false/a6a1e810-c7dd-48b5-9cb6-8f5004b620ff/#0/#1/#0/knoba6a1e810-c7dd-48b5-9cb6-8f5004b620ff",
-      "role": "group",
-      "rect": [
-        296.0,
-        105.75,
+        334.0,
         24.0,
-        24.0
+        4.0,
+        16.0
       ],
       "opacity": 1.0,
       "layerOpacity": 1.0,
       "scale": 1.0,
       "blur": 0.0,
       "backdropBlur": 0.0,
-      "radius": 12.0,
+      "radius": 0.0,
       "focusable": false,
       "focused": false,
       "focusVisible": false,
       "inert": false,
       "loopPhase": null,
-      "fill": "#111117ff",
-      "key": "knoba6a1e810-c7dd-48b5-9cb6-8f5004b620ff"
+      "fill": "#00000000",
+      "baseline": 28.0
     },
     {
-      "path": "#0/#0/page1false/a6a1e810-c7dd-48b5-9cb6-8f5004b620ff/#1",
+      "path": "#0/main-content/#0/menu/#0/#0",
+      "role": "group",
+      "rect": [
+        334.0,
+        24.0,
+        4.0,
+        4.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 2.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#c4c5d0ff"
+    },
+    {
+      "path": "#0/main-content/#0/menu/#0/#1",
+      "role": "group",
+      "rect": [
+        334.0,
+        30.0,
+        4.0,
+        4.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 2.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#c4c5d0ff"
+    },
+    {
+      "path": "#0/main-content/#0/menu/#0/#2",
+      "role": "group",
+      "rect": [
+        334.0,
+        36.0,
+        4.0,
+        4.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 2.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#c4c5d0ff"
+    },
+    {
+      "path": "#0/main-content/page1-false-false-false-",
+      "role": "group",
+      "rect": [
+        0.0,
+        64.0,
+        360.0,
+        528.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "key": "page1-false-false-false-",
+      "baseline": 135.0,
+      "clips": true
+    },
+    {
+      "path": "#0/main-content/page1-false-false-false-/9d229d05-1bff-4b31-88bb-24c7a2214309",
+      "role": "group",
+      "rect": [
+        16.0,
+        72.0,
+        328.0,
+        167.5
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 28.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#22242dff",
+      "key": "9d229d05-1bff-4b31-88bb-24c7a2214309",
+      "baseline": 135.0
+    },
+    {
+      "path": "#0/main-content/page1-false-false-false-/9d229d05-1bff-4b31-88bb-24c7a2214309/#0",
+      "role": "group",
+      "rect": [
+        32.0,
+        88.0,
+        296.0,
+        60.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "baseline": 135.0
+    },
+    {
+      "path": "#0/main-content/page1-false-false-false-/9d229d05-1bff-4b31-88bb-24c7a2214309/#0/#0",
       "role": "button",
       "rect": [
-        36.0,
-        161.25,
-        288.0,
-        22.0
+        32.0,
+        88.0,
+        246.0,
+        60.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": true,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "label": "Edit alarm",
+      "baseline": 135.0
+    },
+    {
+      "path": "#0/main-content/page1-false-false-false-/9d229d05-1bff-4b31-88bb-24c7a2214309/#0/#0/#0",
+      "role": "text",
+      "rect": [
+        32.0,
+        88.0,
+        106.27,
+        60.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "7:00",
+      "color": "#e3e2eaff",
+      "textStyle": {
+        "size": 48.0,
+        "weight": 390.0,
+        "lineHeight": 60.0,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        106.27,
+        60.0
+      ],
+      "baseline": 135.0,
+      "inkBounds": [
+        32.0,
+        88.0,
+        106.27,
+        60.0
+      ]
+    },
+    {
+      "path": "#0/main-content/page1-false-false-false-/9d229d05-1bff-4b31-88bb-24c7a2214309/#0/#0/#1",
+      "role": "text",
+      "rect": [
+        144.27,
+        97.0,
+        25.95,
+        42.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "AM",
+      "color": "#e3e2eaff",
+      "textStyle": {
+        "size": 16.0,
+        "weight": 460.0,
+        "lineHeight": 20.0,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        25.95,
+        20.0
+      ],
+      "baseline": 135.0,
+      "inkBounds": [
+        144.27,
+        119.0,
+        25.95,
+        20.0
+      ]
+    },
+    {
+      "path": "#0/main-content/page1-false-false-false-/9d229d05-1bff-4b31-88bb-24c7a2214309/#0/#1",
+      "role": "button",
+      "rect": [
+        284.0,
+        92.0,
+        44.0,
+        52.0
       ],
       "opacity": 1.0,
       "layerOpacity": 1.0,
@@ -397,16 +442,39 @@
       "loopPhase": null,
       "fill": "#00000000",
       "label": "Alarm details",
-      "baseline": 176.88
+      "baseline": 126.5
     },
     {
-      "path": "#0/#0/page1false/a6a1e810-c7dd-48b5-9cb6-8f5004b620ff/#1/#0",
-      "role": "text",
+      "path": "#0/main-content/page1-false-false-false-/9d229d05-1bff-4b31-88bb-24c7a2214309/#0/#1/#0",
+      "role": "group",
       "rect": [
-        36.0,
-        162.88,
-        260.0,
-        18.75
+        296.0,
+        108.0,
+        20.0,
+        20.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 10.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#44464fff",
+      "baseline": 126.5
+    },
+    {
+      "path": "#0/main-content/page1-false-false-false-/9d229d05-1bff-4b31-88bb-24c7a2214309/#0/#1/#0/#0",
+      "role": "icon",
+      "rect": [
+        297.5,
+        109.5,
+        17.0,
+        17.0
       ],
       "opacity": 1.0,
       "layerOpacity": 1.0,
@@ -420,37 +488,83 @@
       "inert": false,
       "loopPhase": null,
       "fill": "#00000000",
-      "text": "Mon to Fri  ·  Alarm",
-      "color": "#f4f4feff",
+      "color": "#e3e2eaff"
+    },
+    {
+      "path": "#0/main-content/page1-false-false-false-/9d229d05-1bff-4b31-88bb-24c7a2214309/#1",
+      "role": "group",
+      "rect": [
+        32.0,
+        156.0,
+        296.0,
+        42.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "baseline": 182.25
+    },
+    {
+      "path": "#0/main-content/page1-false-false-false-/9d229d05-1bff-4b31-88bb-24c7a2214309/#1/#0",
+      "role": "text",
+      "rect": [
+        32.0,
+        168.25,
+        234.0,
+        17.5
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "Mon, Tue, Wed, Thu, Fri",
+      "color": "#c4c5d0ff",
       "textStyle": {
-        "size": 15.0,
+        "size": 14.0,
         "weight": 460.0,
-        "lineHeight": 18.75,
+        "lineHeight": 17.5,
         "tracking": 0.0,
         "italic": false,
         "family": "Inter"
       },
       "textSize": [
-        134.73,
-        18.75
+        158.89,
+        17.5
       ],
-      "baseline": 176.88,
+      "baseline": 182.25,
       "inkBounds": [
-        36.0,
-        162.88,
-        134.73,
-        18.75
+        32.0,
+        168.25,
+        158.88,
+        17.5
       ],
       "truncate": true
     },
     {
-      "path": "#0/#0/page1false/a6a1e810-c7dd-48b5-9cb6-8f5004b620ff/#1/#1",
-      "role": "icon",
+      "path": "#0/main-content/page1-false-false-false-/9d229d05-1bff-4b31-88bb-24c7a2214309/#1/toggle9d229d05-1bff-4b31-88bb-24c7a2214309",
+      "role": "switch",
       "rect": [
-        302.0,
-        161.25,
-        22.0,
-        22.0
+        272.0,
+        156.0,
+        56.0,
+        42.0
       ],
       "opacity": 1.0,
       "layerOpacity": 1.0,
@@ -458,21 +572,68 @@
       "blur": 0.0,
       "backdropBlur": 0.0,
       "radius": 0.0,
-      "focusable": false,
+      "focusable": true,
       "focused": false,
       "focusVisible": false,
       "inert": false,
       "loopPhase": null,
       "fill": "#00000000",
-      "color": "#aaaab3ff"
+      "key": "toggle9d229d05-1bff-4b31-88bb-24c7a2214309",
+      "label": "Alarm enabled",
+      "baseline": 191.0
     },
     {
-      "path": "#0/#0/page1false/a6a1e810-c7dd-48b5-9cb6-8f5004b620ff/#2",
+      "path": "#0/main-content/page1-false-false-false-/9d229d05-1bff-4b31-88bb-24c7a2214309/#1/toggle9d229d05-1bff-4b31-88bb-24c7a2214309/#0",
+      "role": "group",
+      "rect": [
+        272.0,
+        163.0,
+        56.0,
+        28.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 16.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#b3c6ffff"
+    },
+    {
+      "path": "#0/main-content/page1-false-false-false-/9d229d05-1bff-4b31-88bb-24c7a2214309/#1/toggle9d229d05-1bff-4b31-88bb-24c7a2214309/#0/knob9d229d05-1bff-4b31-88bb-24c7a2214309",
+      "role": "group",
+      "rect": [
+        304.0,
+        167.0,
+        20.0,
+        20.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 10.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#192e5eff",
+      "key": "knob9d229d05-1bff-4b31-88bb-24c7a2214309"
+    },
+    {
+      "path": "#0/main-content/page1-false-false-false-/9d229d05-1bff-4b31-88bb-24c7a2214309/#2",
       "role": "text",
       "rect": [
-        36.0,
-        194.25,
-        288.0,
+        32.0,
+        206.0,
+        296.0,
         17.5
       ],
       "opacity": 1.0,
@@ -488,7 +649,7 @@
       "loopPhase": null,
       "fill": "#00000000",
       "text": "Saved locally   Here • waiting",
-      "color": "#aaaab3ff",
+      "color": "#c4c5d0ff",
       "textStyle": {
         "size": 14.0,
         "weight": 460.0,
@@ -501,22 +662,22 @@
         195.13,
         17.5
       ],
-      "baseline": 208.25,
+      "baseline": 220.0,
       "inkBounds": [
-        36.0,
-        194.25,
+        32.0,
+        206.0,
         195.13,
         17.5
       ]
     },
     {
-      "path": "#0/#0/#2",
+      "path": "#0/main-content/#2",
       "role": "group",
       "rect": [
         0.0,
-        626.0,
+        592.0,
         360.0,
-        94.0
+        128.0
       ],
       "opacity": 1.0,
       "layerOpacity": 1.0,
@@ -530,41 +691,41 @@
       "inert": false,
       "loopPhase": null,
       "fill": "#00000000",
-      "baseline": 690.0
+      "baseline": 668.0
     },
     {
-      "path": "#0/#0/#2/new",
+      "path": "#0/main-content/#2/new",
       "role": "button",
       "rect": [
-        145.0,
-        638.0,
-        70.0,
-        70.0
+        132.0,
+        608.0,
+        96.0,
+        96.0
       ],
       "opacity": 1.0,
       "layerOpacity": 1.0,
       "scale": 1.0,
       "blur": 0.0,
       "backdropBlur": 0.0,
-      "radius": 24.0,
+      "radius": 48.0,
       "focusable": true,
       "focused": false,
       "focusVisible": false,
       "inert": false,
       "loopPhase": null,
-      "fill": "#d0c2ffff",
+      "fill": "#b3c6ffff",
       "key": "new",
       "label": "New alarm",
-      "baseline": 690.0
+      "baseline": 668.0
     },
     {
-      "path": "#0/#0/#2/new/#0",
+      "path": "#0/main-content/#2/new/#0",
       "role": "icon",
       "rect": [
-        163.0,
-        656.0,
-        34.0,
-        34.0
+        168.0,
+        644.0,
+        24.0,
+        24.0
       ],
       "opacity": 1.0,
       "layerOpacity": 1.0,
@@ -578,7 +739,7 @@
       "inert": false,
       "loopPhase": null,
       "fill": "#00000000",
-      "color": "#111117ff"
+      "color": "#192e5eff"
     },
     {
       "path": "#0/#1",
@@ -600,17 +761,131 @@
       "focusVisible": false,
       "inert": false,
       "loopPhase": null,
-      "fill": "#1e1e25ff",
-      "baseline": 762.13
+      "fill": "#262932ff",
+      "baseline": 761.06
+    },
+    {
+      "path": "#0/#1/tab1",
+      "role": "button",
+      "rect": [
+        0.0,
+        726.0,
+        72.0,
+        68.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": true,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "key": "tab1",
+      "label": "Alarm",
+      "baseline": 761.06
+    },
+    {
+      "path": "#0/#1/tab1/#0",
+      "role": "group",
+      "rect": [
+        4.0,
+        733.06,
+        64.0,
+        32.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 16.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#414659ff",
+      "baseline": 761.06
+    },
+    {
+      "path": "#0/#1/tab1/#0/#0",
+      "role": "icon",
+      "rect": [
+        24.0,
+        737.06,
+        24.0,
+        24.0
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "color": "#e3e2eaff"
+    },
+    {
+      "path": "#0/#1/tab1/#1",
+      "role": "text",
+      "rect": [
+        16.98,
+        770.06,
+        38.03,
+        16.88
+      ],
+      "opacity": 1.0,
+      "layerOpacity": 1.0,
+      "scale": 1.0,
+      "blur": 0.0,
+      "backdropBlur": 0.0,
+      "radius": 0.0,
+      "focusable": false,
+      "focused": false,
+      "focusVisible": false,
+      "inert": false,
+      "loopPhase": null,
+      "fill": "#00000000",
+      "text": "Alarm",
+      "color": "#e3e2eaff",
+      "textStyle": {
+        "size": 13.5,
+        "weight": 460.0,
+        "lineHeight": 16.88,
+        "tracking": 0.0,
+        "italic": false,
+        "family": "Inter"
+      },
+      "textSize": [
+        38.03,
+        16.88
+      ],
+      "baseline": 783.06,
+      "inkBounds": [
+        16.98,
+        770.06,
+        38.02,
+        16.88
+      ]
     },
     {
       "path": "#0/#1/tab0",
       "role": "button",
       "rect": [
-        0.0,
-        727.0,
         72.0,
-        66.0
+        726.0,
+        72.0,
+        68.0
       ],
       "opacity": 1.0,
       "layerOpacity": 1.0,
@@ -626,15 +901,15 @@
       "fill": "#00000000",
       "key": "tab0",
       "label": "Clock",
-      "baseline": 762.13
+      "baseline": 761.06
     },
     {
       "path": "#0/#1/tab0/#0",
       "role": "group",
       "rect": [
-        9.0,
-        734.63,
-        54.0,
+        76.0,
+        733.06,
+        64.0,
         32.0
       ],
       "opacity": 1.0,
@@ -642,23 +917,23 @@
       "scale": 1.0,
       "blur": 0.0,
       "backdropBlur": 0.0,
-      "radius": 18.0,
+      "radius": 16.0,
       "focusable": false,
       "focused": false,
       "focusVisible": false,
       "inert": false,
       "loopPhase": null,
-      "fill": "#1e1e25ff",
-      "baseline": 762.13
+      "fill": "#262932ff",
+      "baseline": 761.06
     },
     {
       "path": "#0/#1/tab0/#0/#0",
       "role": "icon",
       "rect": [
-        24.5,
-        739.13,
-        23.0,
-        23.0
+        96.0,
+        737.06,
+        24.0,
+        24.0
       ],
       "opacity": 1.0,
       "layerOpacity": 1.0,
@@ -672,16 +947,16 @@
       "inert": false,
       "loopPhase": null,
       "fill": "#00000000",
-      "color": "#aaaab3ff"
+      "color": "#c4c5d0ff"
     },
     {
       "path": "#0/#1/tab0/#1",
       "role": "text",
       "rect": [
-        21.02,
-        771.63,
-        29.98,
-        13.75
+        89.61,
+        770.06,
+        36.8,
+        16.88
       ],
       "opacity": 1.0,
       "layerOpacity": 1.0,
@@ -696,139 +971,25 @@
       "loopPhase": null,
       "fill": "#00000000",
       "text": "Clock",
-      "color": "#aaaab3ff",
+      "color": "#c4c5d0ff",
       "textStyle": {
-        "size": 11.0,
+        "size": 13.5,
         "weight": 460.0,
-        "lineHeight": 13.75,
+        "lineHeight": 16.88,
         "tracking": 0.0,
         "italic": false,
         "family": "Inter"
       },
       "textSize": [
-        29.98,
-        13.75
+        36.8,
+        16.88
       ],
-      "baseline": 781.63,
+      "baseline": 783.06,
       "inkBounds": [
-        21.02,
-        771.63,
-        29.98,
-        13.75
-      ]
-    },
-    {
-      "path": "#0/#1/tab1",
-      "role": "button",
-      "rect": [
-        72.0,
-        727.0,
-        72.0,
-        66.0
-      ],
-      "opacity": 1.0,
-      "layerOpacity": 1.0,
-      "scale": 1.0,
-      "blur": 0.0,
-      "backdropBlur": 0.0,
-      "radius": 0.0,
-      "focusable": true,
-      "focused": false,
-      "focusVisible": false,
-      "inert": false,
-      "loopPhase": null,
-      "fill": "#00000000",
-      "key": "tab1",
-      "label": "Alarms",
-      "baseline": 762.13
-    },
-    {
-      "path": "#0/#1/tab1/#0",
-      "role": "group",
-      "rect": [
-        81.0,
-        734.63,
-        54.0,
-        32.0
-      ],
-      "opacity": 1.0,
-      "layerOpacity": 1.0,
-      "scale": 1.0,
-      "blur": 0.0,
-      "backdropBlur": 0.0,
-      "radius": 18.0,
-      "focusable": false,
-      "focused": false,
-      "focusVisible": false,
-      "inert": false,
-      "loopPhase": null,
-      "fill": "#463e65ff",
-      "baseline": 762.13
-    },
-    {
-      "path": "#0/#1/tab1/#0/#0",
-      "role": "icon",
-      "rect": [
-        96.5,
-        739.13,
-        23.0,
-        23.0
-      ],
-      "opacity": 1.0,
-      "layerOpacity": 1.0,
-      "scale": 1.0,
-      "blur": 0.0,
-      "backdropBlur": 0.0,
-      "radius": 0.0,
-      "focusable": false,
-      "focused": false,
-      "focusVisible": false,
-      "inert": false,
-      "loopPhase": null,
-      "fill": "#00000000",
-      "color": "#f4f4feff"
-    },
-    {
-      "path": "#0/#1/tab1/#1",
-      "role": "text",
-      "rect": [
-        92.52,
-        771.63,
-        30.98,
-        13.75
-      ],
-      "opacity": 1.0,
-      "layerOpacity": 1.0,
-      "scale": 1.0,
-      "blur": 0.0,
-      "backdropBlur": 0.0,
-      "radius": 0.0,
-      "focusable": false,
-      "focused": false,
-      "focusVisible": false,
-      "inert": false,
-      "loopPhase": null,
-      "fill": "#00000000",
-      "text": "Alarm",
-      "color": "#f4f4feff",
-      "textStyle": {
-        "size": 11.0,
-        "weight": 460.0,
-        "lineHeight": 13.75,
-        "tracking": 0.0,
-        "italic": false,
-        "family": "Inter"
-      },
-      "textSize": [
-        30.98,
-        13.75
-      ],
-      "baseline": 781.63,
-      "inkBounds": [
-        92.52,
-        771.63,
-        30.98,
-        13.75
+        89.61,
+        770.06,
+        36.8,
+        16.88
       ]
     },
     {
@@ -836,9 +997,9 @@
       "role": "button",
       "rect": [
         144.0,
-        727.0,
+        726.0,
         72.0,
-        66.0
+        68.0
       ],
       "opacity": 1.0,
       "layerOpacity": 1.0,
@@ -853,16 +1014,16 @@
       "loopPhase": null,
       "fill": "#00000000",
       "key": "tab2",
-      "label": "Timers",
-      "baseline": 762.13
+      "label": "Timer",
+      "baseline": 761.06
     },
     {
       "path": "#0/#1/tab2/#0",
       "role": "group",
       "rect": [
-        153.0,
-        734.63,
-        54.0,
+        148.0,
+        733.06,
+        64.0,
         32.0
       ],
       "opacity": 1.0,
@@ -870,23 +1031,23 @@
       "scale": 1.0,
       "blur": 0.0,
       "backdropBlur": 0.0,
-      "radius": 18.0,
+      "radius": 16.0,
       "focusable": false,
       "focused": false,
       "focusVisible": false,
       "inert": false,
       "loopPhase": null,
-      "fill": "#1e1e25ff",
-      "baseline": 762.13
+      "fill": "#262932ff",
+      "baseline": 761.06
     },
     {
       "path": "#0/#1/tab2/#0/#0",
       "role": "icon",
       "rect": [
-        168.5,
-        739.13,
-        23.0,
-        23.0
+        168.0,
+        737.06,
+        24.0,
+        24.0
       ],
       "opacity": 1.0,
       "layerOpacity": 1.0,
@@ -900,16 +1061,16 @@
       "inert": false,
       "loopPhase": null,
       "fill": "#00000000",
-      "color": "#aaaab3ff"
+      "color": "#c4c5d0ff"
     },
     {
       "path": "#0/#1/tab2/#1",
       "role": "text",
       "rect": [
-        164.78,
-        771.63,
-        30.44,
-        13.75
+        161.33,
+        770.06,
+        37.36,
+        16.88
       ],
       "opacity": 1.0,
       "layerOpacity": 1.0,
@@ -924,25 +1085,25 @@
       "loopPhase": null,
       "fill": "#00000000",
       "text": "Timer",
-      "color": "#aaaab3ff",
+      "color": "#c4c5d0ff",
       "textStyle": {
-        "size": 11.0,
+        "size": 13.5,
         "weight": 460.0,
-        "lineHeight": 13.75,
+        "lineHeight": 16.88,
         "tracking": 0.0,
         "italic": false,
         "family": "Inter"
       },
       "textSize": [
-        30.44,
-        13.75
+        37.36,
+        16.88
       ],
-      "baseline": 781.63,
+      "baseline": 783.06,
       "inkBounds": [
-        164.78,
-        771.63,
-        30.44,
-        13.75
+        161.33,
+        770.06,
+        37.36,
+        16.88
       ]
     },
     {
@@ -950,9 +1111,9 @@
       "role": "button",
       "rect": [
         216.0,
-        727.0,
+        726.0,
         72.0,
-        66.0
+        68.0
       ],
       "opacity": 1.0,
       "layerOpacity": 1.0,
@@ -968,15 +1129,15 @@
       "fill": "#00000000",
       "key": "tab3",
       "label": "Stopwatch",
-      "baseline": 762.13
+      "baseline": 761.06
     },
     {
       "path": "#0/#1/tab3/#0",
       "role": "group",
       "rect": [
-        225.0,
-        734.63,
-        54.0,
+        220.0,
+        733.06,
+        64.0,
         32.0
       ],
       "opacity": 1.0,
@@ -984,23 +1145,23 @@
       "scale": 1.0,
       "blur": 0.0,
       "backdropBlur": 0.0,
-      "radius": 18.0,
+      "radius": 16.0,
       "focusable": false,
       "focused": false,
       "focusVisible": false,
       "inert": false,
       "loopPhase": null,
-      "fill": "#1e1e25ff",
-      "baseline": 762.13
+      "fill": "#262932ff",
+      "baseline": 761.06
     },
     {
       "path": "#0/#1/tab3/#0/#0",
       "role": "icon",
       "rect": [
-        240.5,
-        739.13,
-        23.0,
-        23.0
+        240.0,
+        737.06,
+        24.0,
+        24.0
       ],
       "opacity": 1.0,
       "layerOpacity": 1.0,
@@ -1014,16 +1175,16 @@
       "inert": false,
       "loopPhase": null,
       "fill": "#00000000",
-      "color": "#aaaab3ff"
+      "color": "#c4c5d0ff"
     },
     {
       "path": "#0/#1/tab3/#1",
       "role": "text",
       "rect": [
-        224.02,
-        771.63,
-        55.97,
-        13.75
+        217.66,
+        770.06,
+        68.69,
+        16.88
       ],
       "opacity": 1.0,
       "layerOpacity": 1.0,
@@ -1038,35 +1199,35 @@
       "loopPhase": null,
       "fill": "#00000000",
       "text": "Stopwatch",
-      "color": "#aaaab3ff",
+      "color": "#c4c5d0ff",
       "textStyle": {
-        "size": 11.0,
+        "size": 13.5,
         "weight": 460.0,
-        "lineHeight": 13.75,
+        "lineHeight": 16.88,
         "tracking": 0.0,
         "italic": false,
         "family": "Inter"
       },
       "textSize": [
-        55.97,
-        13.75
+        68.69,
+        16.88
       ],
-      "baseline": 781.63,
+      "baseline": 783.06,
       "inkBounds": [
-        224.02,
-        771.63,
-        55.96,
-        13.75
+        217.66,
+        770.06,
+        68.68,
+        16.88
       ]
     },
     {
-      "path": "#0/#1/tab4",
+      "path": "#0/#1/tab5",
       "role": "button",
       "rect": [
         288.0,
-        727.0,
+        726.0,
         72.0,
-        66.0
+        68.0
       ],
       "opacity": 1.0,
       "layerOpacity": 1.0,
@@ -1080,17 +1241,17 @@
       "inert": false,
       "loopPhase": null,
       "fill": "#00000000",
-      "key": "tab4",
-      "label": "Settings",
-      "baseline": 762.13
+      "key": "tab5",
+      "label": "Bedtime",
+      "baseline": 761.06
     },
     {
-      "path": "#0/#1/tab4/#0",
+      "path": "#0/#1/tab5/#0",
       "role": "group",
       "rect": [
-        297.0,
-        734.63,
-        54.0,
+        292.0,
+        733.06,
+        64.0,
         32.0
       ],
       "opacity": 1.0,
@@ -1098,23 +1259,23 @@
       "scale": 1.0,
       "blur": 0.0,
       "backdropBlur": 0.0,
-      "radius": 18.0,
+      "radius": 16.0,
       "focusable": false,
       "focused": false,
       "focusVisible": false,
       "inert": false,
       "loopPhase": null,
-      "fill": "#1e1e25ff",
-      "baseline": 762.13
+      "fill": "#262932ff",
+      "baseline": 761.06
     },
     {
-      "path": "#0/#1/tab4/#0/#0",
+      "path": "#0/#1/tab5/#0/#0",
       "role": "icon",
       "rect": [
-        312.5,
-        739.13,
-        23.0,
-        23.0
+        312.0,
+        737.06,
+        24.0,
+        24.0
       ],
       "opacity": 1.0,
       "layerOpacity": 1.0,
@@ -1128,16 +1289,16 @@
       "inert": false,
       "loopPhase": null,
       "fill": "#00000000",
-      "color": "#aaaab3ff"
+      "color": "#c4c5d0ff"
     },
     {
-      "path": "#0/#1/tab4/#1",
+      "path": "#0/#1/tab5/#1",
       "role": "text",
       "rect": [
-        302.42,
-        771.63,
-        43.16,
-        13.75
+        297.38,
+        770.06,
+        53.27,
+        16.88
       ],
       "opacity": 1.0,
       "layerOpacity": 1.0,
@@ -1151,26 +1312,26 @@
       "inert": false,
       "loopPhase": null,
       "fill": "#00000000",
-      "text": "Settings",
-      "color": "#aaaab3ff",
+      "text": "Bedtime",
+      "color": "#c4c5d0ff",
       "textStyle": {
-        "size": 11.0,
+        "size": 13.5,
         "weight": 460.0,
-        "lineHeight": 13.75,
+        "lineHeight": 16.88,
         "tracking": 0.0,
         "italic": false,
         "family": "Inter"
       },
       "textSize": [
-        43.16,
-        13.75
+        53.27,
+        16.88
       ],
-      "baseline": 781.63,
+      "baseline": 783.06,
       "inkBounds": [
-        302.42,
-        771.63,
-        43.15,
-        13.75
+        297.38,
+        770.06,
+        53.26,
+        16.88
       ]
     }
   ],
@@ -1186,154 +1347,199 @@
     "children": [
       {
         "bounds": [
-          20.0,
-          14.0,
-          256.5,
-          31.3
-        ],
-        "name": "Alarms",
-        "role": "label"
-      },
-      {
-        "bounds": [
-          276.5,
-          21.5,
-          63.5,
-          16.3
-        ],
-        "name": "Local only",
-        "role": "label"
-      },
-      {
-        "actions": [
-          "scroll-up",
-          "scroll-down",
-          "set-scroll-offset"
-        ],
-        "bounds": [
           0.0,
-          49.3,
+          0.0,
           360.0,
-          576.8
+          720.0
         ],
         "children": [
           {
+            "bounds": [
+              24.0,
+              18.3,
+              288.0,
+              27.5
+            ],
+            "name": "Alarm",
+            "role": "label"
+          },
+          {
             "actions": [
-              "scroll-into-view"
+              "click",
+              "focus"
             ],
             "bounds": [
-              16.0,
-              65.3,
-              328.0,
-              166.5
+              312.0,
+              8.0,
+              48.0,
+              48.0
+            ],
+            "key": "menu",
+            "name": "More options",
+            "role": "button"
+          },
+          {
+            "actions": [
+              "scroll-up",
+              "scroll-down",
+              "set-scroll-offset"
+            ],
+            "bounds": [
+              0.0,
+              64.0,
+              360.0,
+              528.0
             ],
             "children": [
               {
                 "actions": [
-                  "click",
-                  "focus",
                   "scroll-into-view"
                 ],
                 "bounds": [
-                  36.0,
-                  85.3,
-                  228.0,
-                  65.0
+                  16.0,
+                  72.0,
+                  328.0,
+                  167.5
                 ],
                 "children": [
+                  {
+                    "actions": [
+                      "click",
+                      "focus",
+                      "scroll-into-view"
+                    ],
+                    "bounds": [
+                      32.0,
+                      88.0,
+                      246.0,
+                      60.0
+                    ],
+                    "children": [
+                      {
+                        "actions": [
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          32.0,
+                          88.0,
+                          106.3,
+                          60.0
+                        ],
+                        "name": "7:00",
+                        "role": "label"
+                      },
+                      {
+                        "actions": [
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          144.3,
+                          97.0,
+                          26.0,
+                          42.0
+                        ],
+                        "name": "AM",
+                        "role": "label"
+                      }
+                    ],
+                    "name": "Edit alarm",
+                    "role": "button"
+                  },
+                  {
+                    "actions": [
+                      "click",
+                      "focus",
+                      "scroll-into-view"
+                    ],
+                    "bounds": [
+                      284.0,
+                      92.0,
+                      44.0,
+                      52.0
+                    ],
+                    "name": "Alarm details",
+                    "role": "button"
+                  },
+                  {
+                    "actions": [
+                      "click",
+                      "scroll-into-view"
+                    ],
+                    "bounds": [
+                      32.0,
+                      168.3,
+                      234.0,
+                      17.5
+                    ],
+                    "name": "Mon, Tue, Wed, Thu, Fri",
+                    "role": "label"
+                  },
+                  {
+                    "actions": [
+                      "click",
+                      "focus",
+                      "scroll-into-view"
+                    ],
+                    "bounds": [
+                      272.0,
+                      156.0,
+                      56.0,
+                      42.0
+                    ],
+                    "key": "toggle9d229d05-1bff-4b31-88bb-24c7a2214309",
+                    "name": "Alarm enabled",
+                    "role": "switch",
+                    "states": [
+                      "checked"
+                    ]
+                  },
                   {
                     "actions": [
                       "scroll-into-view"
                     ],
                     "bounds": [
-                      36.0,
-                      85.3,
-                      148.8,
-                      65.0
+                      32.0,
+                      206.0,
+                      296.0,
+                      17.5
                     ],
-                    "name": "07:00",
+                    "name": "Saved locally   Here • waiting",
                     "role": "label"
                   }
                 ],
-                "name": "Edit alarm",
-                "role": "button"
-              },
-              {
-                "actions": [
-                  "click",
-                  "focus",
-                  "scroll-into-view"
-                ],
-                "bounds": [
-                  270.0,
-                  93.8,
-                  54.0,
-                  48.0
-                ],
-                "name": "Alarm enabled",
-                "role": "switch",
-                "states": [
-                  "checked"
-                ]
-              },
-              {
-                "actions": [
-                  "click",
-                  "focus",
-                  "scroll-into-view"
-                ],
-                "bounds": [
-                  36.0,
-                  161.3,
-                  288.0,
-                  22.0
-                ],
-                "children": [
-                  {
-                    "actions": [
-                      "scroll-into-view"
-                    ],
-                    "bounds": [
-                      36.0,
-                      162.9,
-                      260.0,
-                      18.8
-                    ],
-                    "name": "Mon to Fri  ·  Alarm",
-                    "role": "label"
-                  }
-                ],
-                "name": "Alarm details",
-                "role": "button"
-              },
-              {
-                "actions": [
-                  "scroll-into-view"
-                ],
-                "bounds": [
-                  36.0,
-                  194.3,
-                  288.0,
-                  17.5
-                ],
-                "name": "Saved locally   Here • waiting",
-                "role": "label"
+                "key": "9d229d05-1bff-4b31-88bb-24c7a2214309",
+                "role": "group"
               }
             ],
-            "key": "a6a1e810-c7dd-48b5-9cb6-8f5004b620ff",
-            "role": "group"
+            "key": "page1-false-false-false-",
+            "role": "scroll-view",
+            "scroll": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "states": [
+              "clips"
+            ]
+          },
+          {
+            "actions": [
+              "click",
+              "focus"
+            ],
+            "bounds": [
+              132.0,
+              608.0,
+              96.0,
+              96.0
+            ],
+            "key": "new",
+            "name": "New alarm",
+            "role": "button"
           }
         ],
-        "key": "page1false",
-        "role": "scroll-view",
-        "scroll": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "states": [
-          "clips"
-        ]
+        "key": "main-content",
+        "role": "group"
       },
       {
         "actions": [
@@ -1341,13 +1547,13 @@
           "focus"
         ],
         "bounds": [
-          145.0,
-          638.0,
-          70.0,
-          70.0
+          0.0,
+          726.0,
+          72.0,
+          68.0
         ],
-        "key": "new",
-        "name": "New alarm",
+        "key": "tab1",
+        "name": "Alarm",
         "role": "button"
       },
       {
@@ -1356,10 +1562,10 @@
           "focus"
         ],
         "bounds": [
-          0.0,
-          727.0,
           72.0,
-          66.0
+          726.0,
+          72.0,
+          68.0
         ],
         "key": "tab0",
         "name": "Clock",
@@ -1371,28 +1577,13 @@
           "focus"
         ],
         "bounds": [
-          72.0,
-          727.0,
-          72.0,
-          66.0
-        ],
-        "key": "tab1",
-        "name": "Alarms",
-        "role": "button"
-      },
-      {
-        "actions": [
-          "click",
-          "focus"
-        ],
-        "bounds": [
           144.0,
-          727.0,
+          726.0,
           72.0,
-          66.0
+          68.0
         ],
         "key": "tab2",
-        "name": "Timers",
+        "name": "Timer",
         "role": "button"
       },
       {
@@ -1402,9 +1593,9 @@
         ],
         "bounds": [
           216.0,
-          727.0,
+          726.0,
           72.0,
-          66.0
+          68.0
         ],
         "key": "tab3",
         "name": "Stopwatch",
@@ -1417,12 +1608,12 @@
         ],
         "bounds": [
           288.0,
-          727.0,
+          726.0,
           72.0,
-          66.0
+          68.0
         ],
-        "key": "tab4",
-        "name": "Settings",
+        "key": "tab5",
+        "name": "Bedtime",
         "role": "button"
       },
       {
