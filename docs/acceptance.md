@@ -32,7 +32,7 @@ Use disposable test alarms, keep a separate trusted alarm and record OS version,
 
 - [ ] Install over the previous signed Tempo APK. Verify existing preferences, pairing and schedules survive. Confirm the three-dot menu opens Settings.
 - [ ] With a backup alarm in place, compare the AM/PM picker and the inner and outer 24-hour rings. Drag through individual minutes and verify the stored time matches the display. Cancel with Android Back and confirm no alarm was created.
-- [ ] Confirm the repeat days and target devices on each new alarm. Check Bedtime and Wake up separately with the phone locked. Bedtime is an audible alarm.
+- [ ] Confirm the repeat days and target devices on each new alarm. Confirm the next occurrence remains scheduled after dismissal. Check Bedtime and Wake up separately with the phone locked. Bedtime is an audible alarm.
 - [ ] On Timer enter 1 and 00, start, pause, add one minute, resume and reset. Check the presets under the three-dot menu. On Stopwatch start, lap, pause, reset and switch sessions from the menu.
 
 ## Encrypted sync on a physical phone

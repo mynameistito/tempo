@@ -17,7 +17,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   worker:
-    if: inputs.worker && github.ref == 'refs/heads/main' && github.event.repository.private
+    if: inputs.worker && github.ref == 'refs/heads/main' && github.repository == 'mynameistito/tempo' && github.actor == 'mynameistito'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -43,7 +43,7 @@ jobs:
           TEMPO_ACCESS: ${{ secrets.TEMPO_ACCESS }}
         run: node scripts/health.mjs
   android:
-    if: inputs.android && github.ref == 'refs/heads/main' && github.event.repository.private
+    if: inputs.android && github.ref == 'refs/heads/main' && github.repository == 'mynameistito/tempo' && github.actor == 'mynameistito'
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4

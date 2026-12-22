@@ -2,12 +2,12 @@
 
 A native clock for Android and Windows. Alarms, timers and stopwatches work offline. No account, email address or subscription is required.
 
-[Download for Android](https://github.com/mynameistito/tempo-downloads/releases/latest/download/Tempo.apk) · [Download for Windows](https://github.com/mynameistito/tempo-downloads/releases/latest/download/Tempo-Setup.exe) · [All files and SHA-256 checksums](https://github.com/mynameistito/tempo-downloads/releases/latest)
+[Download for Android](https://github.com/mynameistito/tempo/releases/latest/download/Tempo.apk) · [Download for Windows](https://github.com/mynameistito/tempo/releases/latest/download/Tempo-Setup.exe) · [All files and SHA-256 checksums](https://github.com/mynameistito/tempo/releases/latest)
 
 ## Installation
 
 - **Android** supports ARM64 and x86_64 from Android 8. Install the signed APK. Allow notifications, check exact alarm and full-screen permissions, and test with the screen locked. Install future updates over the existing app.
-- **Windows** supports Windows 11 x64. The installer and standalone executable are unsigned. The background scheduler continues after closing the main window. Enable startup in Settings if you want it to run after sign-in.
+- **Windows** supports Windows 11 x64. The installer and standalone executable are unsigned. Before updating, close the main window and select **Stop background alarms** from the Tempo tray menu. Reopen Tempo after installation. The background scheduler continues after closing the main window. Enable startup in Settings if you want it to run after sign-in.
 
 **Early release. Keep a backup wake-up alarm.** Test on your own hardware, including reboot and offline use. Power-off, force-stop, volume, sleep settings, missing permissions and battery restrictions can prevent alerts.
 
