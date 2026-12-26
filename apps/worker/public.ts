@@ -522,13 +522,16 @@ export class Room {
       op.cursor < rev - 1024 ||
       conflicts > 0 ||
       op.operations.length > 0;
-    const events = sql
-      .exec(
-        "SELECT body FROM records WHERE rev>? ORDER BY rev",
-        full ? 0 : op.cursor
-      )
-      .toArray()
-      .map((row) => JSON.parse(String(row.body)));
+    const events =
+      !full && op.cursor === rev
+        ? []
+        : sql
+            .exec(
+              "SELECT body FROM records WHERE rev>? ORDER BY rev",
+              full ? 0 : op.cursor
+            )
+            .toArray()
+            .map((row) => JSON.parse(String(row.body)));
     const devices = sql
       .exec("SELECT id,name,pub,ack,seen,revoked,cursor FROM members")
       .toArray();
