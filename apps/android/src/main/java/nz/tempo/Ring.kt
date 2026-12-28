@@ -109,7 +109,7 @@ class RingService:Service(){
             val pending=JSONArray(store().getString("actions","[]"))
             pending.put(JSONObject().put("occurrence",r.getString("occurrence")).put("count",count).put("until",until))
             store().edit().putString("actions",pending.toString()).commit()
-            if(getSystemService(UserManager::class.java).isUserUnlocked) deferSync()
+            if(getSystemService(UserManager::class.java).isUserUnlocked) sendRingAction()
         }
         rings.remove(token)
         if(!first)return

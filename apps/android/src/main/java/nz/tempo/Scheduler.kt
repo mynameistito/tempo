@@ -217,10 +217,14 @@ fun Context.reconcile(command:String):String{
                     val a=actions.getJSONObject(index)
                     if(a.isNull("until")) dismissed.add(a.getString("occurrence"))
                 }
+                val timers=payload.getJSONArray("timers")
+                val running=(0 until timers.length()).map { timers.getString(it) }.toSet()
+                fun stopped(r:JSONObject)=r.getString("occurrence") in dismissed ||
+                    (r.isNull("alarm") && r.getString("occurrence") !in running)
                 val service = RingService.active
-                service?.rings?.values?.toList()?.filter { it.getString("occurrence") in dismissed }
+                service?.rings?.values?.toList()?.filter { stopped(it) }
                     ?.forEach { service.finishRing(it.token(),false,false,false) }
-                schedules().filter { it.getString("occurrence") in dismissed }.forEach { cancelRing(it) }
+                schedules().filter { stopped(it) }.forEach { cancelRing(it) }
                 for(index in 0 until actions.length()){
                     val a=actions.getJSONObject(index)
                     if(a.getString("occurrence") in dismissed) continue

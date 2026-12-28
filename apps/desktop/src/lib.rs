@@ -175,6 +175,7 @@ impl State {
     }
     fn refresh(&mut self) -> anyhow::Result<()> {
         self.items = self.db.all()?;
+        apply_timer_dismissals(&mut self.items);
         self.confirmed = self.db.confirmations()?;
         if let Some(Item::Preferences(p)) = self
             .items
@@ -364,6 +365,19 @@ impl State {
             anyhow::bail!("Item deleted on another device")
         };
         match action {
+            "Dismiss" => {
+                let Item::Session(t) = &v.item else {
+                    anyhow::bail!("Select a timer")
+                };
+                anyhow::ensure!(
+                    t.running() && t.remaining(&self.now).is_some_and(|ms| ms <= 0),
+                    "Timer is no longer ringing"
+                );
+                self.db.record_action(&t.occurrence(key), 0, None)?;
+                self.refresh()?;
+                self.reconcile()?;
+                return self.connect("");
+            }
             "Delete" => {
                 self.save(e.key, e.id, None)?;
                 self.undo = Some(v);

@@ -339,16 +339,6 @@ pub fn activate() {
         }
     }
 }
-fn main_open() -> bool {
-    unsafe {
-        let h = OpenMutexW(0x00100000, 0, name("window").as_ptr());
-        if h.is_null() {
-            return false;
-        }
-        CloseHandle(h);
-        true
-    }
-}
 fn sync_background() {
     let caller = std::thread::current();
     let wake = caller.clone();
@@ -386,9 +376,8 @@ fn sync_once(listening: &std::sync::Arc<std::sync::atomic::AtomicBool>) -> anyho
     if url.is_empty() {
         return Ok(true);
     }
-    if main_open() && db.queue()?.is_empty() {
-        return Ok(false);
-    }
+    // A minimized Rune window can stop processing hints. The scheduler must
+    // still receive shared actions for native alerts without a UI frame.
     let device = db.get("device")?;
     let slot = db.get("credential_slot")?;
     let cred = rune::credentials::Credentials::system()
@@ -413,7 +402,7 @@ fn sync_once(listening: &std::sync::Arc<std::sync::atomic::AtomicBool>) -> anyho
     if !db.queue()?.is_empty() {
         signal_sync()
     }
-    if !main_open() && !listening.swap(true, Ordering::AcqRel) {
+    if !listening.swap(true, Ordering::AcqRel) {
         let listener = listening.clone();
         let credential = token.to_string();
         std::thread::spawn(move || {

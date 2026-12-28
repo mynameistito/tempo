@@ -16,6 +16,36 @@ pub const SCENES: &[Scene] = &[
         s.edit(None);
         s.submit(None).unwrap()
     }),
+    #[cfg(windows)]
+    ("timer-grid", |s| {
+        s.page = 2;
+        for (label, ms) in [
+            ("Tea", 120000),
+            ("Laundry", 418000),
+            ("Oven", 600000),
+            ("Break", 3600000),
+            ("Pasta", 490000),
+        ] {
+            s.edit(None);
+            s.fields[0] = TextEdit::new(label);
+            s.submit(Some(ms)).unwrap();
+        }
+    }),
+    ("timer-finished", |s| {
+        s.page = 2;
+        s.edit(None);
+        s.submit(Some(5000)).unwrap();
+        let ring = plan(&s.items, &s.now, s.zone, s.now.utc).remove(0);
+        s.db.record_action(&ring.occurrence, 0, None).unwrap();
+        s.refresh().unwrap();
+    }),
+    ("timer-overtime", |s| {
+        s.page = 2;
+        s.edit(None);
+        s.submit(Some(5000)).unwrap();
+        s.now.utc += 47000;
+        s.now.tick += 47000;
+    }),
     ("watch", |s| {
         s.page = 3;
         s.edit(None);
@@ -342,7 +372,7 @@ impl Paint {
         }
         self.note(info.join("   "))
     }
-    fn item(self, s: &State, e: &Event, v: &Entry) -> El {
+    fn item(self, s: &State, e: &Event, v: &Entry, grid: bool) -> El {
         let key = e.key.clone();
         let open = s.expanded == key;
         let button = |a: &'static str, on| {
@@ -353,7 +383,11 @@ impl Paint {
             let key = key.clone();
             move |s: &mut State| s.expanded = if open { String::new() } else { key.clone() }
         };
-        let mut c = self.card().padding(16.).gap(8.).radius(28.);
+        let mut c = if grid {
+            self.card().padding(8.).px(14.).gap(3.).radius(20.)
+        } else {
+            self.card().padding(16.).gap(8.).radius(28.)
+        };
         let mut foot = group();
         match &v.item {
             Item::Alarm(a) => {
@@ -522,8 +556,15 @@ impl Paint {
                 let Some(ms) = t.remaining(&s.now) else {
                     return c;
                 };
-                let done = ms <= 0;
-                let shown = if s.prefs.overtime { ms } else { ms.max(0) };
+                let finished = matches!(t.phase, Phase::Finished);
+                let done = ms <= 0 || finished;
+                let shown = if finished {
+                    0
+                } else if s.prefs.overtime {
+                    ms
+                } else {
+                    ms.max(0)
+                };
                 let running = t.running() && !done;
                 let duration = t.duration.unwrap_or(0);
                 let label = if v.label == "Timer" {
@@ -541,7 +582,7 @@ impl Paint {
                 c = c.child(
                     group()
                         .child(
-                            line(label, 27., self.fg)
+                            line(label, if grid { 19. } else { 27. }, self.fg)
                                 .truncate()
                                 .grow(1.)
                                 .role("button")
@@ -578,69 +619,132 @@ impl Paint {
                 } else {
                     &time
                 };
-                let center = col()
-                    .center()
-                    .gap(10.)
-                    .child(digits(
-                        display,
-                        match display.len() {
-                            0..=4 => 68.,
-                            5 => 57.,
-                            _ => 35.,
-                        },
-                        self.fg,
-                    ))
-                    .child(
-                        el().size(48., 48.)
-                            .center()
-                            .role("button")
-                            .label("Reset")
-                            .focusable(true)
-                            .child(glyph(12, 34., self.accent))
-                            .on_press(clock_app::control(&key, "Reset")),
-                    );
-                let size = (self.width - 74.)
-                    .min(294.)
-                    .min((self.height - if self.small { 550. } else { 470. }).max(205.));
-                c = c.child(row().w_full().center().h(size + 40.).child(dial(
+                let size = if grid {
+                    (self.width - 40.).min((self.height * 0.5 - 222.).clamp(138., 280.))
+                } else {
+                    (self.width - 74.)
+                        .min(294.)
+                        .min((self.height - if self.small { 550. } else { 470. }).max(205.))
+                };
+                let mut center = col().center().gap(if grid { 5. } else { 10. });
+                if done {
+                    center = center.child(line(
+                        if finished { "Finished" } else { "Time’s up" },
+                        16.,
+                        self.accent,
+                    ));
+                }
+                center = center.child(digits(
+                    display,
+                    match (grid, display.len()) {
+                        (true, 0..=5) => (size * 0.25).min(46.),
+                        (true, _) => (size * 0.127).min(29.),
+                        (_, 0..=4) => 68.,
+                        (_, 5) => 57.,
+                        _ => 35.,
+                    },
+                    self.fg,
+                ));
+                let reset = || {
+                    el().size(48., 48.)
+                        .center()
+                        .role("button")
+                        .label("Reset")
+                        .key(format!("reset{key}"))
+                        .focusable(true)
+                        .child(glyph(12, if grid { 24. } else { 34. }, self.accent))
+                        .on_press(clock_app::control(&key, "Reset"))
+                };
+                if !finished && !grid {
+                    center = center.child(reset());
+                }
+                let inset = if grid { 2. } else { 40. };
+                c = c.child(row().w_full().center().h(size + inset).child(dial(
                     size,
                     (ms as f32 / duration.max(1) as f32).clamp(0., 1.),
                     self,
                     center,
                 )));
-                let cmd = if done {
+                let cmd = if done && !finished {
+                    "Dismiss"
+                } else if finished {
                     "Restart"
                 } else if running {
                     "Pause"
+                } else if matches!(t.phase, Phase::Paused) {
+                    "Resume"
                 } else {
                     "Start"
                 };
-                let mut controls = row().w_full().center().gap(8.).pb(16.);
-                if !done {
-                    controls = controls.child(
-                        el().size((self.width * 0.36).min(134.), 82.)
-                            .center()
-                            .role("button")
-                            .label("Add one minute")
-                            .focusable(true)
-                            .fill(self.selected)
-                            .radius(42.)
-                            .child(line("+1:00", 24., self.fg))
-                            .on_press(clock_app::control(&key, "+1m")),
-                    );
-                }
+                let mut controls = row()
+                    .w_full()
+                    .center()
+                    .gap(8.)
+                    .pb(if grid { 2. } else { 16. });
+                let (left, action) = if finished {
+                    ("Reset", "Reset")
+                } else if done {
+                    ("Restart", "Restart")
+                } else {
+                    ("+1:00", "+1m")
+                };
+                let width = if grid {
+                    ((self.width - if finished { 38. } else { 94. }) / 2.).min(150.)
+                } else {
+                    (self.width * 0.36).min(150.)
+                };
+                let height = if grid {
+                    48.
+                } else if self.small || self.height < 650. {
+                    60.
+                } else {
+                    72.
+                };
                 controls = controls.child(
-                    el().key(format!("play{key}"))
-                        .size((self.width * 0.36).min(134.), 82.)
+                    el().key(format!("secondary{key}"))
+                        .size(width, height)
                         .center()
                         .role("button")
-                        .label(cmd)
+                        .label(if action == "+1m" {
+                            "Add one minute"
+                        } else {
+                            action
+                        })
                         .focusable(true)
-                        .fill(if running { self.secondary } else { self.accent })
-                        .radius(42.)
-                        .child(glyph(if running { 9 } else { 8 }, 24., self.bg))
-                        .on_press(clock_app::control(&key, cmd)),
+                        .fill(self.selected)
+                        .radius(height / 2.)
+                        .child(line(left, if done { 17. } else { 22. }, self.fg))
+                        .on_press(clock_app::control(&key, action)),
                 );
+                let mut primary = el()
+                    .key(format!("play{key}"))
+                    .size(width, height)
+                    .center()
+                    .role("button")
+                    .label(cmd)
+                    .focusable(true)
+                    .fill(if running { self.secondary } else { self.accent })
+                    .radius(height / 2.)
+                    .on_press(clock_app::control(&key, cmd));
+                let mut content = row().center().gap(6.);
+                if cmd != "Dismiss" {
+                    content = content.child(glyph(
+                        if running {
+                            9
+                        } else if finished {
+                            12
+                        } else {
+                            8
+                        },
+                        20.,
+                        self.bg,
+                    ));
+                }
+                primary = primary.child(content.child(line(cmd, 17., self.bg)));
+                controls = controls.child(primary);
+                if grid && !finished {
+                    controls = controls.child(reset());
+                }
                 c = c.child(controls);
                 if running
                     && (open

@@ -664,7 +664,31 @@ impl Paint {
                 );
         }
         let page = s.page;
-        let pad = if self.small {
+        let timers: Vec<_> =
+            if page == 2 && !s.layout.new_timer && !s.layout.menu && s.form.is_none() {
+                s.items
+                    .iter()
+                    .filter_map(|e| {
+                        let v = e.value.as_ref()?;
+                        matches!(&v.item,Item::Session(t) if t.duration.is_some()).then_some((e, v))
+                    })
+                    .collect()
+            } else {
+                Vec::new()
+            };
+        let gap = 16.;
+        let available = self.width - 110. - 48.;
+        let columns = if cfg!(windows) && !self.small {
+            (((available + gap) / (300. + gap)).floor() as usize)
+                .min(timers.len())
+                .max(1)
+        } else {
+            1
+        };
+        let grid = columns > 1;
+        let pad = if grid {
+            24.
+        } else if self.small {
             16.
         } else {
             ((self.width - 110. - 760.) / 2.).max(38.)
@@ -728,7 +752,7 @@ impl Paint {
             .px(pad)
             .pt(8.)
             .pb(4.)
-            .gap(8.);
+            .gap(if grid { gap } else { 8. });
         let mut fab = None;
         let mut footer = 128.;
         if !s.message.is_empty() {
@@ -777,27 +801,36 @@ impl Paint {
                         )
                     }
                     for (_, e, v) in alarms {
-                        c = c.child(self.item(s, e, v).key(&e.key))
+                        c = c.child(self.item(s, e, v, false).key(&e.key))
                     }
                     fab = Some(self.fab("new", "New alarm", 5, |s| s.open_alarm(None)));
                 }
                 2 => {
-                    let mut any = false;
-                    if !s.layout.new_timer {
-                        for e in &s.items {
-                            if let Some(v) = &e.value
-                                && matches!(&v.item,Item::Session(t)if t.duration.is_some())
-                            {
-                                any = true;
-                                c = c.child(self.item(s, e, v).key(&e.key))
+                    if !timers.is_empty() {
+                        if grid {
+                            let width = ((available + gap) / columns as f32 - gap).floor();
+                            let tile = Paint { width, ..self };
+                            for group in timers.chunks(columns) {
+                                let mut strip = row().w_full().gap(gap);
+                                for (e, v) in group {
+                                    strip =
+                                        strip.child(tile.item(s, e, v, true).w(width).key(&e.key));
+                                }
+                                c = c.child(strip);
+                            }
+                            footer = 76.;
+                        } else {
+                            for (e, v) in timers {
+                                c = c.child(self.item(s, e, v, false).key(&e.key));
                             }
                         }
-                    }
-                    if any {
-                        fab = Some(self.fab("new", "New timer", 5, |s| {
-                            s.layout.new_timer = true;
-                            s.layout.timer_input.clear()
-                        }));
+                        fab = Some(
+                            self.fab("new", "New timer", 5, |s| {
+                                s.layout.new_timer = true;
+                                s.layout.timer_input.clear()
+                            })
+                            .size(if grid { 56. } else { 96. }, if grid { 56. } else { 96. }),
+                        );
                     } else {
                         footer = self.play_height();
                         c = c.child(self.keypad(s));

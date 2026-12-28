@@ -102,7 +102,14 @@ fn payload(events: &[Event], rings: &[Ring]) -> String {
     let all = events
         .iter()
         .any(|e| matches!(&e.value,Some(Entry{item:Item::Preferences(p),..})if p.all));
-    serde_json::json!({"rings":rings,"actions":actions,"all":all}).to_string()
+    let timers: Vec<_> = events
+        .iter()
+        .filter_map(|e| match &e.value.as_ref()?.item {
+            Item::Session(t) if t.duration.is_some() && t.running() => Some(t.occurrence(&e.key)),
+            _ => None,
+        })
+        .collect();
+    serde_json::json!({"rings":rings,"actions":actions,"all":all,"timers":timers}).to_string()
 }
 fn save_actions(db: &Db, pending: &str) -> anyhow::Result<()> {
     #[derive(serde::Deserialize)]
@@ -147,7 +154,7 @@ impl State {
     }
 }
 #[unsafe(no_mangle)]
-extern "system" fn Java_nz_tempo_Refresh_sync(
+extern "system" fn Java_nz_tempo_SyncClient_sync(
     mut env: JNIEnv,
     worker: JObject,
     path: JString,

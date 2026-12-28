@@ -295,6 +295,37 @@ pub struct Ring {
     pub count: u32,
     pub alarm: Option<Alarm>,
 }
+/// Project terminal actions without rewriting the shared session. This keeps
+/// dismissal independent of edit order and protects a later restart.
+pub fn apply_timer_dismissals(events: &mut [Event]) {
+    let dismissed: std::collections::HashSet<_> = events
+        .iter()
+        .filter_map(|event| match &event.value.as_ref()?.item {
+            Item::Action {
+                occurrence,
+                until: None,
+                ..
+            } => Some(occurrence.clone()),
+            _ => None,
+        })
+        .collect();
+    for event in events {
+        if let Some(Item::Session(t)) = event.value.as_mut().map(|entry| &mut entry.item)
+            && let Some(duration) = t.duration
+            && dismissed.contains(&t.occurrence(&event.key))
+        {
+            t.phase = Phase::Finished;
+            t.elapsed = duration;
+        }
+    }
+}
+
+impl Session {
+    pub fn occurrence(&self, key: &str) -> String {
+        format!("{key}-{}", self.generation)
+    }
+}
+
 impl Event {
     pub fn schedule(&self, now: &Moment, zone: Tz, from: Ms) -> Option<Ring> {
         let entry = self.value.as_ref()?;
@@ -309,7 +340,7 @@ impl Event {
             Item::Session(s) if s.running() => (
                 now.utc.saturating_add(s.remaining(now)?),
                 None,
-                format!("{}-{}", self.key, s.generation),
+                s.occurrence(&self.key),
             ),
             _ => return None,
         };

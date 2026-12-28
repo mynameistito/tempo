@@ -296,6 +296,16 @@ fn run(s: &mut State) -> anyhow::Result<()> {
     if !live(s, r, end)? {
         return Ok(());
     }
+    // Refresh on ring and retry missed hints only while the alert is alive.
+    // This process exits with the alert, including when the UI is closed.
+    if std::env::var_os("TEMPO_HOME").is_none() && !s.db.get("url")?.is_empty() {
+        std::thread::spawn(|| {
+            for delay in [0, 4, 8, 16, 32] {
+                std::thread::sleep(Duration::from_secs(delay));
+                signal_sync();
+            }
+        });
+    }
     let action = if enabled() {
         match show(s, &tray, end) {
             Ok(Some(Action::Failed(message))) => {

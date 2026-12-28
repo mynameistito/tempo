@@ -241,3 +241,137 @@ fn switching_groups_retains_local_clocks_and_uses_a_new_credential_slot() {
     assert_eq!(s.db.queue().unwrap()[0].id, e.id);
     assert_eq!(s.db.all().unwrap()[0].value, e.value);
 }
+
+#[test]
+fn phone_dismissal_stops_overtime_even_after_reload_and_restart() {
+    let mut pc = init();
+    pc.page = 2;
+    pc.edit(None);
+    pc.submit(Some(5000)).unwrap();
+    let ring = plan(&pc.items, &pc.now, pc.zone, pc.now.utc).remove(0);
+    let pc_ops = pc.db.queue().unwrap();
+    let acked: Vec<_> = pc_ops.iter().map(|e| e.id.clone()).collect();
+    pc.db.merge(1, true, &pc_ops, &acked).unwrap();
+    let phone = Db::open(":memory:").unwrap();
+    phone.merge(1, true, &pc_ops, &[]).unwrap();
+    phone.record_action(&ring.occurrence, 0, None).unwrap();
+    let action = phone.queue().unwrap();
+    pc.now.utc += 47000;
+    pc.now.tick += 47000;
+    fn read(pc: &State, key: &str) -> Session {
+        let entry = pc
+            .items
+            .iter()
+            .find(|e| e.key == key)
+            .unwrap()
+            .value
+            .as_ref()
+            .unwrap();
+        let Item::Session(t) = &entry.item else {
+            panic!("Expected timer")
+        };
+        t.clone()
+    }
+    assert_eq!(read(&pc, &ring.key).remaining(&pc.now), Some(-42000));
+    pc.db.merge(2, false, &action, &[]).unwrap();
+    for _ in 0..2 {
+        pc.refresh().unwrap();
+        let t = read(&pc, &ring.key);
+        assert_eq!(t.phase, Phase::Finished);
+        assert_eq!(t.remaining(&pc.now), Some(0));
+        assert!(plan(&pc.items, &pc.now, pc.zone, pc.now.utc).is_empty());
+        assert!(pc.db.queue().unwrap().is_empty());
+        pc.now.utc += 60000;
+        pc.now.tick += 60000;
+    }
+    pc.command(&ring.key, "Restart").unwrap();
+    pc.db.merge(3, false, &action, &[]).unwrap();
+    pc.refresh().unwrap();
+    let t = read(&pc, &ring.key);
+    assert!(t.running());
+    assert_eq!(t.remaining(&pc.now), Some(5000));
+    assert_ne!(t.occurrence(&ring.key), ring.occurrence);
+}
+#[test]
+fn timer_buttons_pause_resume_dismiss_reset_and_restart() {
+    let mut s = init();
+    s.page = 2;
+    s.edit(None);
+    s.submit(Some(5000)).unwrap();
+    let ring = plan(&s.items, &s.now, s.zone, s.now.utc).remove(0);
+    let mut rt = Runtime::new(s, ui::view, (360., 800.), Env::new(true, 1.));
+    rt.frame(0.);
+    let primary = format!("play{}", ring.key);
+    let secondary = format!("secondary{}", ring.key);
+    let phase = |s: &State| {
+        s.items
+            .iter()
+            .find_map(|e| match &e.value.as_ref()?.item {
+                Item::Session(t) => Some(t.phase.clone()),
+                _ => None,
+            })
+            .unwrap()
+    };
+    tap(&mut rt, &primary);
+    assert_eq!(phase(&rt.state), Phase::Paused);
+    tap(&mut rt, &primary);
+    assert!(matches!(phase(&rt.state), Phase::Running(_)));
+    rt.state.now.utc += 7000;
+    rt.state.now.tick += 7000;
+    rt.frame(0.);
+    tap(&mut rt, &primary);
+    assert_eq!(phase(&rt.state), Phase::Finished);
+    tap(&mut rt, &secondary);
+    assert_eq!(phase(&rt.state), Phase::Idle);
+    tap(&mut rt, &primary);
+    assert!(matches!(phase(&rt.state), Phase::Running(_)));
+}
+
+#[cfg(windows)]
+#[test]
+fn timer_grid_reflows_and_buttons_control_only_their_own_timer() {
+    for (w, h, columns) in [
+        (800., 600., 2),
+        (1024., 729., 2),
+        (1280., 720., 3),
+        (1920., 1009., 5),
+    ] {
+        let mut s = init();
+        ui::SCENES
+            .iter()
+            .find(|scene| scene.0 == "timer-grid")
+            .unwrap()
+            .1(&mut s);
+        let keys: Vec<_> = s
+            .items
+            .iter()
+            .filter_map(|e| match &e.value.as_ref()?.item {
+                Item::Session(t) if t.duration.is_some() => Some(e.key.clone()),
+                _ => None,
+            })
+            .collect();
+        assert_eq!(keys.len(), 5);
+        let mut rt = Runtime::new(s, ui::view, (w, h), Env::new(true, 1.));
+        rt.frame(0.);
+        let buttons: Vec<_> = keys.iter().map(|key| format!("play{key}")).collect();
+        let (x, y) = rt.find(&buttons[0]).unwrap();
+        for (i, button) in buttons.iter().enumerate().take(columns) {
+            let (left, top) = rt.find(button).unwrap();
+            assert!(left >= x + 300. * i as f32 && left < w && (top - y).abs() < 1.);
+        }
+        if h >= 720. && columns < 5 {
+            let (next_x, next_y) = rt.find(&buttons[columns]).unwrap();
+            assert!((next_x - x).abs() < 1. && next_y > y && next_y + 24. < h - 76.);
+        }
+        tap(&mut rt, &buttons[1]);
+        for e in &rt.state.items {
+            if let Some(Entry {
+                item: Item::Session(t),
+                ..
+            }) = &e.value
+            {
+                assert_eq!(t.running(), e.key != keys[1]);
+            }
+        }
+    }
+}
